@@ -108,6 +108,7 @@ class PurchaseService extends ChangeNotifier {
     _isPurchased = true;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_redeemedKey, true);
+    AnalyticsService.cookModeCodeRedeemed();
     notifyListeners();
     return true;
   }
@@ -116,6 +117,7 @@ class PurchaseService extends ChangeNotifier {
     final product = _product;
     if (product == null) return;
     _pendingError = null;
+    AnalyticsService.cookModePurchaseStarted();
     await _iap.buyNonConsumable(
       purchaseParam: PurchaseParam(productDetails: product),
     );
@@ -141,7 +143,14 @@ class PurchaseService extends ChangeNotifier {
           // every past purchase through this same stream on every launch,
           // so without this check a returning buyer would log a fresh
           // "purchased" event each time they open the app.
-          if (!alreadyPurchased) AnalyticsService.cookModePurchased();
+          if (!alreadyPurchased) {
+            AnalyticsService.cookModePurchased(
+              productId: purchase.productID,
+              price: _product?.price,
+              currency: _product?.currencyCode,
+              rawPrice: _product?.rawPrice,
+            );
+          }
           break;
         case PurchaseStatus.restored:
           final alreadyPurchased = _isPurchased;
@@ -150,9 +159,11 @@ class PurchaseService extends ChangeNotifier {
           break;
         case PurchaseStatus.error:
           _pendingError = purchase.error?.message ?? 'Purchase failed.';
+          AnalyticsService.cookModePurchaseFailed(_pendingError!);
           notifyListeners();
           break;
         case PurchaseStatus.canceled:
+          AnalyticsService.cookModePurchaseCanceled();
           break;
       }
 

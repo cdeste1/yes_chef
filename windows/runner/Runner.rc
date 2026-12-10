@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.cdprojects.yeschef" "\0"
-            VALUE "FileDescription", "flutter_yes_chef" "\0"
+            VALUE "CompanyName", "Safe House Studio LLC" "\0"
+            VALUE "FileDescription", "Yes Chef!" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "flutter_yes_chef" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2025 com.cdprojects.yeschef. All rights reserved." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Safe House Studio LLC. All rights reserved." "\0"
             VALUE "OriginalFilename", "flutter_yes_chef.exe" "\0"
-            VALUE "ProductName", "flutter_yes_chef" "\0"
+            VALUE "ProductName", "Yes Chef!" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

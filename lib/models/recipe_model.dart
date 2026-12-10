@@ -57,6 +57,9 @@ class Recipe {
     );
   }
 
+  bool get hasCookableSteps =>
+      steps.isNotEmpty || subRecipes.any((sub) => sub.steps.isNotEmpty);
+
   /// Mirrors generate.py's to_slug(): re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
   String get slug {
     final replaced = name.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-');

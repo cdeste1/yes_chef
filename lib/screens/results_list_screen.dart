@@ -3,6 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import '../models/recipe_model.dart';
 import 'recipe_detail_screen.dart';
 import '../widgets/ad_banner.dart';
+import '../widgets/cook_mode_badge.dart';
 import '../widgets/nugget_promo_banner.dart';
 
 class ResultsListScreen extends StatelessWidget {
@@ -119,6 +120,12 @@ class ResultsListScreen extends StatelessWidget {
                                     ),
                                   ),
                                 ),
+
+                              Positioned(
+                                top: 12,
+                                right: 12,
+                                child: CookModeBadge(recipe: recipe),
+                              ),
 
                               // --- Recipe text (bottom-left) ---
                               Positioned(

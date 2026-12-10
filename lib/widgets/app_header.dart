@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../screens/cook_mode_paywall_screen.dart';
+import '../screens/legal_screen.dart';
 import '../services/analytics_service.dart';
 import '../services/purchase_service.dart';
 
@@ -8,16 +8,6 @@ class AppHeader extends StatelessWidget {
   final VoidCallback onOpenSavedRecipes;
 
   const AppHeader({super.key, required this.onOpenSavedRecipes});
-
-  static const String privacyUrl = "https://tryyeschef.app/legal/privacy.html";
-  static const String termsUrl = "https://tryyeschef.app/legal/terms.html";
-
-  Future<void> _launchURL(String url) async {
-    final Uri uri = Uri.parse(url);
-    if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
-      throw Exception('Could not launch $url');
-    }
-  }
 
   void _openSettings(BuildContext outerContext) {
     showModalBottomSheet(
@@ -64,14 +54,26 @@ class AppHeader extends StatelessWidget {
               ListTile(
                 leading: const Icon(Icons.privacy_tip_outlined),
                 title: const Text("Privacy Policy"),
-                trailing: const Icon(Icons.open_in_new, size: 18),
-                onTap: () => _launchURL(privacyUrl),
+                trailing: const Icon(Icons.chevron_right, size: 18),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  Navigator.push(
+                    outerContext,
+                    MaterialPageRoute(builder: (_) => LegalScreen.privacy()),
+                  );
+                },
               ),
               ListTile(
                 leading: const Icon(Icons.description_outlined),
                 title: const Text("Terms of Service"),
-                trailing: const Icon(Icons.open_in_new, size: 18),
-                onTap: () => _launchURL(termsUrl),
+                trailing: const Icon(Icons.chevron_right, size: 18),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  Navigator.push(
+                    outerContext,
+                    MaterialPageRoute(builder: (_) => LegalScreen.terms()),
+                  );
+                },
               ),
               const SizedBox(height: 10),
             ],
@@ -121,6 +123,7 @@ class AppHeader extends StatelessWidget {
                   child: Image.asset(
                     'assets/Photos/YesChefLogo_transparent.png',
                     height: logoSize,
+                    cacheHeight: 700,
                     fit: BoxFit.fitHeight,
                   ),
                 ),

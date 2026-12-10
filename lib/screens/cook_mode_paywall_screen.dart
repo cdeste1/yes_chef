@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/purchase_service.dart';
+import 'legal_screen.dart';
 
 /// Shown instead of Cook Mode once the one free use is spent and the user
 /// hasn't bought the unlock. Not a hard dead end — Back always works, this
@@ -15,6 +16,7 @@ class CookModePaywallScreen extends StatefulWidget {
 class _CookModePaywallScreenState extends State<CookModePaywallScreen> {
   static const Color _flame = Color(0xFFF58220);
   bool _busy = false;
+  bool _popped = false;
   String? _codeError;
 
   @override
@@ -30,9 +32,13 @@ class _CookModePaywallScreenState extends State<CookModePaywallScreen> {
   }
 
   void _onPurchaseChanged() {
-    if (!mounted) return;
+    if (!mounted || _popped) return;
     setState(() {});
     if (PurchaseService.instance.isPurchased) {
+      // Purchase and restore fire several notifications in a row; pop once,
+      // or the second pop would take the screen underneath with it.
+      _popped = true;
+      PurchaseService.instance.removeListener(_onPurchaseChanged);
       // Purchase/restore landed — hand control back to whatever opened the
       // paywall (the Cook Mode button re-checks entitlement on its own).
       Navigator.of(context).pop(true);
@@ -174,6 +180,11 @@ class _CookModePaywallScreenState extends State<CookModePaywallScreen> {
                     'no getting lost between the ganache and the cake.',
               ),
               _bullet(
+                Icons.favorite_border,
+                'Save every recipe you love.',
+                'Free accounts keep 5 favorites. Unlock for unlimited.',
+              ),
+              _bullet(
                 Icons.picture_as_pdf_outlined,
                 'Print it. Copy it.',
                 'Save any recipe as a clean, kitchen-ready PDF or copy the '
@@ -223,6 +234,27 @@ class _CookModePaywallScreenState extends State<CookModePaywallScreen> {
                   child: const Text('Have a code?',
                       style: TextStyle(color: Colors.white54, fontSize: 13)),
                 ),
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  TextButton(
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => LegalScreen.terms()),
+                    ),
+                    child: const Text('Terms',
+                        style: TextStyle(color: Colors.white38, fontSize: 12)),
+                  ),
+                  TextButton(
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => LegalScreen.privacy()),
+                    ),
+                    child: const Text('Privacy',
+                        style: TextStyle(color: Colors.white38, fontSize: 12)),
+                  ),
+                ],
               ),
               if (_codeError != null)
                 Center(

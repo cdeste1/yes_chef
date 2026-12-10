@@ -1,5 +1,8 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
+import 'package:flutter/foundation.dart' show compute;
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/recipe_model.dart';
@@ -10,29 +13,60 @@ class RecipeService {
 
   // ─── Core Loader ────────────────────────────────────────────────────────────
 
-  static Future<List<Recipe>> loadRecipes() async {
+  // The parsed list is kept in memory for the life of the app. Previously
+  // every call (home carousel, top 10, search, saved) re-downloaded and
+  // re-parsed the whole JSON on the UI thread.
+  static List<Recipe>? _memory;
+  static Future<List<Recipe>>? _inFlight;
+
+  /// Cache-first: serves instantly from memory, then the last downloaded copy,
+  /// then the copy bundled with the app. A fresh download is fetched in the
+  /// background and used on the next launch.
+  static Future<List<Recipe>> loadRecipes() {
+    final mem = _memory;
+    if (mem != null) return Future.value(mem);
+    return _inFlight ??= _load().whenComplete(() => _inFlight = null);
+  }
+
+  static Future<List<Recipe>> _load() async {
     final prefs = await SharedPreferences.getInstance();
-  
-    // Try network first
+
+    String? body = prefs.getString(_cacheKey);
+    if (body != null) {
+      unawaited(_refreshCache(prefs));
+    } else {
+      // First launch: use the bundled copy so there's no network wait.
+      try {
+        body = await rootBundle.loadString('assets/recipes.json');
+        unawaited(_refreshCache(prefs));
+      } catch (_) {
+        body = await _download(prefs);
+      }
+    }
+    if (body == null) return [];
+
+    final recipes = await compute(_parseRecipes, body);
+    _memory = recipes;
+    return recipes;
+  }
+
+  static Future<String?> _download(SharedPreferences prefs) async {
     try {
       final response = await http
           .get(Uri.parse(_url))
           .timeout(const Duration(seconds: 10));
-
       if (response.statusCode == 200) {
         await prefs.setString(_cacheKey, response.body);
-        await prefs.setString('${_cacheKey}_time', DateTime.now().toIso8601String());
-        return _parseRecipes(response.body);
+        await prefs.setString(
+            '${_cacheKey}_time', DateTime.now().toIso8601String());
+        return response.body;
       }
-    } catch (_) {
-      // Fall through to cache
-    }
+    } catch (_) {}
+    return null;
+  }
 
-    // Fall back to cache
-    final cached = prefs.getString(_cacheKey);
-    if (cached != null) return _parseRecipes(cached);
-
-    return [];
+  static Future<void> _refreshCache(SharedPreferences prefs) async {
+    await _download(prefs);
   }
 
   static List<Recipe> _parseRecipes(String body) {

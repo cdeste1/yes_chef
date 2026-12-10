@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "_about": "Curated ingredient swaps. First matching entry wins, so list specific entries before general ones. match/exclude are lowercase, accent-free substrings of the ingredient name. fit: close | okay | different. Options are ordered best first.",
+  "substitutions": [
+    {"id": "truffle-oil", "match": ["truffle oil"], "options": [
+      {"name": "Olive oil + a pinch of dried porcini powder", "amount": "1 tbsp oil + 1/4 tsp powder per tbsp truffle oil", "note": "Earthy and savory without the synthetic edge.", "fit": "okay"},
+      {"name": "Omit and finish with extra Parmigiano or sauteed mushrooms", "amount": "", "note": "Better than a cheap truffle oil.", "fit": "different"}
+    ]},
+    {"id": "truffle-prepared", "match": ["truffle paste", "truffle essence", "truffle jus", "truffle dust", "truffle powder"], "options": [
+      {"name": "Dried porcini powder", "amount": "Use about 1/2 the amount, taste, add more", "note": "Mix with a little warm stock to make a paste.", "fit": "okay"},
+      {"name": "Jarred truffle salsa (salsa tartufata)", "amount": "1:1", "note": "Mushroom-based with a small amount of real truffle; much cheaper.", "fit": "close"}
+    ]},
+    {"id": "truffle", "match": ["truffle"], "exclude": ["honey", "oil"], "options": [
+      {"name": "Jarred truffle salsa or truffle butter", "amount": "Spoon on at the end instead of shaving", "note": "Keeps real truffle aroma at a fraction of the price.", "fit": "okay"},
+      {"name": "Porcini or cremini, sauteed in butter", "amount": "Roughly 3 tbsp per 1/2 oz truffle", "note": "Earthy depth, but no truffle perfume. Add a few drops of truffle oil if you have it.", "fit": "different"}
+    ]},
+    {"id": "caviar", "match": ["caviar"], "exclude": ["negroni"], "options": [
+      {"name": "Trout or salmon roe", "amount": "1:1", "note": "Larger, juicy pop; slightly sweeter. Lovely color contrast.", "fit": "okay"},
+      {"name": "Paddlefish or whitefish roe", "amount": "1:1", "note": "Closest in texture and brine for much less.", "fit": "close"},
+      {"name": "Lumpfish roe (rinsed)", "amount": "1:1", "note": "Budget option; salty, so reduce other salt.", "fit": "different"}
+    ]},
+    {"id": "foie-gras", "match": ["foie gras"], "exclude": ["sauteed mushrooms"], "options": [
+      {"name": "Chicken liver mousse or pate", "amount": "1:1", "note": "Richness is similar; flavor is more rustic.", "fit": "okay"},
+      {"name": "Mushroom and butter pate", "amount": "1:1", "note": "Vegetarian; earthy and rich.", "fit": "different"}
+    ]},
+    {"id": "saffron", "match": ["saffron"], "exclude": ["honey", "gin", "tortilla", "citrus", "milk"], "options": [
+      {"name": "Turmeric + a pinch of sweet paprika", "amount": "1/8 tsp turmeric per generous pinch of saffron", "note": "Gets the color; the flavor is not the same.", "fit": "different"},
+      {"name": "Safflower (\"Mexican saffron\")", "amount": "1:1", "note": "Color only, very mild flavor.", "fit": "different"}
+    ]},
+    {"id": "wagyu-patty", "match": ["wagyu"], "exclude": ["striploin", "ribeye", "short rib", "tenderloin", "frankfurter"], "options": [
+      {"name": "80/20 ground chuck blended with ground short rib", "amount": "1:1", "note": "Fat content is what matters here.", "fit": "close"}
+    ]},
+    {"id": "wagyu", "match": ["wagyu"], "options": [
+      {"name": "American or Australian wagyu", "amount": "1:1", "note": "Same breed, less extreme marbling. Cooks very similarly.", "fit": "close"},
+      {"name": "USDA Prime ribeye or strip", "amount": "Slightly larger portion", "note": "A5 is rich enough to serve in small portions; Prime needs a bigger cut.", "fit": "okay"}
+    ]},
+    {"id": "bottarga", "match": ["bottarga"], "options": [
+      {"name": "Finely grated anchovy + lemon zest", "amount": "2 fillets per 1 tbsp grated bottarga", "note": "Salty, briny, savory.", "fit": "okay"}
+    ]},
+    {"id": "uni", "match": ["sea urchin", "uni"], "exclude": ["sauce"], "options": [
+      {"name": "Frozen uni (Japanese markets)", "amount": "1:1", "note": "Best real substitute; thaw gently in the fridge.", "fit": "close"},
+      {"name": "Raw sweet scallop + a touch of butter", "amount": "1:1", "note": "Creamy and sweet, but no brininess.", "fit": "different"}
+    ]},
+    {"id": "wasabi", "match": ["wasabi"], "options": [
+      {"name": "Wasabi paste (tube with real wasabi)", "amount": "1 tsp per 1 tbsp grated root", "note": "Check the label for real wasabi.", "fit": "okay"},
+      {"name": "Fresh horseradish", "amount": "1:1", "note": "Same sinus heat, less sweetness.", "fit": "okay"}
+    ]},
+    {"id": "yuzu-kosho", "match": ["yuzu kosho"], "options": [
+      {"name": "Lime zest + minced green chili + salt", "amount": "1 tsp zest + 1/2 tsp chili + pinch salt per tsp", "note": "Pound together into a paste.", "fit": "okay"}
+    ]},
+    {"id": "yuzu", "match": ["yuzu"], "exclude": ["kosho"], "options": [
+      {"name": "Lemon + lime juice, 2:1", "amount": "1:1", "note": "Add a little grapefruit juice if you have it.", "fit": "okay"},
+      {"name": "Bottled yuzu juice (Asian markets)", "amount": "1:1", "note": "Shelf-stable; keeps for months.", "fit": "close"}
+    ]},
+    {"id": "black-garlic", "match": ["black garlic"], "options": [
+      {"name": "Slow-roasted garlic + a splash of balsamic", "amount": "1:1", "note": "Gets the sweet, molasses-like depth.", "fit": "okay"}
+    ]},
+    {"id": "morel", "match": ["morel"], "options": [
+      {"name": "Dried morels, rehydrated", "amount": "1 oz dried per 8 oz fresh", "note": "Strain and use the soaking liquid too.", "fit": "close"},
+      {"name": "Cremini or oyster mushrooms", "amount": "1:1", "note": "Milder and less nutty.", "fit": "different"}
+    ]},
+    {"id": "porcini-fresh", "match": ["porcini mushroom"], "options": [
+      {"name": "Cremini + a little rehydrated dried porcini", "amount": "1:1", "note": "Dried porcini carry most of the flavor.", "fit": "close"}
+    ]},
+    {"id": "creme-fraiche", "match": ["creme fraiche"], "exclude": [" or "], "options": [
+      {"name": "Sour cream thinned with a little heavy cream", "amount": "1:1", "note": "Slightly tangier. Don't boil.", "fit": "close"},
+      {"name": "Heavy cream + 1 tbsp buttermilk per cup, rested 12-24 hours", "amount": "1:1", "note": "Homemade; the real thing.", "fit": "close"}
+    ]},
+    {"id": "mascarpone", "match": ["mascarpone"], "options": [
+      {"name": "Cream cheese beaten with heavy cream", "amount": "8 oz cream cheese + 1/4 cup cream per 1 cup mascarpone", "note": "Tangier; sweeten to taste for desserts.", "fit": "okay"}
+    ]},
+    {"id": "pancetta", "match": ["pancetta"], "options": [
+      {"name": "Thick-cut bacon, blanched 1 minute", "amount": "1:1", "note": "Blanching removes the smoke.", "fit": "close"}
+    ]},
+    {"id": "prosciutto", "match": ["prosciutto"], "exclude": ["air"], "options": [
+      {"name": "Serrano ham or thin-sliced speck", "amount": "1:1", "note": "Similar cure and saltiness.", "fit": "close"}
+    ]},
+    {"id": "sherry-vinegar", "match": ["sherry vinegar"], "options": [
+      {"name": "Red wine vinegar + a pinch of sugar", "amount": "1:1", "note": "Close enough in most sauces and dressings.", "fit": "close"}
+    ]},
+    {"id": "sherry", "match": ["sherry", "madeira"], "exclude": [" or ", "vinegar", "reduction"], "options": [
+      {"name": "Dry white wine + a splash of brandy", "amount": "1:1", "note": "Or use dry Madeira or Marsala.", "fit": "okay"}
+    ]},
+    {"id": "mirin", "match": ["mirin"], "options": [
+      {"name": "Dry sherry or sake + 1/2 tsp sugar", "amount": "1 tbsp liquid + 1/2 tsp sugar per tbsp mirin", "note": "Or rice vinegar with a bit more sugar.", "fit": "close"}
+    ]},
+    {"id": "sake", "match": ["sake"], "options": [
+      {"name": "Dry sherry or dry white wine", "amount": "1:1", "note": "", "fit": "close"}
+    ]},
+    {"id": "champagne-vinegar", "match": ["champagne vinegar"], "options": [
+      {"name": "White wine vinegar", "amount": "1:1", "note": "", "fit": "close"}
+    ]},
+    {"id": "champagne", "match": ["champagne", "prosecco", "sparkling wine"], "exclude": ["vinegar"], "options": [
+      {"name": "Cava or Prosecco", "amount": "1:1", "note": "Any dry sparkling wine works in sauces and cocktails.", "fit": "close"}
+    ]},
+    {"id": "sauternes", "match": ["sauternes"], "options": [
+      {"name": "Late-harvest Riesling or Moscato d'Asti", "amount": "1:1", "note": "Sweet and floral.", "fit": "okay"}
+    ]},
+    {"id": "vin-jaune", "match": ["vin jaune"], "options": [
+      {"name": "Dry amontillado sherry", "amount": "1:1", "note": "Nutty and oxidative, like vin jaune.", "fit": "close"}
+    ]},
+    {"id": "cognac", "match": ["cognac", "armagnac"], "exclude": [" or "], "options": [
+      {"name": "Good brandy", "amount": "1:1", "note": "", "fit": "close"}
+    ]},
+    {"id": "grand-marnier", "match": ["grand marnier"], "exclude": [" or "], "options": [
+      {"name": "Cointreau or triple sec", "amount": "1:1", "note": "Or orange juice + zest for cooking.", "fit": "close"}
+    ]},
+    {"id": "port", "match": ["port wine"], "options": [
+      {"name": "Ruby port, or red wine reduced with a little sugar", "amount": "1:1", "note": "", "fit": "close"}
+    ]},
+    {"id": "mezcal", "match": ["mezcal"], "options": [
+      {"name": "Tequila + a pinch of smoked salt", "amount": "1:1", "note": "Or a splash of peated Scotch.", "fit": "okay"}
+    ]},
+    {"id": "maraschino", "match": ["luxardo"], "options": [
+      {"name": "Amarena cherries", "amount": "1:1", "note": "Similar syrupy depth.", "fit": "close"}
+    ]},
+    {"id": "manuka", "match": ["manuka"], "options": [
+      {"name": "Good raw local honey", "amount": "1:1", "note": "Flavor is similar; medicinal grade (UMF) doesn't matter in cooking.", "fit": "close"}
+    ]},
+    {"id": "cultured-butter", "match": ["cultured butter", "european butter", "european-style butter"], "options": [
+      {"name": "High-fat unsalted butter (Kerrygold, Plugra)", "amount": "1:1", "note": "Stir in a spoonful of creme fraiche for tang if you like.", "fit": "close"}
+    ]},
+    {"id": "duck-fat", "match": ["duck fat"], "exclude": [" or "], "options": [
+      {"name": "Rendered chicken fat or lard", "amount": "1:1", "note": "Ghee also works for roasting.", "fit": "close"}
+    ]},
+    {"id": "squid-ink", "match": ["squid ink", "cuttlefish ink"], "exclude": ["tagliolini"], "options": [
+      {"name": "Jarred cuttlefish ink (nero di seppia)", "amount": "1:1", "note": "Sold online and in Italian markets.", "fit": "close"},
+      {"name": "Food-grade activated charcoal", "amount": "A pinch", "note": "Color only; no briny flavor.", "fit": "different"}
+    ]},
+    {"id": "gold-leaf", "match": ["gold leaf", "bronze leaf"], "exclude": [" or "], "options": [
+      {"name": "Omit, or edible gold dust", "amount": "", "note": "Garnish only; no effect on flavor.", "fit": "close"}
+    ]},
+    {"id": "micro", "match": ["micro*"], "options": [
+      {"name": "Tender parsley, chervil, or cilantro leaves, torn small", "amount": "1:1", "note": "Garnish only; match the flavor to the dish.", "fit": "okay"}
+    ]},
+    {"id": "edible-flowers", "match": ["edible flower", "wildflower", "nasturtium"], "options": [
+      {"name": "Chive blossoms, pansies, or omit", "amount": "", "note": "Use unsprayed flowers only. Garnish.", "fit": "close"}
+    ]},
+    {"id": "chervil", "match": ["chervil"], "exclude": [" or ", "micro"], "options": [
+      {"name": "Flat-leaf parsley + a pinch of tarragon", "amount": "1:1", "note": "", "fit": "close"}
+    ]},
+    {"id": "hoja-santa", "match": ["hoja santa"], "options": [
+      {"name": "Fresh mint + a few tarragon leaves", "amount": "1:1", "note": "Gets the anise-herbal note.", "fit": "okay"}
+    ]},
+    {"id": "tonka", "match": ["tonka"], "options": [
+      {"name": "Vanilla bean + a pinch of nutmeg and almond extract", "amount": "1/2 bean per tonka bean", "note": "", "fit": "okay"}
+    ]},
+    {"id": "finger-lime", "match": ["finger lime"], "options": [
+      {"name": "Lime zest + juice", "amount": "1:1", "note": "You lose the pop of the pearls.", "fit": "different"}
+    ]},
+    {"id": "sea-beans", "match": ["sea bean"], "options": [
+      {"name": "Blanched thin green beans or asparagus tips", "amount": "1:1", "note": "Finish with a pinch of flaky salt.", "fit": "okay"}
+    ]},
+    {"id": "salsify", "match": ["salsify"], "options": [
+      {"name": "Parsnip or celeriac", "amount": "1:1", "note": "Sweeter; similar creamy texture.", "fit": "okay"}
+    ]},
+    {"id": "sorrel", "match": ["sorrel"], "options": [
+      {"name": "Baby spinach + lemon juice and zest", "amount": "1:1", "note": "Adds the tartness sorrel brings.", "fit": "okay"}
+    ]},
+    {"id": "espelette", "match": ["espelette"], "options": [
+      {"name": "Sweet paprika + a pinch of cayenne", "amount": "1:1", "note": "Or Aleppo pepper.", "fit": "close"}
+    ]},
+    {"id": "calabrian", "match": ["calabrian"], "options": [
+      {"name": "Crushed red pepper in olive oil + a little roasted red pepper", "amount": "1:1", "note": "Or sambal oelek.", "fit": "okay"}
+    ]},
+    {"id": "gochujang", "match": ["gochujang"], "options": [
+      {"name": "Red miso + chili flakes + a little honey", "amount": "1 tbsp miso + 1/2 tsp flakes + 1/2 tsp honey per tbsp", "note": "", "fit": "okay"}
+    ]},
+    {"id": "white-miso", "match": ["white miso", "shiro miso"], "options": [
+      {"name": "Yellow miso", "amount": "1:1", "note": "A touch saltier.", "fit": "close"}
+    ]},
+    {"id": "dashi", "match": ["dashi"], "options": [
+      {"name": "Instant dashi powder", "amount": "1 tsp per cup of water", "note": "", "fit": "close"},
+      {"name": "Light chicken stock + a splash of soy sauce", "amount": "1:1", "note": "Missing the smoky-sea note.", "fit": "different"}
+    ]},
+    {"id": "colatura", "match": ["colatura"], "exclude": [" or "], "options": [
+      {"name": "Good fish sauce (Red Boat)", "amount": "1:1", "note": "", "fit": "close"}
+    ]},
+    {"id": "san-marzano", "match": ["san marzano"], "exclude": ["sauce"], "options": [
+      {"name": "Best-quality canned whole peeled plum tomatoes", "amount": "1:1", "note": "Taste and add a pinch of sugar if acidic.", "fit": "close"}
+    ]},
+    {"id": "00-flour", "match": ["00 flour"], "exclude": [" or "], "options": [
+      {"name": "All-purpose flour", "amount": "1:1", "note": "Slightly less silky pasta, a little chewier pizza.", "fit": "close"}
+    ]},
+    {"id": "cake-flour", "match": ["cake flour"], "options": [
+      {"name": "All-purpose flour + cornstarch", "amount": "1 cup minus 2 tbsp flour + 2 tbsp cornstarch per cup", "note": "Sift together twice.", "fit": "close"}
+    ]},
+    {"id": "buttermilk", "match": ["buttermilk"], "options": [
+      {"name": "Milk + lemon juice or white vinegar", "amount": "1 tbsp acid per cup milk, rested 5 minutes", "note": "", "fit": "close"}
+    ]},
+    {"id": "cream-of-tartar", "match": ["cream of tartar"], "options": [
+      {"name": "Lemon juice or white vinegar", "amount": "1/2 tsp cream of tartar = 1.5 tsp lemon juice", "note": "", "fit": "close"}
+    ]},
+    {"id": "instant-yeast", "match": ["instant yeast"], "options": [
+      {"name": "Active dry yeast", "amount": "Use 25% more; bloom in warm water first", "note": "", "fit": "close"}
+    ]},
+    {"id": "agar", "match": ["agar"], "exclude": ["gelatin"], "options": [
+      {"name": "Gelatin", "amount": "Follow the package ratio, not 1:1", "note": "Sets softer and melts at body temperature; not vegetarian.", "fit": "different"}
+    ]},
+    {"id": "vanilla-paste", "match": ["vanilla bean paste"], "options": [
+      {"name": "Vanilla extract", "amount": "1:1", "note": "", "fit": "close"}
+    ]},
+    {"id": "vanilla-bean", "match": ["vanilla bean"], "exclude": ["paste", "ice cream", "syrup"], "options": [
+      {"name": "Vanilla bean paste", "amount": "1 tbsp per bean", "note": "", "fit": "close"},
+      {"name": "Vanilla extract", "amount": "1 tbsp per bean", "note": "Add after cooking so the flavor doesn't cook off.", "fit": "okay"}
+    ]},
+    {"id": "parmigiano", "match": ["parmigiano", "parmesan"], "exclude": ["vegan", " air", "foam", "crisp", "sauce", "wafer", "stock"], "options": [
+      {"name": "Grana Padano", "amount": "1:1", "note": "Closest and cheaper.", "fit": "close"},
+      {"name": "Pecorino Romano", "amount": "Use about 3/4; it's saltier", "note": "Sharper; cut back on added salt.", "fit": "okay"}
+    ]},
+    {"id": "gruyere", "match": ["gruyere"], "exclude": [" or "], "options": [
+      {"name": "Emmental, Jarlsberg or Comte", "amount": "1:1", "note": "", "fit": "close"}
+    ]},
+    {"id": "burrata", "match": ["burrata"], "options": [
+      {"name": "Fresh mozzarella torn and mixed with a little cream", "amount": "1:1", "note": "Or stracciatella.", "fit": "okay"}
+    ]},
+    {"id": "camembert", "match": ["camembert"], "options": [
+      {"name": "Brie", "amount": "1:1", "note": "", "fit": "close"}
+    ]},
+    {"id": "langoustine", "match": ["langoustine"], "exclude": ["shell", "broth"], "options": [
+      {"name": "Large head-on shrimp or small lobster tails", "amount": "1:1 by weight", "note": "", "fit": "okay"}
+    ]},
+    {"id": "prawns", "match": ["blue prawn", "tiger shrimp"], "options": [
+      {"name": "Large shell-on shrimp", "amount": "1:1", "note": "", "fit": "close"}
+    ]},
+    {"id": "dungeness", "match": ["dungeness"], "options": [
+      {"name": "Lump blue crab or cooked king crab", "amount": "1:1", "note": "", "fit": "close"}
+    ]},
+    {"id": "scallops", "match": ["diver scallop"], "options": [
+      {"name": "Dry-packed sea scallops", "amount": "1:1", "note": "Ask for dry-packed so they sear instead of steam.", "fit": "close"}
+    ]},
+    {"id": "bluefin", "match": ["bluefin"], "options": [
+      {"name": "Sushi-grade yellowfin (ahi) tuna", "amount": "1:1", "note": "Leaner and less rich.", "fit": "okay"}
+    ]},
+    {"id": "hamachi", "match": ["hamachi", "kampachi"], "options": [
+      {"name": "Sashimi-grade yellowtail, sea bream or fluke", "amount": "1:1", "note": "", "fit": "okay"}
+    ]},
+    {"id": "black-cod", "match": ["black cod"], "options": [
+      {"name": "Sablefish (the same fish) or salmon fillets", "amount": "1:1", "note": "Salmon is a fine stand-in for rich, flaky texture.", "fit": "okay"}
+    ]},
+    {"id": "bresse", "match": ["bresse chicken", "corn-fed hen"], "options": [
+      {"name": "Free-range whole chicken or poussin", "amount": "1:1", "note": "", "fit": "close"}
+    ]},
+    {"id": "moulard", "match": ["moulard"], "options": [
+      {"name": "Pekin (Long Island) duck breasts", "amount": "1:1", "note": "Smaller; shorten the cooking time.", "fit": "close"}
+    ]},
+    {"id": "lamb-saddle", "match": ["lamb saddle"], "options": [
+      {"name": "Rack or boneless loin of lamb", "amount": "1:1", "note": "", "fit": "close"}
+    ]},
+    {"id": "sweetbreads", "match": ["sweetbread"], "options": [
+      {"name": "Veal sweetbreads", "amount": "1:1", "note": "Preferred for tenderness and mild flavor.", "fit": "close"}
+    ]},
+    {"id": "quail-eggs", "match": ["quail egg"], "options": [
+      {"name": "Small chicken eggs", "amount": "1 chicken egg per 3 quail eggs", "note": "Adjust cooking time.", "fit": "okay"}
+    ]},
+    {"id": "ground-veal", "match": ["ground veal"], "options": [
+      {"name": "Ground pork + ground beef, half and half", "amount": "1:1", "note": "", "fit": "okay"}
+    ]},
+    {"id": "veal-stock", "match": ["veal stock"], "exclude": [" or "], "options": [
+      {"name": "Low-sodium beef stock reduced by a third", "amount": "1:1", "note": "A little unflavored gelatin adds body.", "fit": "okay"}
+    ]},
+    {"id": "mexican-oregano", "match": ["mexican oregano"], "options": [
+      {"name": "Mediterranean oregano + a pinch of marjoram", "amount": "1:1", "note": "", "fit": "okay"}
+    ]},
+    {"id": "ancho", "match": ["ancho"], "exclude": [" or "], "options": [
+      {"name": "Dried pasilla or mulato chiles", "amount": "1:1", "note": "", "fit": "close"}
+    ]},
+    {"id": "guajillo", "match": ["guajillo"], "exclude": [" or "], "options": [
+      {"name": "Dried ancho + a pinch of cayenne", "amount": "1:1", "note": "", "fit": "okay"}
+    ]},
+    {"id": "pasilla", "match": ["pasilla"], "options": [
+      {"name": "Dried ancho or mulato chiles", "amount": "1:1", "note": "", "fit": "close"}
+    ]},
+    {"id": "morita", "match": ["morita"], "options": [
+      {"name": "Canned chipotle in adobo", "amount": "1 chipotle per 1 dried morita", "note": "Smokier and saucier; reduce other liquid.", "fit": "close"}
+    ]},
+    {"id": "mole", "match": ["mole negro"], "options": [
+      {"name": "Jarred mole paste (Dona Maria)", "amount": "1:1, thinned with stock", "note": "", "fit": "okay"}
+    ]},
+    {"id": "masa", "match": ["blue heirloom masa", "blue corn masa", "heirloom blue corn masa"], "options": [
+      {"name": "Regular masa harina", "amount": "1:1", "note": "Color won't be blue; taste is nearly the same.", "fit": "close"}
+    ]},
+    {"id": "tomatillo", "match": ["tomatillo"], "options": [
+      {"name": "Canned tomatillos, or green tomatoes + lime juice", "amount": "1:1", "note": "", "fit": "close"}
+    ]},
+    {"id": "habanero", "match": ["habanero"], "options": [
+      {"name": "Scotch bonnet, or serrano for less heat", "amount": "1:1", "note": "", "fit": "close"}
+    ]},
+    {"id": "lemongrass", "match": ["lemongrass"], "options": [
+      {"name": "Lemon zest strips", "amount": "1 strip of zest per stalk", "note": "Use a wide peel and remove before serving.", "fit": "okay"}
+    ]},
+    {"id": "tajin", "match": ["tajin"], "options": [
+      {"name": "Chili powder + lime zest + salt", "amount": "1:1", "note": "", "fit": "close"}
+    ]},
+    {"id": "ceylon-cinnamon", "match": ["ceylon cinnamon"], "options": [
+      {"name": "Cassia cinnamon", "amount": "Use about 3/4", "note": "Stronger and spicier.", "fit": "close"}
+    ]},
+    {"id": "bergamot", "match": ["bergamot peel"], "options": [
+      {"name": "Orange peel + a little lemon peel", "amount": "1:1", "note": "Or steep Earl Grey tea for the aroma.", "fit": "okay"}
+    ]},
+    {"id": "brioche", "match": ["brioche"], "options": [
+      {"name": "Challah, potato rolls, or soft white bread", "amount": "1:1", "note": "", "fit": "close"}
+    ]}
+  ]
+}

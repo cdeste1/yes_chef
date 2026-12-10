@@ -7,6 +7,10 @@ class FavoritesService {
 
   static const String _prefsKey = 'favorite_recipe_slugs';
 
+  /// Saved recipes allowed before the unlock is required. Enforced in
+  /// save_gate.dart, not here, so un-saving and migrations stay unrestricted.
+  static const int freeSaveLimit = 5;
+
   /// Reactive set of favorited recipe slugs. Wrap dependent UI in
   /// `ValueListenableBuilder<Set<String>>` rather than polling isFavorite().
   static final ValueNotifier<Set<String>> favoritesNotifier =

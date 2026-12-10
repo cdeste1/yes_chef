@@ -12,6 +12,8 @@ import '../services/purchase_service.dart';
 import '../services/recipe_export_service.dart';
 import '../widgets/ad_banner.dart';
 import '../widgets/nugget_promo_banner.dart';
+import '../widgets/ingredient_line.dart';
+import '../widgets/save_gate.dart';
 import 'cook_mode_paywall_screen.dart';
 import 'cook_mode_screen.dart';
 
@@ -161,15 +163,20 @@ class RecipeDetailScreen extends StatelessWidget {
       );
       if (unlocked != true || !purchases.isPurchased) return;
     } else if (!purchases.isPurchased) {
+      // Live StoreKit price (follows scheduled price changes and regions);
+      // no number at all if the product hasn't loaded, never a stale one.
+      final livePrice = purchases.product?.price;
+      final unlockCopy = livePrice == null
+          ? 'a one-time unlock for unlimited use.'
+          : 'a one-time $livePrice unlock for unlimited use.';
       final proceed = await showDialog<bool>(
         context: context,
         builder: (dialogContext) => AlertDialog(
           backgroundColor: const Color(0xFF1E1E1E),
           title: const Text('This one\'s on us', style: TextStyle(color: Colors.white)),
-          content: const Text(
-            'Your first Cook Mode is free — after this one, it\'s a one-time '
-            '\$2.99 unlock for unlimited use.',
-            style: TextStyle(color: Colors.white70),
+          content: Text(
+            'Your first Cook Mode is free — after this one, it\'s $unlockCopy',
+            style: const TextStyle(color: Colors.white70),
           ),
           actions: [
             TextButton(
@@ -251,7 +258,7 @@ class RecipeDetailScreen extends StatelessWidget {
             label: 'Save',
             onPressed: () {
               AnalyticsService.saveNudgeTapped(recipe.name);
-              FavoritesService.toggleFavorite(recipe.slug);
+              if (context.mounted) toggleSaveGated(context, recipe);
             },
           ),
         ),
@@ -260,7 +267,11 @@ class RecipeDetailScreen extends StatelessWidget {
   }
 
   Future<void> _showPostFreePrompt(BuildContext context, Recipe recipe) async {
-    final price = PurchaseService.instance.product?.price ?? '\$2.99';
+    // Live StoreKit price only; no number if it hasn't loaded.
+    final livePrice = PurchaseService.instance.product?.price;
+    final oneTime = livePrice == null
+        ? 'as a one-time purchase'
+        : 'for $livePrice, one time';
     AnalyticsService.postFreePromptShown(recipe.name);
     final unlock = await showModalBottomSheet<bool>(
       context: context,
@@ -283,7 +294,7 @@ class RecipeDetailScreen extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 'That was your free cook. Unlock unlimited Cook Mode and PDF '
-                'export for $price, one time.',
+                'export $oneTime.',
                 style: const TextStyle(color: Colors.white70, fontSize: 15, height: 1.4),
               ),
               const SizedBox(height: 20),
@@ -376,10 +387,12 @@ class RecipeDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: Alignment.centerLeft,
-          child: Text(recipe.name),
+        title: Image.asset(
+          'assets/Photos/YesChefLogo_transparent.png',
+          height: 36,
+          cacheHeight: 120,
+          fit: BoxFit.fitHeight,
+          semanticLabel: 'Yes Chef',
         ),
         actions: [
           ValueListenableBuilder<Set<String>>(
@@ -392,7 +405,7 @@ class RecipeDetailScreen extends StatelessWidget {
                   color: isFavorite ? const Color(0xFFF58220) : null,
                 ),
                 tooltip: isFavorite ? 'Remove from Saved Recipes' : 'Save recipe',
-                onPressed: () => FavoritesService.toggleFavorite(recipe.slug),
+                onPressed: () => toggleSaveGated(context, recipe),
               );
             },
           ),
@@ -427,6 +440,18 @@ class RecipeDetailScreen extends StatelessWidget {
               recipe: recipe,
               hasCookableSteps: _hasCookableSteps,
               onTry: () => _openCookMode(context, recipe, source: 'teaser'),
+            ),
+
+            // ===== Recipe title =====
+            Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: Text(
+                recipe.name,
+                style: Theme.of(context)
+                    .textTheme
+                    .headlineSmall
+                    ?.copyWith(fontWeight: FontWeight.bold),
+              ),
             ),
 
             // ===== Cook Mode hero button =====
@@ -514,15 +539,9 @@ class RecipeDetailScreen extends StatelessWidget {
               const Text('Ingredients:',
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
               const SizedBox(height: 6),
-              ...recipe.ingredients.map((ing) => Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 2.0),
-                    child: Text(
-                      '• '
-                      '${ing.quantity.isNotEmpty ? '${ing.quantity} - ' : ''}'
-                      '${ing.item}'
-                      '${ing.note.isNotEmpty ? ' (${ing.note})' : ''}',
-                      style: const TextStyle(fontSize: 15, height: 1.4),
-                    ),
+              ...recipe.ingredients.map((ing) => IngredientLine(
+                    ingredient: ing,
+                    style: const TextStyle(fontSize: 15, height: 1.4),
                   )),
             ],
 
@@ -733,15 +752,10 @@ class RecipeDetailScreen extends StatelessWidget {
 
           const Text('Ingredients:',
               style: TextStyle(fontWeight: FontWeight.w600)),
-          ...sub.ingredients.map((ing) => Padding(
-                padding: const EdgeInsets.symmetric(vertical: 1.5),
-                child: Text(
-                  '• '
-                  '${ing.quantity.isNotEmpty ? '${ing.quantity} - ' : ''}'
-                  '${ing.item}'
-                  '${ing.note.isNotEmpty ? ' (${ing.note})' : ''}',
-                  style: const TextStyle(fontSize: 15),
-                ),
+          ...sub.ingredients.map((ing) => IngredientLine(
+                ingredient: ing,
+                verticalPadding: 1.5,
+                style: const TextStyle(fontSize: 15),
               )),
           const SizedBox(height: 8),
 

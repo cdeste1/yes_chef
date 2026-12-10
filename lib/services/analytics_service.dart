@@ -123,6 +123,34 @@ class AnalyticsService {
     );
   }
 
+  static void saveLimitShown(String recipeName) {
+    Posthog().capture(
+      eventName: 'save_limit_shown',
+      properties: {'recipe_name': recipeName},
+    );
+  }
+
+  static void saveLimitTapped(String recipeName) {
+    Posthog().capture(
+      eventName: 'save_limit_tapped',
+      properties: {'recipe_name': recipeName},
+    );
+  }
+
+  static void substitutionViewed(String ingredient) {
+    Posthog().capture(
+      eventName: 'substitution_viewed',
+      properties: {'ingredient': ingredient},
+    );
+  }
+
+  static void substitutionUnlockTapped(String ingredient) {
+    Posthog().capture(
+      eventName: 'substitution_unlock_tapped',
+      properties: {'ingredient': ingredient},
+    );
+  }
+
   static void cookModePaywallShown(String recipeName) {
     Posthog().capture(
       eventName: 'cook_mode_paywall_shown',
@@ -130,8 +158,47 @@ class AnalyticsService {
     );
   }
 
-  static void cookModePurchased() {
-    Posthog().capture(eventName: 'cook_mode_purchased');
+  // Between paywall_shown and purchased: without these, a drop at the
+  // paywall can't be told apart (never tapped Buy vs. cancelled the Apple
+  // sheet vs. payment error).
+  static void cookModePurchaseStarted() {
+    Posthog().capture(eventName: 'cook_mode_purchase_started');
+  }
+
+  static void cookModePurchaseCanceled() {
+    Posthog().capture(eventName: 'cook_mode_purchase_canceled');
+  }
+
+  static void cookModePurchaseFailed(String message) {
+    Posthog().capture(
+      eventName: 'cook_mode_purchase_failed',
+      properties: {'error': message},
+    );
+  }
+
+  // Redeem-code unlocks (comps, contributors, testers) are NOT sales. Kept as
+  // a separate event so cook_mode_purchased stays a clean count of paid
+  // App Store purchases.
+  static void cookModeCodeRedeemed() {
+    Posthog().capture(eventName: 'cook_mode_code_redeemed');
+  }
+
+  static void cookModePurchased({
+    required String productId,
+    String? price,
+    String? currency,
+    double? rawPrice,
+  }) {
+    Posthog().capture(
+      eventName: 'cook_mode_purchased',
+      properties: {
+        'product_id': productId,
+        if (price != null) 'price': price,
+        if (currency != null) 'currency': currency,
+        // Numeric so PostHog can SUM it (revenue) in insights.
+        if (rawPrice != null) 'revenue': rawPrice,
+      },
+    );
   }
 
   static void cookModeRestored() {

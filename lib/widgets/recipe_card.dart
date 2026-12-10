@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../models/recipe_model.dart';
 import '../screens/recipe_detail_screen.dart';
+import 'cook_mode_badge.dart';
 
 /// Image-on-top card used for recipe carousels/lists on the home screen
 /// and the saved-recipes screen. Extracted from HomeScreen's original
@@ -31,11 +32,12 @@ class RecipeCard extends StatelessWidget {
             if (recipe.imageUrl.isNotEmpty)
               ClipRRect(
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-                child: CachedNetworkImage(
+                child: Stack(children: [CachedNetworkImage(
                   imageUrl: recipe.imageUrl,
                   height: height,
                   width: double.infinity,
                   fit: BoxFit.cover,
+                  memCacheWidth: 800,
                   placeholder: (context, url) => Container(
                     height: height,
                     color: Colors.grey[300],
@@ -49,6 +51,12 @@ class RecipeCard extends StatelessWidget {
                     child: const Icon(Icons.image_not_supported),
                   ),
                 ),
+                  Positioned(
+                    top: 8,
+                    right: 8,
+                    child: CookModeBadge(recipe: recipe),
+                  ),
+                ]),
               ),
             Padding(
               padding: const EdgeInsets.all(8),

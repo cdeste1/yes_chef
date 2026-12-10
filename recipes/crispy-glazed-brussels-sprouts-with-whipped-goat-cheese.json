@@ -1,13 +1,115 @@
 {
   "name": "Crispy Glazed Brussels Sprouts with Whipped Goat Cheese",
-  "source": "Inspired by Rafi Fronzaglia (@rafifronz)",
-  "chef": "Yes Chef! Kitchen",
-  "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/crispy-glazed-brussels-sprouts-with-whipped-goat-cheese.webp",
-  "yield": "4",
   "description": "Brussels sprouts roasted until shatteringly crisp with Meat Church Honey Hog, tossed in a sticky honey, bacon and grain mustard glaze, and piled over silky whipped goat cheese.",
   "headnote": "This is the Brussels sprouts recipe for people who swear they hate Brussels sprouts. The trick is heat and patience: blanch them first so the centers go tender, then roast cut side down on a screaming-hot pan and don't touch them until the edges look almost burnt. That char is where the nutty, caramelized flavor lives. The glaze starts with rendered bacon, then shallot, honey, cider vinegar and whole-grain mustard, so it's sweet, smoky and sharp all at once. The sprouts go into it hot so every leaf gets coated, then land on a bed of goat cheese whipped with heavy cream, which cools the heat and gives you something to drag every bite through. Make the goat cheese up to two days ahead; roast the sprouts right before serving so they stay crisp.",
   "category": "Sides",
   "keywords": "brussels sprouts, crispy, glaze, bacon, goat cheese, side dish, holiday, vegetables",
+  "yield": "4",
+  "source": "Inspired by Rafi Fronzaglia (@rafifronz)",
+  "chef": "Yes Chef! Kitchen",
+  "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/crispy-glazed-brussels-sprouts-with-whipped-goat-cheese.webp",
+  "ingredients": [
+    {
+      "quantity": "2 lb",
+      "item": "Brussels sprouts",
+      "note": "trimmed and halved; quarter any large ones"
+    },
+    {
+      "quantity": "3 tbsp",
+      "item": "Avocado oil",
+      "note": "or another high-heat oil"
+    },
+    {
+      "quantity": "1 tbsp",
+      "item": "Meat Church Honey Hog",
+      "note": ""
+    },
+    {
+      "quantity": "to taste",
+      "item": "Kosher salt",
+      "note": "Honey Hog is already salted"
+    },
+    {
+      "quantity": "1/2 tsp",
+      "item": "Black pepper",
+      "note": ""
+    },
+    {
+      "quantity": "1 batch",
+      "item": "Whipped Goat Cheese",
+      "note": "see sub-recipe"
+    },
+    {
+      "quantity": "1 batch",
+      "item": "Bacon Honey Mustard Glaze",
+      "note": "see sub-recipe"
+    },
+    {
+      "quantity": "pinch",
+      "item": "Flaky sea salt",
+      "note": ""
+    }
+  ],
+  "steps": [
+    {
+      "instruction": "Make the Whipped Goat Cheese and refrigerate until ready to plate."
+    },
+    {
+      "instruction": "Place a large rimmed baking sheet in the oven and preheat to 450°F (230°C)."
+    },
+    {
+      "instruction": "Bring a large pot of salted water to a boil. Blanch the Brussels sprouts for 3 minutes, then drain."
+    },
+    {
+      "instruction": "Spread the sprouts cut side down on a towel and let them steam off for 5 minutes, then pat completely dry."
+    },
+    {
+      "instruction": "Toss the sprouts in a large bowl with the avocado oil, Meat Church Honey Hog and black pepper until evenly coated."
+    },
+    {
+      "instruction": "Carefully remove the hot sheet from the oven and arrange the sprouts cut side down with space between them. Use two sheets if crowded."
+    },
+    {
+      "instruction": "Roast for 20-25 minutes without stirring, until the cut sides are deep brown and nearly black at the edges."
+    },
+    {
+      "instruction": "Flip and roast for 5-10 minutes more, until the outer leaves are crisp."
+    },
+    {
+      "instruction": "While the sprouts roast, make the Bacon Honey Mustard Glaze."
+    },
+    {
+      "instruction": "Transfer the hot sprouts to a large bowl, pour over the warm glaze and toss until every piece is coated. Taste and add kosher salt if needed."
+    },
+    {
+      "instruction": "Spread a spoonful of whipped goat cheese into a round in the center of each plate."
+    },
+    {
+      "instruction": "Pile the glazed sprouts high on top of the goat cheese."
+    },
+    {
+      "instruction": "Scatter the reserved bacon over the sprouts and around the plate, finish with flaky sea salt and serve immediately while crisp."
+    }
+  ],
+  "specialtools": [
+    {
+      "item": "Food Processor",
+      "link": "https://www.amazon.com/dp/B01LZIHVTC?tag=tryyeschef-20"
+    },
+    {
+      "item": "Heavy Carbon Steel or All-Clad Baking Sheet",
+      "link": "https://www.amazon.com/dp/B0BGQG1J2R?tag=tryyeschef-20"
+    },
+    {
+      "item": "Saucepan with heavy base",
+      "link": "https://www.amazon.com/dp/B0B29LF8LB?tag=tryyeschef-20"
+    },
+    {
+      "item": "Meat Church Honey Hog",
+      "link": "https://www.amazon.com/dp/B094Q3H4QZ?tag=yeschef0A02-20"
+    }
+  ],
+  "winePairings": [],
   "sub_recipes": [
     {
       "name": "Whipped Goat Cheese",
@@ -41,17 +143,13 @@
       ],
       "steps": [
         {
-          "number": 1,
           "instruction": "Add the goat cheese, heavy cream, olive oil, lemon zest, lemon juice and salt to a food processor."
         },
         {
-          "number": 2,
           "instruction": "Blend for 1-2 minutes, scraping down the sides once, until smooth, light and fluffy. Add another splash of cream if it's too stiff to swoosh."
         },
         {
-          "number": 3,
-          "instruction": "Taste and adjust salt and lemon. Refrigerate until ready to plate.",
-          "note": "Can be made up to 2 days ahead"
+          "instruction": "Taste and adjust salt and lemon. Refrigerate until ready to plate."
         }
       ]
     },
@@ -107,147 +205,27 @@
       ],
       "steps": [
         {
-          "number": 1,
           "instruction": "Cook the bacon in a small saucepan over medium heat for 6-8 minutes, until crisp and the fat has rendered."
         },
         {
-          "number": 2,
           "instruction": "Remove the bacon with a slotted spoon to a paper towel. Pour off all but about 1 tbsp of the fat."
         },
         {
-          "number": 3,
           "instruction": "Add the butter and shallot to the pan and cook for 2-3 minutes, until soft and translucent."
         },
         {
-          "number": 4,
           "instruction": "Add the garlic and cook for 30 seconds, until fragrant."
         },
         {
-          "number": 5,
           "instruction": "Stir in the honey, apple cider vinegar, balsamic vinegar and whole-grain mustard. Bring to a simmer."
         },
         {
-          "number": 6,
-          "instruction": "Simmer for 4-6 minutes, stirring occasionally, until syrupy and it coats the back of a spoon.",
-          "note": "It thickens more as it cools; loosen with a splash of water if needed"
+          "instruction": "Simmer for 4-6 minutes, stirring occasionally, until syrupy and it coats the back of a spoon."
         },
         {
-          "number": 7,
           "instruction": "Remove from the heat, stir about two-thirds of the bacon back in and season with a pinch of salt. Reserve the remaining bacon for garnish. Keep warm."
         }
       ]
-    }
-  ],
-  "ingredients": [
-    {
-      "item": "Brussels sprouts",
-      "quantity": "2 lb",
-      "note": "trimmed and halved; quarter any large ones"
-    },
-    {
-      "item": "Avocado oil",
-      "quantity": "3 tbsp",
-      "note": "or another high-heat oil"
-    },
-    {
-      "item": "Meat Church Honey Hog",
-      "quantity": "1 tbsp",
-      "note": ""
-    },
-    {
-      "item": "Kosher salt",
-      "quantity": "to taste",
-      "note": "Honey Hog is already salted"
-    },
-    {
-      "item": "Black pepper",
-      "quantity": "1/2 tsp",
-      "note": ""
-    },
-    {
-      "item": "Whipped Goat Cheese",
-      "quantity": "1 batch",
-      "note": "see sub-recipe"
-    },
-    {
-      "item": "Bacon Honey Mustard Glaze",
-      "quantity": "1 batch",
-      "note": "see sub-recipe"
-    },
-    {
-      "item": "Flaky sea salt",
-      "quantity": "pinch",
-      "note": ""
-    }
-  ],
-  "specialtools": [
-    {
-      "item": "Food Processor",
-      "link": "https://www.amazon.com/dp/B01LZIHVTC?tag=tryyeschef-20"
-    },
-    {
-      "item": "Heavy Carbon Steel or All-Clad Baking Sheet",
-      "link": "https://www.amazon.com/dp/B0BGQG1J2R?tag=tryyeschef-20"
-    },
-    {
-      "item": "Saucepan with heavy base",
-      "link": "https://www.amazon.com/dp/B0B29LF8LB?tag=tryyeschef-20"
-    }
-  ],
-  "steps": [
-    {
-      "number": 1,
-      "instruction": "Make the Whipped Goat Cheese and refrigerate until ready to plate."
-    },
-    {
-      "number": 2,
-      "instruction": "Place a large rimmed baking sheet in the oven and preheat to 450°F (230°C)."
-    },
-    {
-      "number": 3,
-      "instruction": "Bring a large pot of salted water to a boil. Blanch the Brussels sprouts for 3 minutes, then drain."
-    },
-    {
-      "number": 4,
-      "instruction": "Spread the sprouts cut side down on a towel and let them steam off for 5 minutes, then pat completely dry.",
-      "note": "Any surface moisture will keep them from crisping"
-    },
-    {
-      "number": 5,
-      "instruction": "Toss the sprouts in a large bowl with the avocado oil, Meat Church Honey Hog and black pepper until evenly coated."
-    },
-    {
-      "number": 6,
-      "instruction": "Carefully remove the hot sheet from the oven and arrange the sprouts cut side down with space between them. Use two sheets if crowded."
-    },
-    {
-      "number": 7,
-      "instruction": "Roast for 20-25 minutes without stirring, until the cut sides are deep brown and nearly black at the edges.",
-      "note": "Honey Hog has sugar in it, so start checking at 18 minutes"
-    },
-    {
-      "number": 8,
-      "instruction": "Flip and roast for 5-10 minutes more, until the outer leaves are crisp."
-    },
-    {
-      "number": 9,
-      "instruction": "While the sprouts roast, make the Bacon Honey Mustard Glaze."
-    },
-    {
-      "number": 10,
-      "instruction": "Transfer the hot sprouts to a large bowl, pour over the warm glaze and toss until every piece is coated. Taste and add kosher salt if needed."
-    },
-    {
-      "number": 11,
-      "instruction": "Spread a spoonful of whipped goat cheese into a round in the center of each plate."
-    },
-    {
-      "number": 12,
-      "instruction": "Pile the glazed sprouts high on top of the goat cheese."
-    },
-    {
-      "number": 13,
-      "instruction": "Scatter the reserved bacon over the sprouts and around the plate, finish with flaky sea salt and serve immediately while crisp."
     }
   ]
 }

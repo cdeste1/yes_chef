@@ -85,13 +85,20 @@ class _CookModeNudgeState extends State<_CookModeNudge> {
               const Text(
                 'Hands covered in flour?',
                 style: TextStyle(
-                    color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold),
+                  color: Colors.white,
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 8),
               const Text(
                 'Cook Mode reads each step aloud and listens for "Next", '
                 '"Back" and "Timer, five minutes." Your first one is free.',
-                style: TextStyle(color: Colors.white70, fontSize: 15, height: 1.4),
+                style: TextStyle(
+                  color: Colors.white70,
+                  fontSize: 15,
+                  height: 1.4,
+                ),
               ),
               const SizedBox(height: 20),
               SizedBox(
@@ -103,15 +110,19 @@ class _CookModeNudgeState extends State<_CookModeNudge> {
                     padding: const EdgeInsets.symmetric(vertical: 14),
                   ),
                   onPressed: () => Navigator.pop(sheetContext, true),
-                  child: const Text('Try Cook Mode free',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  child: const Text(
+                    'Try Cook Mode free',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
                 ),
               ),
               Center(
                 child: TextButton(
                   onPressed: () => Navigator.pop(sheetContext, false),
-                  child: const Text('Not now',
-                      style: TextStyle(color: Colors.white54)),
+                  child: const Text(
+                    'Not now',
+                    style: TextStyle(color: Colors.white54),
+                  ),
                 ),
               ),
             ],
@@ -149,8 +160,11 @@ class RecipeDetailScreen extends StatelessWidget {
       recipe.steps.isNotEmpty ||
       recipe.subRecipes.any((sub) => sub.steps.isNotEmpty);
 
-  Future<void> _openCookMode(BuildContext context, Recipe recipe,
-      {required String source}) async {
+  Future<void> _openCookMode(
+    BuildContext context,
+    Recipe recipe, {
+    required String source,
+  }) async {
     AnalyticsService.cookModeButtonTapped(recipe.name, source: source);
     final purchases = PurchaseService.instance;
     bool wasFreeUse = false;
@@ -173,7 +187,10 @@ class RecipeDetailScreen extends StatelessWidget {
         context: context,
         builder: (dialogContext) => AlertDialog(
           backgroundColor: const Color(0xFF1E1E1E),
-          title: const Text('This one\'s on us', style: TextStyle(color: Colors.white)),
+          title: const Text(
+            'This one\'s on us',
+            style: TextStyle(color: Colors.white),
+          ),
           content: Text(
             'Your first Cook Mode is free — after this one, it\'s $unlockCopy',
             style: const TextStyle(color: Colors.white70),
@@ -216,8 +233,11 @@ class RecipeDetailScreen extends StatelessWidget {
   // one prompt fires: the unlock offer (non-buyers) or the App Store rating
   // (buyers, from their 2nd finished cook). The save-recipe nudge is a quiet
   // snackbar and only shows when no rating prompt did.
-  Future<void> _afterFinishedCook(BuildContext context, Recipe recipe,
-      {required bool wasFreeUse}) async {
+  Future<void> _afterFinishedCook(
+    BuildContext context,
+    Recipe recipe, {
+    required bool wasFreeUse,
+  }) async {
     AnalyticsService.cookModeCompleted(recipe.name, wasFreeUse: wasFreeUse);
 
     var count = 1;
@@ -289,13 +309,20 @@ class RecipeDetailScreen extends StatelessWidget {
               const Text(
                 'Liked cooking hands-free?',
                 style: TextStyle(
-                    color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold),
+                  color: Colors.white,
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 8),
               Text(
                 'That was your free cook. Unlock unlimited Cook Mode and PDF '
                 'export $oneTime.',
-                style: const TextStyle(color: Colors.white70, fontSize: 15, height: 1.4),
+                style: const TextStyle(
+                  color: Colors.white70,
+                  fontSize: 15,
+                  height: 1.4,
+                ),
               ),
               const SizedBox(height: 20),
               SizedBox(
@@ -307,15 +334,19 @@ class RecipeDetailScreen extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 14),
                   ),
                   onPressed: () => Navigator.pop(sheetContext, true),
-                  child: const Text('Unlock Cook Mode',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  child: const Text(
+                    'Unlock Cook Mode',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
                 ),
               ),
               Center(
                 child: TextButton(
                   onPressed: () => Navigator.pop(sheetContext, false),
-                  child: const Text('Maybe later',
-                      style: TextStyle(color: Colors.white54)),
+                  child: const Text(
+                    'Maybe later',
+                    style: TextStyle(color: Colors.white54),
+                  ),
                 ),
               ),
             ],
@@ -341,8 +372,9 @@ class RecipeDetailScreen extends StatelessWidget {
     SharePlus.instance.share(
       ShareParams(
         text: '${recipe.name}\n${recipe.shareUrl}',
-        sharePositionOrigin:
-            box != null ? box.localToGlobal(Offset.zero) & box.size : null,
+        sharePositionOrigin: box != null
+            ? box.localToGlobal(Offset.zero) & box.size
+            : null,
       ),
     );
   }
@@ -362,10 +394,12 @@ class RecipeDetailScreen extends StatelessWidget {
   Future<void> _copyRecipe(BuildContext context) async {
     if (!await _requireUnlock(context) || !context.mounted) return;
     await Clipboard.setData(
-        ClipboardData(text: RecipeExportService.toPlainText(recipe)));
+      ClipboardData(text: RecipeExportService.toPlainText(recipe)),
+    );
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Recipe copied')));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('Recipe copied')));
   }
 
   Future<void> _exportPdf(BuildContext context) async {
@@ -379,7 +413,8 @@ class RecipeDetailScreen extends StatelessWidget {
     } catch (_) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Couldn't create the PDF. Try again.")));
+        const SnackBar(content: Text("Couldn't create the PDF. Try again.")),
+      );
     }
   }
 
@@ -404,7 +439,9 @@ class RecipeDetailScreen extends StatelessWidget {
                   isFavorite ? Icons.favorite : Icons.favorite_border,
                   color: isFavorite ? const Color(0xFFF58220) : null,
                 ),
-                tooltip: isFavorite ? 'Remove from Saved Recipes' : 'Save recipe',
+                tooltip: isFavorite
+                    ? 'Remove from Saved Recipes'
+                    : 'Save recipe',
                 onPressed: () => toggleSaveGated(context, recipe),
               );
             },
@@ -429,310 +466,379 @@ class RecipeDetailScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Fires recipe_viewed, logs button impressions, and shows the
-            // one-time Cook Mode teaser. Renders nothing itself.
-            _CookModeNudge(
-              recipe: recipe,
-              hasCookableSteps: _hasCookableSteps,
-              onTry: () => _openCookMode(context, recipe, source: 'teaser'),
+      body: Column(
+        children: [
+          // Kept outside the narrow/wide switch so folding or rotating the
+          // device doesn't recreate it and re-fire recipe_viewed or the teaser.
+          // Fires recipe_viewed, logs button impressions, and shows the
+          // one-time Cook Mode teaser. Renders nothing itself.
+          _CookModeNudge(
+            recipe: recipe,
+            hasCookableSteps: _hasCookableSteps,
+            onTry: () => _openCookMode(context, recipe, source: 'teaser'),
+          ),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, constraints) =>
+                  constraints.maxWidth >= _wideBreakpoint
+                  ? _wideBody(context)
+                  : _narrowBody(context),
             ),
-
-            // ===== Recipe title =====
-            Padding(
-              padding: const EdgeInsets.only(bottom: 16),
-              child: Text(
-                recipe.name,
-                style: Theme.of(context)
-                    .textTheme
-                    .headlineSmall
-                    ?.copyWith(fontWeight: FontWeight.bold),
-              ),
-            ),
-
-            // ===== Cook Mode hero button =====
-            if (_hasCookableSteps)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 16),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton.icon(
-                    icon: const Icon(Icons.mic, size: 22),
-                    label: const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 14),
-                      child: Text(
-                        'Cook hands-free with your voice',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFF58220),
-                      foregroundColor: Colors.white,
-                    ),
-                    onPressed: () => _openCookMode(context, recipe, source: 'hero'),
-                  ),
-                ),
-              ),
-
-            // ===== Recipe Info =====
-            if (recipe.imageUrl.isNotEmpty)
-                 Padding(
-                  padding: const EdgeInsets.only(bottom: 16.0),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: CachedNetworkImage(
-                      imageUrl: recipe.imageUrl,
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                      height: 300,
-                      placeholder: (context, url) => Container(
-                        height: 300,
-                        color: Colors.grey[300],
-                        alignment: Alignment.center,
-                        child: const CircularProgressIndicator(),
-                      ),
-                      errorWidget: (context, url, error) => Container(
-                        height: 300,
-                        color: Colors.grey[300],
-                        alignment: Alignment.center,
-                        child: const Text('Image failed to load'),
-                      ),
-                    ),
-                  ),
-                ),
-            if (recipe.source.isNotEmpty)
-              Text(
-                'Source: ${recipe.source}',
-                style: const TextStyle(fontStyle: FontStyle.italic),
-              ),
-            if (recipe.chef.isNotEmpty)
-              Text(
-                'Inspiring Chef: ${recipe.chef}',
-                style: const TextStyle(fontStyle: FontStyle.italic),
-              ),
-            if (recipe.description.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              Text(
-                recipe.description,
-                style: const TextStyle(fontSize: 16),
-              ),
-              
-            ],
-            if (recipe.yieldInfo.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              Text(
-                recipe.yieldInfo,
-                style: const TextStyle(fontSize: 16),
-              ),
-              
-            ],
-
-            const SizedBox(height: 16),
-            const Divider(thickness: 1),
-
-            // ===== Ingredients =====
-            if (recipe.ingredients.isNotEmpty) ...[
-              const Text('Ingredients:',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-              const SizedBox(height: 6),
-              ...recipe.ingredients.map((ing) => IngredientLine(
-                    ingredient: ing,
-                    style: const TextStyle(fontSize: 15, height: 1.4),
-                  )),
-            ],
-
-            const SizedBox(height: 16),
-            const Divider(thickness: 1),
-
-            if (recipe.specialtools.isNotEmpty) ...[
-              const SizedBox(height: 16),
-              const Divider(thickness: 1),
-              const Text(
-                'Speciality Items:',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-              ),
-              const SizedBox(height: 10),
-
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: recipe.specialtools
-                    .map((tool) => _SpecialToolChip(tool: tool))
-                    .toList(),
-              ),
-            ],
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16.0),
-              child: Text(
-                'Yes Chef! may earn a commission from qualifying purchases made through links in this app.',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context)
-                          .colorScheme
-                          .secondary
-                          .withValues(alpha: 0.5),
-                      fontStyle: FontStyle.italic,
-                      fontSize: 12,
-                      height: 1.4,
-                    ),
-                textAlign: TextAlign.center,
-              ),
-            ),
-
-            // ===== Sommelier’s Recommendation =====
-            if (recipe.winePairings.isNotEmpty) ...[
-              const SizedBox(height: 16),
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  gradient: LinearGradient(
-                    colors: [
-                      const Color(0xFF2B2B2B),
-                      const Color(0xFF1A1A1A),
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.8),
-                      blurRadius: 6,
-                      offset: const Offset(0, 3),
-                    )
-                  ],
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: const [
-                        Icon(Icons.wine_bar, color: Color(0xFFF58220)),
-                        SizedBox(width: 8),
-                        Text(
-                          "Sommelier’s Recommendation",
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-
-                    ...recipe.winePairings.map(
-                      (w) => Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "• ${w.name}",
-                              style: const TextStyle(
-                                fontSize: 16,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            if (w.notes.isNotEmpty)
-                              Padding(
-                                padding: const EdgeInsets.only(left: 14, top: 4),
-                                child: Text(
-                                  w.notes,
-                                  style: TextStyle(
-                                    color: Colors.white.withValues(alpha: 0.8),
-                                    fontSize: 14,
-                                  ),
-                                ),
-                              ),
-                            if (w.link.isNotEmpty)
-                              Padding(
-                                padding: const EdgeInsets.only(left: 14, top: 4),
-                                child: GestureDetector(
-                                  onTap: () async {
-                                    final uri = Uri.parse(w.link);
-                                    if (await canLaunchUrl(uri)) {
-                                      await launchUrl(uri,
-                                          mode: LaunchMode.externalApplication);
-                                    }
-                                  },
-                                  child: const Text(
-                                    'Shop this wine',
-                                    style: TextStyle(
-                                      color: Color(0xFFF58220),
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 13,
-                                      decoration: TextDecoration.underline,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-
-
-
-            // ===== Steps =====
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text('Steps:',
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-                if (_hasCookableSteps)
-                  ElevatedButton.icon(
-                    icon: const Icon(Icons.restaurant_menu, size: 18),
-                    label: const Text('Cook Mode'),
-                    onPressed: () => _openCookMode(context, recipe, source: 'steps'),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 6),
-            ...recipe.steps.asMap().entries.map(
-                  (entry) => Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8.0),
-                    child: Text(
-                      '${entry.key + 1}. ${entry.value.instruction}',
-                      style: const TextStyle(fontSize: 15, height: 1.5),
-                    ),
-                  ),
-                ),
-
-            const SizedBox(height: 16),
-
-            // ===== Sub-Recipes =====
-            if (recipe.subRecipes.isNotEmpty) ...[
-              const Divider(thickness: 1),
-              const Text('Sub-Recipes:',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-              const SizedBox(height: 8),
-              ...recipe.subRecipes.map((sub) => _buildSubRecipe(sub)),
-            ],
-
-            const SizedBox(height: 24),
-
-            // Ad banner + house ad — once per recipe page, not per sub-recipe
-            const NuggetPromoBanner(),
-            const AdBanner(),
-
-            const SizedBox(height: 16),
-
-            // ===== ⬇️ Added collapsible disclaimer =====
-            const RecipeDisclaimer(),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
+
+  /// Width at which the recipe page switches to two panes: photo and
+  /// ingredients on the left, steps on the right. Based on available width,
+  /// not device model, so it covers an unfolded foldable, iPads and phones
+  /// in landscape.
+  static const double _wideBreakpoint = 700;
+
+  Widget _narrowBody(BuildContext context) => SingleChildScrollView(
+    padding: const EdgeInsets.all(16),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ..._titleAndHero(context),
+        ..._mediaAndIngredients(context),
+        ..._toolsAndDisclosure(context),
+        ..._wineSection(context),
+        ..._stepsSection(context),
+        ..._subRecipesSection(context),
+        ..._footer(context),
+      ],
+    ),
+  );
+
+  Widget _wideBody(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Expanded(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ..._titleAndHero(context),
+              ..._mediaAndIngredients(context),
+              ..._toolsAndDisclosure(context),
+            ],
+          ),
+        ),
+      ),
+      const VerticalDivider(width: 1),
+      Expanded(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ..._stepsSection(context),
+              ..._subRecipesSection(context),
+              ..._wineSection(context),
+              ..._footer(context),
+            ],
+          ),
+        ),
+      ),
+    ],
+  );
+
+  List<Widget> _titleAndHero(BuildContext context) => [
+    // ===== Recipe title =====
+    Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Text(
+        recipe.name,
+        style: Theme.of(
+          context,
+        ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+      ),
+    ),
+
+    // ===== Cook Mode hero button =====
+    if (_hasCookableSteps)
+      Padding(
+        padding: const EdgeInsets.only(bottom: 16),
+        child: SizedBox(
+          width: double.infinity,
+          child: ElevatedButton.icon(
+            icon: const Icon(Icons.mic, size: 22),
+            label: const Padding(
+              padding: EdgeInsets.symmetric(vertical: 14),
+              child: Text(
+                'Cook hands-free with your voice',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+            ),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFFF58220),
+              foregroundColor: Colors.white,
+            ),
+            onPressed: () => _openCookMode(context, recipe, source: 'hero'),
+          ),
+        ),
+      ),
+  ];
+
+  List<Widget> _mediaAndIngredients(BuildContext context) => [
+    // ===== Recipe Info =====
+    if (recipe.imageUrl.isNotEmpty)
+      Padding(
+        padding: const EdgeInsets.only(bottom: 16.0),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: CachedNetworkImage(
+            imageUrl: recipe.imageUrl,
+            fit: BoxFit.cover,
+            width: double.infinity,
+            height: 300,
+            placeholder: (context, url) => Container(
+              height: 300,
+              color: Colors.grey[300],
+              alignment: Alignment.center,
+              child: const CircularProgressIndicator(),
+            ),
+            errorWidget: (context, url, error) => Container(
+              height: 300,
+              color: Colors.grey[300],
+              alignment: Alignment.center,
+              child: const Text('Image failed to load'),
+            ),
+          ),
+        ),
+      ),
+    if (recipe.source.isNotEmpty)
+      Text(
+        'Source: ${recipe.source}',
+        style: const TextStyle(fontStyle: FontStyle.italic),
+      ),
+    if (recipe.chef.isNotEmpty)
+      Text(
+        'Inspiring Chef: ${recipe.chef}',
+        style: const TextStyle(fontStyle: FontStyle.italic),
+      ),
+    if (recipe.description.isNotEmpty) ...[
+      const SizedBox(height: 12),
+      Text(recipe.description, style: const TextStyle(fontSize: 16)),
+    ],
+    if (recipe.yieldInfo.isNotEmpty) ...[
+      const SizedBox(height: 12),
+      Text(recipe.yieldInfo, style: const TextStyle(fontSize: 16)),
+    ],
+
+    const SizedBox(height: 16),
+    const Divider(thickness: 1),
+
+    // ===== Ingredients =====
+    if (recipe.ingredients.isNotEmpty) ...[
+      const Text(
+        'Ingredients:',
+        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+      ),
+      const SizedBox(height: 6),
+      ...recipe.ingredients.map(
+        (ing) => IngredientLine(
+          ingredient: ing,
+          style: const TextStyle(fontSize: 15, height: 1.4),
+        ),
+      ),
+    ],
+  ];
+
+  List<Widget> _toolsAndDisclosure(BuildContext context) => [
+    const SizedBox(height: 16),
+    const Divider(thickness: 1),
+
+    if (recipe.specialtools.isNotEmpty) ...[
+      const SizedBox(height: 16),
+      const Divider(thickness: 1),
+      const Text(
+        'Speciality Items:',
+        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+      ),
+      const SizedBox(height: 10),
+
+      Wrap(
+        spacing: 10,
+        runSpacing: 10,
+        children: recipe.specialtools
+            .map((tool) => _SpecialToolChip(tool: tool))
+            .toList(),
+      ),
+    ],
+    Padding(
+      padding: const EdgeInsets.symmetric(vertical: 16.0),
+      child: Text(
+        'Yes Chef! may earn a commission from qualifying purchases made through links in this app.',
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+          color: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.5),
+          fontStyle: FontStyle.italic,
+          fontSize: 12,
+          height: 1.4,
+        ),
+        textAlign: TextAlign.center,
+      ),
+    ),
+  ];
+
+  List<Widget> _wineSection(BuildContext context) => [
+    // ===== Sommelier’s Recommendation =====
+    if (recipe.winePairings.isNotEmpty) ...[
+      const SizedBox(height: 16),
+      Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          gradient: LinearGradient(
+            colors: [const Color(0xFF2B2B2B), const Color(0xFF1A1A1A)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.8),
+              blurRadius: 6,
+              offset: const Offset(0, 3),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: const [
+                Icon(Icons.wine_bar, color: Color(0xFFF58220)),
+                SizedBox(width: 8),
+                Text(
+                  "Sommelier’s Recommendation",
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+
+            ...recipe.winePairings.map(
+              (w) => Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "• ${w.name}",
+                      style: const TextStyle(
+                        fontSize: 16,
+                        color: Colors.white,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    if (w.notes.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 14, top: 4),
+                        child: Text(
+                          w.notes,
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.8),
+                            fontSize: 14,
+                          ),
+                        ),
+                      ),
+                    if (w.link.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 14, top: 4),
+                        child: GestureDetector(
+                          onTap: () async {
+                            final uri = Uri.parse(w.link);
+                            if (await canLaunchUrl(uri)) {
+                              await launchUrl(
+                                uri,
+                                mode: LaunchMode.externalApplication,
+                              );
+                            }
+                          },
+                          child: const Text(
+                            'Shop this wine',
+                            style: TextStyle(
+                              color: Color(0xFFF58220),
+                              fontWeight: FontWeight.w600,
+                              fontSize: 13,
+                              decoration: TextDecoration.underline,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ],
+  ];
+
+  List<Widget> _stepsSection(BuildContext context) => [
+    // ===== Steps =====
+    Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        const Text(
+          'Steps:',
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+        ),
+        if (_hasCookableSteps)
+          ElevatedButton.icon(
+            icon: const Icon(Icons.restaurant_menu, size: 18),
+            label: const Text('Cook Mode'),
+            onPressed: () => _openCookMode(context, recipe, source: 'steps'),
+          ),
+      ],
+    ),
+    const SizedBox(height: 6),
+    ...recipe.steps.asMap().entries.map(
+      (entry) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8.0),
+        child: Text(
+          '${entry.key + 1}. ${entry.value.instruction}',
+          style: const TextStyle(fontSize: 15, height: 1.5),
+        ),
+      ),
+    ),
+
+    const SizedBox(height: 16),
+  ];
+
+  List<Widget> _subRecipesSection(BuildContext context) => [
+    // ===== Sub-Recipes =====
+    if (recipe.subRecipes.isNotEmpty) ...[
+      const Divider(thickness: 1),
+      const Text(
+        'Sub-Recipes:',
+        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+      ),
+      const SizedBox(height: 8),
+      ...recipe.subRecipes.map((sub) => _buildSubRecipe(sub)),
+    ],
+  ];
+
+  List<Widget> _footer(BuildContext context) => [
+    const SizedBox(height: 24),
+
+    // Ad banner + house ad — once per recipe page, not per sub-recipe
+    const NuggetPromoBanner(),
+    const AdBanner(),
+
+    const SizedBox(height: 16),
+
+    // ===== ⬇️ Added collapsible disclaimer =====
+    const RecipeDisclaimer(),
+  ];
 
   Widget _buildSubRecipe(Recipe sub) {
     return Padding(
@@ -740,36 +846,42 @@ class RecipeDetailScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(sub.name,
-              style:
-                  const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          Text(
+            sub.name,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
           if (sub.yieldInfo.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 2.0, bottom: 6.0),
-              child: Text('Yield: ${sub.yieldInfo}',
-                  style: const TextStyle(fontStyle: FontStyle.italic)),
+              child: Text(
+                'Yield: ${sub.yieldInfo}',
+                style: const TextStyle(fontStyle: FontStyle.italic),
+              ),
             ),
 
-          const Text('Ingredients:',
-              style: TextStyle(fontWeight: FontWeight.w600)),
-          ...sub.ingredients.map((ing) => IngredientLine(
-                ingredient: ing,
-                verticalPadding: 1.5,
-                style: const TextStyle(fontSize: 15),
-              )),
+          const Text(
+            'Ingredients:',
+            style: TextStyle(fontWeight: FontWeight.w600),
+          ),
+          ...sub.ingredients.map(
+            (ing) => IngredientLine(
+              ingredient: ing,
+              verticalPadding: 1.5,
+              style: const TextStyle(fontSize: 15),
+            ),
+          ),
           const SizedBox(height: 8),
 
-          const Text('Steps:',
-              style: TextStyle(fontWeight: FontWeight.w600)),
+          const Text('Steps:', style: TextStyle(fontWeight: FontWeight.w600)),
           ...sub.steps.asMap().entries.map(
-                (entry) => Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 2.0),
-                  child: Text(
-                    '${entry.key + 1}. ${entry.value.instruction}',
-                    style: const TextStyle(fontSize: 15),
-                  ),
-                ),
+            (entry) => Padding(
+              padding: const EdgeInsets.symmetric(vertical: 2.0),
+              child: Text(
+                '${entry.key + 1}. ${entry.value.instruction}',
+                style: const TextStyle(fontSize: 15),
               ),
+            ),
+          ),
         ],
       ),
     );
@@ -817,8 +929,11 @@ class _SpecialToolChip extends StatelessWidget {
           ),
           if (hasLink) ...[
             const SizedBox(width: 6),
-            const Icon(Icons.shopping_bag_outlined,
-                size: 15, color: Color(0xFFF58220)),
+            const Icon(
+              Icons.shopping_bag_outlined,
+              size: 15,
+              color: Color(0xFFF58220),
+            ),
           ],
         ],
       ),

@@ -65,3 +65,5 @@ ios/Podfile.lock
 web/recipes/*/
 web/recipes/recipes.json
 web/sitemap.xml
+# Local legal drafts (contain drafting notes; published versions live in web/legal)
+legal_drafts/

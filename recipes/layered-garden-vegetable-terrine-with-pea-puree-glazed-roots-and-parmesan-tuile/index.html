@@ -115,12 +115,22 @@
     .app-cta-arrow{font-size:20px;flex-shrink:0;opacity:.85}
 
     /* ── HOUSE AD (Nuggget) ── */
-    .house-ad{display:flex;align-items:center;gap:12px;margin:20px 0;min-height:60px;padding:10px 14px;background:var(--dark-card);border:1px solid var(--border);border-radius:var(--radius);text-decoration:none;color:inherit;transition:border-color .2s}
-    .house-ad:hover{border-color:var(--orange)}
-    .house-ad img{width:40px;height:40px;border-radius:8px;object-fit:cover;flex-shrink:0}
-    .house-ad-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-    .house-ad-title{font-size:14px;font-weight:700;color:var(--white)}
-    .house-ad-sub{font-size:12px;color:var(--white-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .house-ad{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0;height:78px;padding:0 16px;background:#6fb3ec;border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s}
+    .house-ad:hover{transform:translateY(-1px)}
+    .house-ad-text{display:flex;flex-direction:column;gap:6px;min-width:0}
+    .house-ad-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:30px;line-height:1;letter-spacing:-1px;color:#fffbf5;transform:rotate(-3deg);transform-origin:left center;-webkit-text-stroke:5px #0b3552;paint-order:stroke fill;text-shadow:3px 3px 0 #e5484d,6px 6px 0 #0b3552}
+    .house-ad-sub{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;color:#0b3552;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .house-ad-by{position:absolute;left:16px;bottom:3px;font-size:8px;font-weight:700;color:#325a7b}
+    .house-ad-cta{position:relative;flex-shrink:0;width:104px;height:34px;margin-bottom:11px;align-self:flex-end}
+    .house-ad-btn{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:#f5a623;border:2px solid #0b3552;border-radius:9px;box-shadow:0 3px 0 #0b3552;font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;color:#0b3552}
+    .house-ad-pop{position:absolute;left:0;right:0;bottom:100%;height:44px;overflow:hidden;pointer-events:none}
+    .house-ad-pop img{position:absolute;top:44px;width:38px;height:38px;animation:ha-pop 4.8s ease-in-out infinite}
+    .house-ad-pop img:nth-child(1){left:2px}
+    .house-ad-pop img:nth-child(2){left:33px;animation-delay:1.6s}
+    .house-ad-pop img:nth-child(3){left:64px;animation-delay:3.2s}
+    @keyframes ha-pop{0%,34%,100%{transform:translateY(0)}17%{transform:translateY(-30px)}}
+    @media (prefers-reduced-motion:reduce){.house-ad-pop img{animation:none}.house-ad-pop img:nth-child(2){transform:translateY(-26px)}}
+    @media (max-width:420px){.house-ad-title{font-size:25px}.house-ad-cta{width:92px}.house-ad-pop img:nth-child(2){left:27px}.house-ad-pop img:nth-child(3){left:56px}}
  
     /* Light friction against casual copy-paste of the recipe body. Not a
        security boundary (JSON-LD, view-source and screenshots still work) —
@@ -211,6 +221,7 @@
 }
 </script>
   <script src="/assets/js/appstore-track.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 </head>
 <body>
   <header>
@@ -282,11 +293,19 @@
     </div>
 
     <a class="house-ad" href="https://nuggget.app/" target="_blank" rel="noopener sponsored">
-      <img src="/icons/nugget.png" alt="Nuggget" loading="lazy">
       <span class="house-ad-text">
         <span class="house-ad-title">Nuggget</span>
-        <span class="house-ad-sub">Nuggget: One Ask. One Tap. Done</span>
+        <span class="house-ad-sub">One Ask. One Tap. Done.</span>
       </span>
+      <span class="house-ad-cta" aria-hidden="true">
+        <span class="house-ad-pop">
+          <img src="/icons/dinos/trex.svg" alt="" loading="lazy">
+          <img src="/icons/dinos/bronto.svg" alt="" loading="lazy">
+          <img src="/icons/dinos/parosaur.svg" alt="" loading="lazy">
+        </span>
+        <span class="house-ad-btn">Get the app</span>
+      </span>
+      <span class="house-ad-by">Safe House Studio</span>
     </a>
 
     <hr class="divider-double">

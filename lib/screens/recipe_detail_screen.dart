@@ -523,6 +523,7 @@ class RecipeDetailScreen extends StatelessWidget {
             children: [
               ..._titleAndHero(context),
               ..._mediaAndIngredients(context),
+              ..._subRecipeIngredientsSection(context),
               ..._toolsAndDisclosure(context),
             ],
           ),
@@ -536,7 +537,7 @@ class RecipeDetailScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ..._stepsSection(context),
-              ..._subRecipesSection(context),
+              ..._subRecipeStepsSection(context),
               ..._wineSection(context),
               ..._footer(context),
             ],
@@ -827,6 +828,37 @@ class RecipeDetailScreen extends StatelessWidget {
     ],
   ];
 
+  /// Wide layout, left pane: each sub-recipe's name, yield and ingredients.
+  List<Widget> _subRecipeIngredientsSection(BuildContext context) => [
+    if (recipe.subRecipes.isNotEmpty) ...[
+      const SizedBox(height: 16),
+      const Divider(thickness: 1),
+      const Text(
+        'Sub-Recipe Ingredients:',
+        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+      ),
+      const SizedBox(height: 8),
+      ...recipe.subRecipes.map(
+        (sub) => _buildSubRecipe(sub, showSteps: false),
+      ),
+    ],
+  ];
+
+  /// Wide layout, right pane: each sub-recipe's name and steps.
+  List<Widget> _subRecipeStepsSection(BuildContext context) => [
+    if (recipe.subRecipes.isNotEmpty) ...[
+      const Divider(thickness: 1),
+      const Text(
+        'Sub-Recipe Steps:',
+        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+      ),
+      const SizedBox(height: 8),
+      ...recipe.subRecipes.map(
+        (sub) => _buildSubRecipe(sub, showIngredients: false),
+      ),
+    ],
+  ];
+
   List<Widget> _footer(BuildContext context) => [
     const SizedBox(height: 24),
 
@@ -840,7 +872,11 @@ class RecipeDetailScreen extends StatelessWidget {
     const RecipeDisclaimer(),
   ];
 
-  Widget _buildSubRecipe(Recipe sub) {
+  Widget _buildSubRecipe(
+    Recipe sub, {
+    bool showIngredients = true,
+    bool showSteps = true,
+  }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Column(
@@ -850,7 +886,7 @@ class RecipeDetailScreen extends StatelessWidget {
             sub.name,
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
-          if (sub.yieldInfo.isNotEmpty)
+          if (showIngredients && sub.yieldInfo.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 2.0, bottom: 6.0),
               child: Text(
@@ -859,29 +895,37 @@ class RecipeDetailScreen extends StatelessWidget {
               ),
             ),
 
-          const Text(
-            'Ingredients:',
-            style: TextStyle(fontWeight: FontWeight.w600),
-          ),
-          ...sub.ingredients.map(
-            (ing) => IngredientLine(
-              ingredient: ing,
-              verticalPadding: 1.5,
-              style: const TextStyle(fontSize: 15),
+          if (showIngredients) ...[
+            const Text(
+              'Ingredients:',
+              style: TextStyle(fontWeight: FontWeight.w600),
             ),
-          ),
-          const SizedBox(height: 8),
-
-          const Text('Steps:', style: TextStyle(fontWeight: FontWeight.w600)),
-          ...sub.steps.asMap().entries.map(
-            (entry) => Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2.0),
-              child: Text(
-                '${entry.key + 1}. ${entry.value.instruction}',
+            ...sub.ingredients.map(
+              (ing) => IngredientLine(
+                ingredient: ing,
+                verticalPadding: 1.5,
                 style: const TextStyle(fontSize: 15),
               ),
             ),
-          ),
+            const SizedBox(height: 8),
+          ],
+
+          if (showSteps) ...[
+            if (showIngredients)
+              const Text(
+                'Steps:',
+                style: TextStyle(fontWeight: FontWeight.w600),
+              ),
+            ...sub.steps.asMap().entries.map(
+              (entry) => Padding(
+                padding: const EdgeInsets.symmetric(vertical: 2.0),
+                child: Text(
+                  '${entry.key + 1}. ${entry.value.instruction}',
+                  style: const TextStyle(fontSize: 15),
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     );

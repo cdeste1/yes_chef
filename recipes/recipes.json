@@ -276,7 +276,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "aegean-fire-smoke"
   },
   {
     "name": "Agnolotti al Limone",
@@ -453,7 +454,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "agnolotti-al-limone"
   },
   {
     "name": "Agnolotti del Plin",
@@ -683,7 +685,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "agnolotti-del-plin"
   },
   {
     "name": "Asparagus Pavé with Brown Butter Sabayon, Morels & Caviar",
@@ -830,7 +833,8 @@
         "name": "Vintage Champagne",
         "notes": "High acidity perfectly balances the caviar, brown butter, and luxurious textures."
       }
-    ]
+    ],
+    "slug": "asparagus-pave-with-brown-butter-sabayon-morels-caviar"
   },
   {
     "name": "Avocado Royale",
@@ -1087,7 +1091,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "avocado-royale"
   },
   {
     "name": "Baked camembert with roasted grapes, walnuts, rosemary",
@@ -1232,7 +1237,8 @@
         "number": 19,
         "instruction": "Add the roasted graps on top and serve with crackers"
       }
-    ]
+    ],
+    "slug": "baked-camembert-with-roasted-grapes-walnuts-rosemary"
   },
   {
     "name": "Baked Littleneck Clams with Brown Butter, Garlic Confit & Herb Pangrattato",
@@ -1478,7 +1484,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "baked-littleneck-clams-with-brown-butter-garlic-confit-herb-pangrattato"
   },
   {
     "name": "Ballotine of Chicken with Black Truffle and Jus Gras",
@@ -1658,7 +1665,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "ballotine-of-chicken-with-black-truffle-and-jus-gras"
   },
   {
     "name": "Beef Tenderloin with Bone Marrow Sabayon",
@@ -1906,7 +1914,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "beef-tenderloin-with-bone-marrow-sabayon"
   },
   {
     "name": "Beef Wellington",
@@ -2150,7 +2159,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "beef-wellington"
   },
   {
     "name": "Black Truffle Agnolotti in Burnt Shallot Consommé",
@@ -2459,7 +2469,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "black-truffle-agnolotti-in-burnt-shallot-consomme"
   },
   {
     "name": "Black Truffle Brioche French Toast with Foie Gras Custard, Compressed Berries & Maple-Sauternes Espuma",
@@ -2657,7 +2668,8 @@
         "link": ""
       }
     ],
-    "sub_recipes": []
+    "sub_recipes": [],
+    "slug": "black-truffle-brioche-french-toast-with-foie-gras-custard-compressed-berries-maple-sauternes-espuma"
   },
   {
     "name": "Black Truffle Brown Butter Souffle Waffle",
@@ -2858,7 +2870,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "black-truffle-brown-butter-souffle-waffle"
   },
   {
     "name": "Black Truffle Old Fashioned",
@@ -2953,7 +2966,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "black-truffle-old-fashioned"
   },
   {
     "name": "Blue Mussel Velouté with Saffron Foam & Compressed Sea Beans",
@@ -3089,7 +3103,8 @@
         "link": ""
       }
     ],
-    "sub_recipes": []
+    "sub_recipes": [],
+    "slug": "blue-mussel-veloute-with-saffron-foam-compressed-sea-beans"
   },
   {
     "name": "Bluefin Tostada de Fuego",
@@ -3380,7 +3395,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "bluefin-tostada-de-fuego"
   },
   {
     "name": "Brioche French Toast, Vanilla Espuma and Berry Coulis",
@@ -3556,7 +3572,8 @@
         "link": ""
       }
     ],
-    "sub_recipes": []
+    "sub_recipes": [],
+    "slug": "brioche-french-toast-vanilla-espuma-and-berry-coulis"
   },
   {
     "name": "Brown Butter Sablé with Tonka Bean Ganache",
@@ -3748,7 +3765,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "brown-butter-sable-with-tonka-bean-ganache"
   },
   {
     "name": "Buckwheat Brioche with Cultured Butter",
@@ -3912,7 +3930,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "buckwheat-brioche-with-cultured-butter"
   },
   {
     "name": "Burrata Sphere with Basil Oil & Tomato Water Snow",
@@ -4126,7 +4145,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "burrata-sphere-with-basil-oil-tomato-water-snow"
   },
   {
     "name": "Butter-Poached Blue Prawns with Saffron-Shellfish Emulsion",
@@ -4232,7 +4252,8 @@
       }
     ],
     "winePairings": [],
-    "sub_recipes": []
+    "sub_recipes": [],
+    "slug": "butter-poached-blue-prawns-with-saffron-shellfish-emulsion"
   },
   {
     "name": "Butter-Poached Lobster with Saffron Foam, Fennel Ash & Citrus Gel",
@@ -4429,7 +4450,8 @@
         "notes": "Bright acidity and bubbles cut through the richness of butter."
       }
     ],
-    "sub_recipes": []
+    "sub_recipes": [],
+    "slug": "butter-poached-lobster-with-saffron-foam-fennel-ash-citrus-gel"
   },
   {
     "name": "Butter-Poached Scallop with Corn Silk Velouté, Fermented Corn Emulsion & Citrus Ash Tuile",
@@ -4608,7 +4630,8 @@
         "name": "Champagne (Brut Blanc de Blancs)",
         "notes": "Bright acidity and fine bubbles cut through the richness while enhancing the dish’s delicate textures."
       }
-    ]
+    ],
+    "slug": "butter-poached-scallop-with-corn-silk-veloute-fermented-corn-emulsion-citrus-ash-tuile"
   },
   {
     "name": "Cacao Sablé with Fleur de Sel Caramel",
@@ -4790,7 +4813,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "cacao-sable-with-fleur-de-sel-caramel"
   },
   {
     "name": "Cacio e Pepe Ravioli with Truffle Essence",
@@ -4989,7 +5013,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "cacio-e-pepe-ravioli-with-truffle-essence"
   },
   {
     "name": "Caramelized Banana Mille-Feuille with Espresso Custard, Tonka Bean Air & Gold Leaf Honeycomb",
@@ -5178,7 +5203,8 @@
         "link": ""
       }
     ],
-    "sub_recipes": []
+    "sub_recipes": [],
+    "slug": "caramelized-banana-mille-feuille-with-espresso-custard-tonka-bean-air-gold-leaf-honeycomb"
   },
   {
     "name": "Caramelized Fig Manhattan",
@@ -5261,7 +5287,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "caramelized-fig-manhattan"
   },
   {
     "name": "Caramelized Onion Sourdough with Smoked Sea Salt",
@@ -5382,7 +5409,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "caramelized-onion-sourdough-with-smoked-sea-salt"
   },
   {
     "name": "Caramelized Vanilla Bean & Brown Butter Cinnamon Rolls",
@@ -5647,7 +5675,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "caramelized-vanilla-bean-brown-butter-cinnamon-rolls"
   },
   {
     "name": "Caviar Cloud Eggs with Truffle Brioche & Brown Butter Hollandaise Foam",
@@ -5822,7 +5851,8 @@
         "name": "White Burgundy (Meursault)",
         "notes": "Buttery texture complements brioche and brown butter flavors."
       }
-    ]
+    ],
+    "slug": "caviar-cloud-eggs-with-truffle-brioche-brown-butter-hollandaise-foam"
   },
   {
     "name": "Celery Gin Cloud",
@@ -5904,7 +5934,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "celery-gin-cloud"
   },
   {
     "name": "Charred Asparagus Wrapped in Prosciutto with Brown Butter Sabayon",
@@ -6201,7 +6232,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "charred-asparagus-wrapped-in-prosciutto-with-brown-butter-sabayon"
   },
   {
     "name": "Charred Calamari “Aegean Ember”",
@@ -6556,7 +6588,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "charred-calamari-aegean-ember"
   },
   {
     "name": "Charred Zucchini Verde Royale with Pistachio Tarator & Burnt Lemon Gel",
@@ -6882,7 +6915,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel"
   },
   {
     "name": "Chocolate Chip Cookie Tuile with Ice Cream Sandwich",
@@ -7089,7 +7123,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "chocolate-chip-cookie-tuile-with-ice-cream-sandwich"
   },
   {
     "name": "Coal-Kissed Lamb Saddle with Black Garlic Ash",
@@ -7363,7 +7398,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "coal-kissed-lamb-saddle-with-black-garlic-ash"
   },
   {
     "name": "Cocoa Butter Martini",
@@ -7450,7 +7486,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "cocoa-butter-martini"
   },
   {
     "name": "Cognac & Saffron Nightcap",
@@ -7519,7 +7556,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "cognac-saffron-nightcap"
   },
   {
     "name": "Compressed Melon, Prosciutto Air, and Basil Pearls",
@@ -7722,7 +7760,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "compressed-melon-prosciutto-air-and-basil-pearls"
   },
   {
     "name": "Compressed Watermelon, Feta Mousse & Basil Pearls",
@@ -7902,7 +7941,8 @@
         "notes": "Fresh fruit notes enhance the watermelon while balancing the saltiness of the dish."
       }
     ],
-    "sub_recipes": []
+    "sub_recipes": [],
+    "slug": "compressed-watermelon-feta-mousse-basil-pearls"
   },
   {
     "name": "Corn Crème Brûlée",
@@ -8019,7 +8059,8 @@
         "number": 13,
         "instruction": "Remove from oven and lightly sprinkle with 2 tablespoons of sugar. Quickly pass over sugar with a blowtorch or burn with a brûlée iron. Serve immediately."
       }
-    ]
+    ],
+    "slug": "corn-creme-brulee"
   },
   {
     "name": "Corn-Fed Hen with Morels and Vin Jaune Sauce",
@@ -8207,7 +8248,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "corn-fed-hen-with-morels-and-vin-jaune-sauce"
   },
   {
     "name": "Crispy Glazed Brussels Sprouts with Whipped Goat Cheese",
@@ -8438,7 +8480,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "crispy-glazed-brussels-sprouts-with-whipped-goat-cheese"
   },
   {
     "name": "Crown Roast of Lamb 'Windsor Estate'",
@@ -8815,7 +8858,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "crown-roast-of-lamb-windsor-estate"
   },
   {
     "name": "Death in Venice",
@@ -8861,7 +8905,8 @@
         "number": 3,
         "instruction": "Stir lightly"
       }
-    ]
+    ],
+    "slug": "death-in-venice"
   },
   {
     "name": "Deconstructed Chocolate Chip Cookie Sphere",
@@ -9175,7 +9220,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "deconstructed-chocolate-chip-cookie-sphere"
   },
   {
     "name": "Dirty Vege-Burger with Smoky Mushroom Demi-Glace and Fermented Aioli",
@@ -9423,7 +9469,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "dirty-vege-burger-with-smoky-mushroom-demi-glace-and-fermented-aioli"
   },
   {
     "name": "Dry-Aged Hamachi Crudo with Yuzu-Kosho Snow, Compressed Cucumber & Smoked Olive Oil Pearls",
@@ -9612,7 +9659,8 @@
         "name": "Sancerre (Loire Valley Sauvignon Blanc)",
         "notes": "High acidity and mineral notes complement the yuzu brightness and cut through the fatty fish."
       }
-    ]
+    ],
+    "slug": "dry-aged-hamachi-crudo-with-yuzu-kosho-snow-compressed-cucumber-smoked-olive-oil-pearls"
   },
   {
     "name": "Duck Carnitas with Mole Negro and Cocoa Nib Dust",
@@ -9860,7 +9908,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "duck-carnitas-with-mole-negro-and-cocoa-nib-dust"
   },
   {
     "name": "Duck Consommé with Soba and Shaved Truffle",
@@ -10060,7 +10109,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "duck-consomme-with-soba-and-shaved-truffle"
   },
   {
     "name": "Elderflower–Bergamot Spritz",
@@ -10120,7 +10170,8 @@
         "number": 1,
         "instruction": "Express bergamot peel and drop in glass."
       }
-    ]
+    ],
+    "slug": "elderflower-bergamot-spritz"
   },
   {
     "name": "Ember-Roasted Butternut Squash with Smoked Silk Purée & Black Garlic",
@@ -10442,7 +10493,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "ember-roasted-butternut-squash-with-smoked-silk-puree-black-garlic"
   },
   {
     "name": "Embered Sweet Potato Casserole with Brown Butter Miso Custard, Pecan Praline Glass & Smoked Marshmallow Foam",
@@ -10865,7 +10917,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam"
   },
   {
     "name": "Five Ages of Parmigiano Reggiano",
@@ -11119,7 +11172,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "five-ages-of-parmigiano-reggiano"
   },
   {
     "name": "Forest Sunrise",
@@ -11291,7 +11345,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "forest-sunrise"
   },
   {
     "name": "Garden Composition with Herb Vinaigrette",
@@ -11449,7 +11504,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "garden-composition-with-herb-vinaigrette"
   },
   {
     "name": "Glacier Ember Scallop",
@@ -11789,7 +11845,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "glacier-ember-scallop"
   },
   {
     "name": "Glass-Laminate Potato Pavé with Truffle Aerated Emulsion",
@@ -11907,7 +11964,8 @@
         "link": ""
       }
     ],
-    "sub_recipes": []
+    "sub_recipes": [],
+    "slug": "glass-laminate-potato-pave-with-truffle-aerated-emulsion"
   },
   {
     "name": "Glazed Baby Carrots with Aerated Herb Foam",
@@ -12004,7 +12062,8 @@
       }
     ],
     "winePairings": [],
-    "sub_recipes": []
+    "sub_recipes": [],
+    "slug": "glazed-baby-carrots-with-aerated-herb-foam"
   },
   {
     "name": "Golden Orchard Spritz",
@@ -12083,7 +12142,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "golden-orchard-spritz"
   },
   {
     "name": "Grapefruit–Campari Snowburst",
@@ -12147,7 +12207,8 @@
         "number": 6,
         "instruction": "Express grapefruit peel and drop on top for garnish."
       }
-    ]
+    ],
+    "slug": "grapefruit-campari-snowburst"
   },
   {
     "name": "Grilled Peaches with Mascarpone Chantilly, Balsamic Reduction & Almond Praline",
@@ -12329,7 +12390,8 @@
         "link": ""
       }
     ],
-    "sub_recipes": []
+    "sub_recipes": [],
+    "slug": "grilled-peaches-with-mascarpone-chantilly-balsamic-reduction-almond-praline"
   },
   {
     "name": "Halibut Royale en Nacre",
@@ -12545,7 +12607,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "halibut-royale-en-nacre"
   },
   {
     "name": "Inception",
@@ -12729,7 +12792,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "inception"
   },
   {
     "name": "Koji-Aged Pork Loin with Smoked Apple Gel, Black Garlic Jus & Fermented Carrot Silk",
@@ -12938,7 +13002,8 @@
         "name": "Dry Riesling (Alsace)",
         "notes": "Crisp acidity and slight sweetness enhance the apple and fermented carrot elements."
       }
-    ]
+    ],
+    "slug": "koji-aged-pork-loin-with-smoked-apple-gel-black-garlic-jus-fermented-carrot-silk"
   },
   {
     "name": "Légumes du Jardin",
@@ -13279,7 +13344,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "legumes-du-jardin"
   },
   {
     "name": "Langoustine Ramen with Yuzu and Kombu Foam",
@@ -13397,7 +13463,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "langoustine-ramen-with-yuzu-and-kombu-foam"
   },
   {
     "name": "Layered Garden Vegetable Terrine with Pea Puree, Glazed Roots and Parmesan Tuile",
@@ -13665,7 +13732,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "layered-garden-vegetable-terrine-with-pea-puree-glazed-roots-and-parmesan-tuile"
   },
   {
     "name": "Lobster Taco with Saffron Tortilla and Caviar",
@@ -13851,7 +13919,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "lobster-taco-with-saffron-tortilla-and-caviar"
   },
   {
     "name": "Lobster Tortellini with Bisque Reduction and Lemon Foam",
@@ -14211,7 +14280,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "lobster-tortellini-with-bisque-reduction-and-lemon-foam"
   },
   {
     "name": "Malted Barley Flatbread with Wildflower Butter",
@@ -14295,7 +14365,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "malted-barley-flatbread-with-wildflower-butter"
   },
   {
     "name": "Michelin-Style Linguine with Clam Sauce",
@@ -14491,7 +14562,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "michelin-style-linguine-with-clam-sauce"
   },
   {
     "name": "Miso Chocolate Tuile with Caramelized Cocoa Nibs",
@@ -14695,7 +14767,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "miso-chocolate-tuile-with-caramelized-cocoa-nibs"
   },
   {
     "name": "Miso-Glazed Black Cod, Yuzu Foam, Pickled Daikon and Crispy Rice",
@@ -14930,7 +15003,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "miso-glazed-black-cod-yuzu-foam-pickled-daikon-and-crispy-rice"
   },
   {
     "name": "Modernist Tabouli with Herb Oil & Precision Texture",
@@ -15076,7 +15150,8 @@
         "link": ""
       }
     ],
-    "sub_recipes": []
+    "sub_recipes": [],
+    "slug": "modernist-tabouli-with-herb-oil-precision-texture"
   },
   {
     "name": "Negroni Caviar",
@@ -15228,7 +15303,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "negroni-caviar"
   },
   {
     "name": "Oxtail Barbacoa with Corn Espuma and Lime Gel",
@@ -15495,7 +15571,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "oxtail-barbacoa-with-corn-espuma-and-lime-gel"
   },
   {
     "name": "Pinwheel Lasagna",
@@ -15878,7 +15955,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "pinwheel-lasagna"
   },
   {
     "name": "Poached Salmon with Cucumber Spheres and Dill Air",
@@ -16089,7 +16167,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "poached-salmon-with-cucumber-spheres-and-dill-air"
   },
   {
     "name": "Post Oak Sovereign Beef Short Rib",
@@ -16440,7 +16519,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "post-oak-sovereign-beef-short-rib"
   },
   {
     "name": "Pretzel Bread with House Mustard",
@@ -16542,7 +16622,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "pretzel-bread-with-house-mustard"
   },
   {
     "name": "Quinoa Risotto with Jerusalem Artichoke and Black Garlic",
@@ -16774,7 +16855,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "quinoa-risotto-with-jerusalem-artichoke-and-black-garlic"
   },
   {
     "name": "Rib-eye, mushroom purée and beef tea",
@@ -17095,7 +17177,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "rib-eye-mushroom-puree-and-beef-tea"
   },
   {
     "name": "Roasted Brussels Sprouts Pavé with Aged Balsamic Emulsion and Crispy Leaves",
@@ -17230,7 +17313,8 @@
         "name": "Meursault or Puligny-Montrachet",
         "notes": "Buttery Chardonnay mirrors the roasted depth and balances the balsamic brightness."
       }
-    ]
+    ],
+    "slug": "roasted-brussels-sprouts-pave-with-aged-balsamic-emulsion-and-crispy-leaves"
   },
   {
     "name": "Roasted Chicken with Wild Mushrooms and Sherry Reduction",
@@ -17465,7 +17549,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "roasted-chicken-with-wild-mushrooms-and-sherry-reduction"
   },
   {
     "name": "Saffron 75",
@@ -17549,7 +17634,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "saffron-75"
   },
   {
     "name": "Saffron Citrus Americano",
@@ -17648,7 +17734,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "saffron-citrus-americano"
   },
   {
     "name": "Saffron-Infused Cloud Soufflé Pancake",
@@ -17870,7 +17957,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "saffron-infused-cloud-souffle-pancake"
   },
   {
     "name": "Smoked Chestnut Boulevardier",
@@ -17982,7 +18070,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "smoked-chestnut-boulevardier"
   },
   {
     "name": "Smoked Short Rib with Celeriac Purée and Truffle Dust",
@@ -18214,7 +18303,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "smoked-short-rib-with-celeriac-puree-and-truffle-dust"
   },
   {
     "name": "Smoked Spinach Royale with Black Garlic, Brown Butter Brioche Crumble & Comté Velouté",
@@ -18523,7 +18613,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "smoked-spinach-royale-with-black-garlic-brown-butter-brioche-crumble-comte-veloute"
   },
   {
     "name": "Sous-Vide Berkshire Pork Loin with Foie Gras Torchon, Black Truffle Jus & Charred Baby Leeks",
@@ -18787,7 +18878,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "sous-vide-berkshire-pork-loin-with-foie-gras-torchon-black-truffle-jus-charred-baby-leeks"
   },
   {
     "name": "Sous-Vide Duck Breast, Salsify Silk, and Cherry-Infused Balsamic Glaze",
@@ -18964,7 +19056,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "sous-vide-duck-breast-salsify-silk-and-cherry-infused-balsamic-glaze"
   },
   {
     "name": "Spaghetti Aglio e Olio",
@@ -19041,7 +19134,8 @@
         "notes": "A vibrant white with bright acidity and citrus notes to balance the dish"
       }
     ],
-    "sub_recipes": []
+    "sub_recipes": [],
+    "slug": "spaghetti-aglio-e-olio"
   },
   {
     "name": "Squid Ink Tagliolini with Sea Urchin and Bottarga",
@@ -19253,7 +19347,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "squid-ink-tagliolini-with-sea-urchin-and-bottarga"
   },
   {
     "name": "Striploin with Fermented Black Garlic and Red Wine Jus",
@@ -19483,7 +19578,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "striploin-with-fermented-black-garlic-and-red-wine-jus"
   },
   {
     "name": "Tacos de Ceniza y Mar",
@@ -19789,7 +19885,8 @@
         "name": "Smoked Mezcal Cocktail",
         "notes": "Enhances the mesquite smoke and earthy black garlic ash while balancing the acidity of the pineapple kosho."
       }
-    ]
+    ],
+    "slug": "tacos-de-ceniza-y-mar"
   },
   {
     "name": "Texas Heritage Caviar",
@@ -19911,7 +20008,8 @@
         "link": ""
       }
     ],
-    "sub_recipes": []
+    "sub_recipes": [],
+    "slug": "texas-heritage-caviar"
   },
   {
     "name": "The Torch and Truffle Royale Burger",
@@ -20223,7 +20321,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "the-torch-and-truffle-royale-burger"
   },
   {
     "name": "Toasted Coconut & Rum Nightcap",
@@ -20302,7 +20401,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "toasted-coconut-rum-nightcap"
   },
   {
     "name": "Troubadour Beef Ribs",
@@ -20431,7 +20531,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "troubadour-beef-ribs"
   },
   {
     "name": "Truffle Milk Bread Rolls",
@@ -20519,7 +20620,8 @@
         "number": 4,
         "instruction": "Brush rolls with melted butter and shave truffle over top."
       }
-    ]
+    ],
+    "slug": "truffle-milk-bread-rolls"
   },
   {
     "name": "Truffled Sous Vide Eggs Benedict with Smoked Salmon, Hollandaise Espuma & Ossetra Caviar",
@@ -20663,7 +20765,8 @@
         "link": ""
       }
     ],
-    "sub_recipes": []
+    "sub_recipes": [],
+    "slug": "truffled-sous-vide-eggs-benedict-with-smoked-salmon-hollandaise-espuma-ossetra-caviar"
   },
   {
     "name": "Vanilla Bean Espresso Cloud",
@@ -20782,7 +20885,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "vanilla-bean-espresso-cloud"
   },
   {
     "name": "Vegetable Consommé with Edible Flower Ravioli",
@@ -20985,7 +21089,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "vegetable-consomme-with-edible-flower-ravioli"
   },
   {
     "name": "Volaille de Bresse en Vessie",
@@ -21073,7 +21178,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "volaille-de-bresse-en-vessie"
   },
   {
     "name": "Wagyu Beef Tartare Spheres with Smoked Bone Marrow Foam and Pickled Shallot Crisp",
@@ -21230,7 +21336,8 @@
         "instruction": "Plate with Kunz spoon: balsamic smear, tartare spheres, marrow foam quenelle, shallot crisps, micro herbs, and gold leaf if desired."
       }
     ],
-    "sub_recipes": []
+    "sub_recipes": [],
+    "slug": "wagyu-beef-tartare-spheres-with-smoked-bone-marrow-foam-and-pickled-shallot-crisp"
   },
   {
     "name": "Wagyu Truffle Hot Dog – Le Chien Chaud de Luxe",
@@ -21526,7 +21633,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "wagyu-truffle-hot-dog-le-chien-chaud-de-luxe"
   },
   {
     "name": "White Tea & Honey Fizz",
@@ -21613,7 +21721,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "white-tea-honey-fizz"
   },
   {
     "name": "World-Class Chef-Inspired Avocado Toast",
@@ -21800,7 +21909,8 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "world-class-chef-inspired-avocado-toast"
   },
   {
     "name": "Yuzu-Cured Kampachi with Frozen Olive Oil, Compressed Melon & Smoked Dashi Air",
@@ -21989,7 +22099,8 @@
         "name": "Champagne Blanc de Blancs",
         "notes": "High acidity and fine bubbles cut through the richness while elevating the citrus notes."
       }
-    ]
+    ],
+    "slug": "yuzu-cured-kampachi-with-frozen-olive-oil-compressed-melon-smoked-dashi-air"
   },
   {
     "name": "Yuzu-Glazed A5 Wagyu Tataki with Uni-Miso Purée, Gochujang Caramel, Thai Basil Espuma, and Crispy Rice Crumble",
@@ -22287,6 +22398,7 @@
           }
         ]
       }
-    ]
+    ],
+    "slug": "yuzu-glazed-a5-wagyu-tataki-with-uni-miso-puree-gochujang-caramel-thai-basil-espuma-and-crispy-rice-crumble"
   }
 ]

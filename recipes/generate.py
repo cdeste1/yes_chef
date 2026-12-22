@@ -20,8 +20,11 @@ Usage (CI / SEO folder):
   OUTPUT_DIR_OVERRIDE=output python3 generate.py
 """
 
-import json, os, re, html
+import json, os, re, html, sys
 from urllib.parse import quote
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
+from slugs import to_slug, legacy_slug
 
 # ── Config ────────────────────────────────────────────────────────────────────
 RECIPES_FILE  = "recipes.json"
@@ -48,9 +51,6 @@ PDF_CTA_HTML = (
 PDF_GATE_CLASS = ' pdf-gate' if PDF_PROMO_ENABLED else ''
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
-def to_slug(name: str) -> str:
-    return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
-
 def h(text) -> str:
     return html.escape(str(text or ''))
 
@@ -148,7 +148,7 @@ for _r in recipes:
     _name = _r.get('name', 'Untitled')
     CARDS.append({
         'name': _name,
-        'slug': to_slug(_name),
+        'slug': _r.get('slug') or to_slug(_name),
         'desc': _r.get('description', ''),
         'image': _r.get('imageUrl', ''),
         'category': _r.get('category', ''),
@@ -219,7 +219,7 @@ generated  = 0
 all_slugs  = []
 for r in recipes:
     name       = r.get('name', 'Untitled')
-    slug       = to_slug(name)
+    slug       = r.get('slug') or to_slug(name)
     all_slugs.append(slug)
     desc       = r.get('description', '')
     headnote   = r.get('headnote', '')
@@ -425,6 +425,44 @@ for r in recipes:
     generated += 1
 
 print(f"\nDone — {generated} recipe pages generated.")
+
+# ── Redirect old URLs to the new ones ─────────────────────────────────────────
+# Recipe URLs used to turn accented letters into hyphens
+# (/recipes/corn-cr-me-br-l-e/). They now use plain letters
+# (/recipes/corn-creme-brulee/). GitHub Pages can't send server redirects, so
+# each old URL gets a small page with an instant meta refresh and a canonical
+# tag pointing at the new URL; search engines treat that as a permanent move.
+REDIRECT_TEMPLATE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{title}</title>
+<link rel="canonical" href="{url}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={url}">
+<script>location.replace({url_js} + location.search + location.hash);</script>
+</head>
+<body>
+<p>This recipe has moved to <a href="{url}">{url}</a>.</p>
+</body>
+</html>
+"""
+live_slugs = set(all_slugs)
+redirects  = 0
+for r in recipes:
+    name = r.get('name', 'Untitled')
+    new  = r.get('slug') or to_slug(name)
+    old  = legacy_slug(name)
+    if old == new or not old or old in live_slugs:
+        continue
+    url = f"{SITE_URL}/recipes/{new}/"
+    old_dir = os.path.join(OUTPUT_DIR, old)
+    os.makedirs(old_dir, exist_ok=True)
+    with open(os.path.join(old_dir, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(REDIRECT_TEMPLATE.format(title=h(name), url=h(url), url_js=json.dumps(url)))
+    print(f"  ↪  {old}/ → {new}/")
+    redirects += 1
+print(f"✓ {redirects} old recipe URLs redirect to their new URLs")
 
 # ── Render the recipe grid into the homepage's static HTML ────────────────────
 index_path = os.path.join(OUTPUT_DIR, '..', 'index.html')

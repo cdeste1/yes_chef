@@ -13,15 +13,15 @@ Usage:
   python3 merge_recipes.py --input recipes/ --output merged/recipes.json
 """
 
-import json, os, glob, argparse, re
+import json, os, glob, argparse, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from slugs import to_slug
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--input",  default="recipes",          help="Folder of individual recipe JSONs")
 parser.add_argument("--output", default="recipes.json",     help="Output merged file path")
 args = parser.parse_args()
-
-def to_slug(name: str) -> str:
-    return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
 
 # ── Load all individual files ─────────────────────────────────────────────────
 recipe_files = sorted(glob.glob(os.path.join(args.input, "*.json")))
@@ -36,6 +36,17 @@ for path in recipe_files:
     recipes.append(data.get("recipe", data))
 
 print(f"✓ Merged {len(recipes)} recipes from {args.input}/")
+
+# ── Give every recipe its URL slug (accents become plain letters) ────────────
+# The website and the app's share links both read this, so they always match.
+slug_owner = {}
+for r in recipes:
+    r["slug"] = to_slug(r.get("name", "Untitled"))
+    if r["slug"] in slug_owner:
+        print(f"❌ Two recipes share the URL /recipes/{r['slug']}/: "
+              f"{slug_owner[r['slug']]!r} and {r.get('name')!r}")
+        exit(1)
+    slug_owner[r["slug"]] = r.get("name")
 
 # ── Hide links the daily checker has marked as dead / out of stock ───────────
 # The source recipe files keep the real affiliate URL; only the published

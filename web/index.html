@@ -840,13 +840,21 @@
     let ALL_RECIPES = [];
  
     // ── Slug generator ───────────────────────────────────────────────────────
+    // Same rule as tools/slugs.py: accented letters become plain ones
+    // ("Crème Brûlée" → "creme-brulee"). recipes.json carries each recipe's
+    // slug, so this is only a fallback.
+    const SLUG_EXTRA = { 'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ø': 'o', 'ł': 'l', 'đ': 'd', 'ð': 'd', 'þ': 'th', 'ı': 'i', 'ħ': 'h' };
     function toSlug(name) {
-      return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      return name.toLowerCase()
+        .replace(/[ßæœøłđðþıħ]/g, c => SLUG_EXTRA[c])
+        .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     }
+    function recipeSlug(r) { return r.slug || toSlug(r.name); }
  
     // ── Card builders ────────────────────────────────────────────────────────
     function carouselCard(r) {
-      return `<a href="/recipes/${toSlug(r.name)}/" class="carousel-card">
+      return `<a href="/recipes/${recipeSlug(r)}/" class="carousel-card">
         ${r.imageUrl ? `<img src="${r.imageUrl}" alt="${r.name}" loading="lazy">` : `<div class="carousel-card img-fallback" style="height:200px;"></div>`}
         <div class="carousel-card-body">
           <div class="carousel-card-name">${r.name}</div>
@@ -856,7 +864,7 @@
     }
  
     function top10Card(r) {
-      return `<a href="/recipes/${toSlug(r.name)}/" class="top10-card">
+      return `<a href="/recipes/${recipeSlug(r)}/" class="top10-card">
         ${r.imageUrl ? `<img src="${r.imageUrl}" alt="${r.name}" loading="lazy">` : `<div class="top10-card img-fallback" style="height:100px;"></div>`}
         <div class="top10-card-body">
           <div class="top10-card-name">${r.name}</div>
@@ -866,7 +874,7 @@
     }
  
     function resultCard(r) {
-      return `<a href="/recipes/${toSlug(r.name)}/" class="result-card">
+      return `<a href="/recipes/${recipeSlug(r)}/" class="result-card">
         ${r.imageUrl ? `<img src="${r.imageUrl}" alt="${r.name}" class="result-card-img">` : `<div class="result-card-img img-fallback"></div>`}
         <div class="result-card-body">
           <span class="result-card-tag">${r.category || ''}</span>

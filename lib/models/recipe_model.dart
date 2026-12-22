@@ -12,6 +12,9 @@ class Recipe {
   final List<SpecialTools> specialtools;
   final List<StepItem> steps;
   final List<Recipe> subRecipes;
+  /// Website URL slug from recipes.json (accents turned into plain letters,
+  /// e.g. "corn-creme-brulee"). Empty for older recipes.json files.
+  final String webSlug;
 
   Recipe({
     required this.name,
@@ -27,6 +30,7 @@ class Recipe {
     required this.specialtools,
     required this.steps,
     required this.subRecipes,
+    this.webSlug = '',
   });
 
   factory Recipe.fromJson(Map<String, dynamic> json) {
@@ -54,19 +58,27 @@ class Recipe {
       subRecipes: (json['sub_recipes'] as List<dynamic>? ?? [])
           .map((s) => Recipe.fromJson(s))
           .toList(),
+      webSlug: json['slug'] ?? '',
     );
   }
 
   bool get hasCookableSteps =>
       steps.isNotEmpty || subRecipes.any((sub) => sub.steps.isNotEmpty);
 
-  /// Mirrors generate.py's to_slug(): re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+  /// Stable ID that favorites are saved under. This is the OLD URL rule
+  /// (accented letters become hyphens). Don't change it, or saved favorites
+  /// for recipes like "Corn Crème Brûlée" would disappear. For links, use
+  /// [urlSlug].
   String get slug {
     final replaced = name.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-');
     return replaced.replaceAll(RegExp(r'^-+|-+$'), '');
   }
 
-  String get shareUrl => 'https://tryyeschef.app/recipes/$slug/';
+  /// The recipe's website URL slug (tools/slugs.py). Falls back to [slug],
+  /// whose old URL still redirects to the new one.
+  String get urlSlug => webSlug.isNotEmpty ? webSlug : slug;
+
+  String get shareUrl => 'https://tryyeschef.app/recipes/$urlSlug/';
 }
 
 class Ingredient {

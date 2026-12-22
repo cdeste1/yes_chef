@@ -167,7 +167,7 @@ class RecipeExportService {
   /// AirDrop, etc. all come with it).
   static Future<void> sharePdf(Recipe recipe, {Rect? origin}) async {
     final bytes = await buildPdf(recipe);
-    final fileName = '${recipe.slug}.pdf';
+    final fileName = '${recipe.urlSlug}.pdf';
     await SharePlus.instance.share(
       ShareParams(
         files: [XFile.fromData(bytes, mimeType: 'application/pdf', name: fileName)],

@@ -1027,7 +1027,7 @@
     // ── Load recipes & populate page ─────────────────────────────────────────
     async function init() {
       try {
-        const res = await fetch(JSON_URL);
+        const res = await fetch(JSON_URL, { cache: 'no-cache' });
         const data = await res.json();
         const items = Array.isArray(data) ? data : data.recipes;
         ALL_RECIPES = items.map(item => item.recipe ?? item);

@@ -44,7 +44,8 @@ jobs:
           aws s3 cp merged/recipes.json \
             s3://yeschef-recipes/assets/recipes.json \
             --endpoint-url https://${{ secrets.CF_ACCOUNT_ID }}.r2.cloudflarestorage.com \
-            --content-type application/json
+            --content-type application/json \
+            --cache-control "no-cache"
           echo "✓ recipes.json uploaded to R2"
  
       # ── 5. Copy merged JSON for site generation ──────────────────────────────

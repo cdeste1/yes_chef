@@ -32,7 +32,7 @@ class AnalyticsService {
     );
   }
 
-  // Discovery funnel: button seen -> button/teaser tapped -> cook_mode_opened
+  // Discovery funnel: button seen -> button tapped -> cook_mode_opened
   // -> paywall. These exist because the first two weeks showed ~1 Cook Mode
   // open total, i.e. the paywall was unreachable, not unconvincing.
   static void cookModeButtonSeen(String recipeName) {
@@ -49,31 +49,26 @@ class AnalyticsService {
     );
   }
 
-  static void cookModeTeaserShown(String recipeName) {
-    Posthog().capture(
-      eventName: 'cook_mode_teaser_shown',
-      properties: {'recipe_name': recipeName},
-    );
-  }
-
-  static void cookModeTeaserTapped(String recipeName) {
-    Posthog().capture(
-      eventName: 'cook_mode_teaser_tapped',
-      properties: {'recipe_name': recipeName},
-    );
-  }
-
-  static void cookModeTeaserDismissed(String recipeName) {
-    Posthog().capture(
-      eventName: 'cook_mode_teaser_dismissed',
-      properties: {'recipe_name': recipeName},
-    );
-  }
-
   static void cookModeCompleted(String recipeName, {required bool wasFreeUse}) {
     Posthog().capture(
       eventName: 'cook_mode_completed',
       properties: {'recipe_name': recipeName, 'was_free_use': wasFreeUse},
+    );
+  }
+
+  /// Where people leave Cook Mode, finished or not.
+  static void cookModeClosed(String recipeName, {required int step, required int of}) {
+    Posthog().capture(
+      eventName: 'cook_mode_closed',
+      properties: {'recipe_name': recipeName, 'step': step, 'of': of},
+    );
+  }
+
+  /// The free cook now counts once three steps are done, not on opening.
+  static void cookModeFreeUseCounted(String recipeName) {
+    Posthog().capture(
+      eventName: 'cook_mode_free_use_counted',
+      properties: {'recipe_name': recipeName},
     );
   }
 

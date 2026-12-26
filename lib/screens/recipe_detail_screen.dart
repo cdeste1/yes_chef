@@ -1,371 +1,73 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:in_app_review/in_app_review.dart';
 import '../models/recipe_model.dart';
 import '../services/analytics_service.dart';
 import '../services/favorites_service.dart';
 import '../services/purchase_service.dart';
 import '../services/recipe_export_service.dart';
+import '../services/recipe_text.dart';
+import '../services/substitution_service.dart';
 import '../widgets/ad_banner.dart';
 import '../widgets/nugget_promo_banner.dart';
-import '../widgets/ingredient_line.dart';
+import '../widgets/pass_style.dart';
 import '../widgets/save_gate.dart';
+import '../widgets/substitution_sheet.dart';
 import 'cook_mode_paywall_screen.dart';
-import 'cook_mode_screen.dart';
 
-/// Invisible helper mounted at the top of the recipe page. Fires
-/// `recipe_viewed` (previously defined but never called), logs a Cook Mode
-/// button impression, and shows a one-time, dismissible teaser to people who
-/// haven't used or bought Cook Mode — discovery was the funnel's weak point.
-class _CookModeNudge extends StatefulWidget {
-  final Recipe recipe;
-  final bool hasCookableSteps;
-  final VoidCallback onTry;
-
-  const _CookModeNudge({
-    required this.recipe,
-    required this.hasCookableSteps,
-    required this.onTry,
-  });
-
-  @override
-  State<_CookModeNudge> createState() => _CookModeNudgeState();
-}
-
-class _CookModeNudgeState extends State<_CookModeNudge> {
-  static const String _teaserSeenKey = 'cook_mode_teaser_seen';
-
-  @override
-  void initState() {
-    super.initState();
-    AnalyticsService.recipeViewed(widget.recipe.name);
-    if (widget.hasCookableSteps) {
-      AnalyticsService.cookModeButtonSeen(widget.recipe.name);
-      _maybeShowTeaser();
-    }
-  }
-
-  Future<void> _maybeShowTeaser() async {
-    final purchases = PurchaseService.instance;
-    if (purchases.isPurchased || purchases.freeUseUsed) return;
-
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      if (prefs.getBool(_teaserSeenKey) ?? false) return;
-      // Mark seen up front so it can never nag twice, even if dismissed oddly.
-      await prefs.setBool(_teaserSeenKey, true);
-    } catch (_) {
-      return;
-    }
-
-    // Let the recipe render first so the sheet doesn't land on a blank page.
-    await Future.delayed(const Duration(milliseconds: 1200));
-    if (!mounted) return;
-
-    AnalyticsService.cookModeTeaserShown(widget.recipe.name);
-    final tried = await showModalBottomSheet<bool>(
-      context: context,
-      backgroundColor: const Color(0xFF1E1E1E),
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (sheetContext) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Icon(Icons.mic, color: Color(0xFFF58220), size: 32),
-              const SizedBox(height: 12),
-              const Text(
-                'Hands covered in flour?',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 8),
-              const Text(
-                'Cook Mode reads each step aloud and listens for "Next", '
-                '"Back" and "Timer, five minutes." Your first one is free.',
-                style: TextStyle(
-                  color: Colors.white70,
-                  fontSize: 15,
-                  height: 1.4,
-                ),
-              ),
-              const SizedBox(height: 20),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFF58220),
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                  ),
-                  onPressed: () => Navigator.pop(sheetContext, true),
-                  child: const Text(
-                    'Try Cook Mode free',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                  ),
-                ),
-              ),
-              Center(
-                child: TextButton(
-                  onPressed: () => Navigator.pop(sheetContext, false),
-                  child: const Text(
-                    'Not now',
-                    style: TextStyle(color: Colors.white54),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-
-    if (tried == true) {
-      AnalyticsService.cookModeTeaserTapped(widget.recipe.name);
-      if (mounted) widget.onTry();
-    } else {
-      AnalyticsService.cookModeTeaserDismissed(widget.recipe.name);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => const SizedBox.shrink();
-}
-
-class RecipeDetailScreen extends StatelessWidget {
+/// A recipe: its name in the bubble, the time under it, Start Cook Mode, then
+/// a paper ticket for each part. Start Cook Mode stays at the bottom of the
+/// screen whenever the big one is out of sight.
+class RecipeDetailScreen extends StatefulWidget {
   final Recipe recipe;
 
   const RecipeDetailScreen({super.key, required this.recipe});
 
-  // Cook Mode is gated behind one free use ever (across all recipes, not
-  // per-recipe) and then a single non-consumable purchase. The free use is
-  // consumed the moment Cook Mode is entered, not on exit — so a user who
-  // backs out immediately has still spent it, same as a free sample you
-  // took a bite of. That consumption has to be disclosed *before* it
-  // happens — without this dialog, the first Cook Mode just works, and the
-  // user has no way to know that was a one-time freebie until they hit the
-  // paywall unprompted on a later recipe and feel ambushed by it.
-  bool get _hasCookableSteps =>
-      recipe.steps.isNotEmpty ||
-      recipe.subRecipes.any((sub) => sub.steps.isNotEmpty);
+  @override
+  State<RecipeDetailScreen> createState() => _RecipeDetailScreenState();
+}
 
-  Future<void> _openCookMode(
-    BuildContext context,
-    Recipe recipe, {
-    required String source,
-  }) async {
-    AnalyticsService.cookModeButtonTapped(recipe.name, source: source);
-    final purchases = PurchaseService.instance;
-    bool wasFreeUse = false;
+class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
+  final ScrollController _scroll = ScrollController();
+  final GlobalKey _startKey = GlobalKey();
+  final ValueNotifier<bool> _startOutOfSight = ValueNotifier(false);
+  late final List<RecipePart> _parts = partsOf(widget.recipe);
+  int _openTicket = 0;
 
-    if (!purchases.isPurchased && purchases.freeUseUsed) {
-      AnalyticsService.cookModePaywallShown(recipe.name);
-      final unlocked = await Navigator.push<bool>(
-        context,
-        MaterialPageRoute(builder: (_) => const CookModePaywallScreen()),
-      );
-      if (unlocked != true || !purchases.isPurchased) return;
-    } else if (!purchases.isPurchased) {
-      // Live StoreKit price (follows scheduled price changes and regions);
-      // no number at all if the product hasn't loaded, never a stale one.
-      final livePrice = purchases.product?.price;
-      final unlockCopy = livePrice == null
-          ? 'a one-time unlock for unlimited use.'
-          : 'a one-time $livePrice unlock for unlimited use.';
-      final proceed = await showDialog<bool>(
-        context: context,
-        builder: (dialogContext) => AlertDialog(
-          backgroundColor: const Color(0xFF1E1E1E),
-          title: const Text(
-            'This one\'s on us',
-            style: TextStyle(color: Colors.white),
-          ),
-          content: Text(
-            'Your first Cook Mode is free — after this one, it\'s $unlockCopy',
-            style: const TextStyle(color: Colors.white70),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext, false),
-              child: const Text('Cancel'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext, true),
-              child: const Text("Let's cook"),
-            ),
-          ],
-        ),
-      );
-      if (proceed != true) return;
-      wasFreeUse = true;
-      await purchases.markFreeUseUsed();
-    }
+  Recipe get recipe => widget.recipe;
 
-    AnalyticsService.cookModeOpened(recipe.name, wasFreeUse: wasFreeUse);
-    if (!context.mounted) return;
-    // CookModeScreen pops with true only when the user steps past the last
-    // step; backing out early returns null, so we don't prompt people who
-    // bailed halfway.
-    final finished = await Navigator.push<bool>(
-      context,
-      MaterialPageRoute<bool>(builder: (_) => CookModeScreen(recipe: recipe)),
-    );
-    if (finished == true && context.mounted) {
-      await _afterFinishedCook(context, recipe, wasFreeUse: wasFreeUse);
-    }
+  /// Based on available width, not device model, so it covers an unfolded
+  /// foldable, iPads and phones in landscape.
+  static const double _wideBreakpoint = 700;
+
+  @override
+  void initState() {
+    super.initState();
+    AnalyticsService.recipeViewed(recipe.name);
+    if (recipe.hasCookableSteps) AnalyticsService.cookModeButtonSeen(recipe.name);
+    _scroll.addListener(_watchStart);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _watchStart());
   }
 
-  static const String _completedCountKey = 'cook_mode_completed_count';
-  static const String _reviewAskedKey = 'review_requested';
-
-  // Runs once per completed cook, at the moment of peak satisfaction. At most
-  // one prompt fires: the unlock offer (non-buyers) or the App Store rating
-  // (buyers, from their 2nd finished cook). The save-recipe nudge is a quiet
-  // snackbar and only shows when no rating prompt did.
-  Future<void> _afterFinishedCook(
-    BuildContext context,
-    Recipe recipe, {
-    required bool wasFreeUse,
-  }) async {
-    AnalyticsService.cookModeCompleted(recipe.name, wasFreeUse: wasFreeUse);
-
-    var count = 1;
-    var alreadyAsked = false;
-    SharedPreferences? prefs;
-    try {
-      prefs = await SharedPreferences.getInstance();
-      count = (prefs.getInt(_completedCountKey) ?? 0) + 1;
-      await prefs.setInt(_completedCountKey, count);
-      alreadyAsked = prefs.getBool(_reviewAskedKey) ?? false;
-    } catch (_) {}
-    if (!context.mounted) return;
-
-    var requestedReview = false;
-    if (!PurchaseService.instance.isPurchased) {
-      await _showPostFreePrompt(context, recipe);
-    } else if (count >= 2 && !alreadyAsked) {
-      try {
-        final review = InAppReview.instance;
-        if (await review.isAvailable()) {
-          await prefs?.setBool(_reviewAskedKey, true);
-          AnalyticsService.reviewRequested(count);
-          await review.requestReview();
-          requestedReview = true;
-        }
-      } catch (_) {}
-    }
-
-    if (!requestedReview &&
-        context.mounted &&
-        !FavoritesService.isFavorite(recipe.slug)) {
-      AnalyticsService.saveNudgeShown(recipe.name);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text('Nice cook! Save this recipe for next time?'),
-          duration: const Duration(seconds: 6),
-          action: SnackBarAction(
-            label: 'Save',
-            onPressed: () {
-              AnalyticsService.saveNudgeTapped(recipe.name);
-              if (context.mounted) toggleSaveGated(context, recipe);
-            },
-          ),
-        ),
-      );
-    }
+  @override
+  void dispose() {
+    _scroll.dispose();
+    _startOutOfSight.dispose();
+    super.dispose();
   }
 
-  Future<void> _showPostFreePrompt(BuildContext context, Recipe recipe) async {
-    // Live StoreKit price only; no number if it hasn't loaded.
-    final livePrice = PurchaseService.instance.product?.price;
-    final oneTime = livePrice == null
-        ? 'as a one-time purchase'
-        : 'for $livePrice, one time';
-    AnalyticsService.postFreePromptShown(recipe.name);
-    final unlock = await showModalBottomSheet<bool>(
-      context: context,
-      backgroundColor: const Color(0xFF1E1E1E),
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (sheetContext) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                'Liked cooking hands-free?',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'That was your free cook. Unlock unlimited Cook Mode and PDF '
-                'export $oneTime.',
-                style: const TextStyle(
-                  color: Colors.white70,
-                  fontSize: 15,
-                  height: 1.4,
-                ),
-              ),
-              const SizedBox(height: 20),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFF58220),
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                  ),
-                  onPressed: () => Navigator.pop(sheetContext, true),
-                  child: const Text(
-                    'Unlock Cook Mode',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                  ),
-                ),
-              ),
-              Center(
-                child: TextButton(
-                  onPressed: () => Navigator.pop(sheetContext, false),
-                  child: const Text(
-                    'Maybe later',
-                    style: TextStyle(color: Colors.white54),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-
-    if (unlock == true && context.mounted) {
-      AnalyticsService.postFreePromptTapped(recipe.name);
-      AnalyticsService.cookModePaywallShown(recipe.name);
-      await Navigator.push<bool>(
-        context,
-        MaterialPageRoute(builder: (_) => const CookModePaywallScreen()),
-      );
-    } else {
-      AnalyticsService.postFreePromptDismissed(recipe.name);
-    }
+  void _watchStart() {
+    if (!mounted) return;
+    final box = _startKey.currentContext?.findRenderObject();
+    if (box is! RenderBox || !box.attached || !box.hasSize) return;
+    final bottom = box.localToGlobal(Offset(0, box.size.height)).dy;
+    _startOutOfSight.value =
+        bottom <= 0 || bottom > MediaQuery.sizeOf(context).height;
   }
+
+  // ── Sharing, copying and PDF ───────────────────────────────────────────────
 
   void _shareRecipe(BuildContext context) {
     final box = context.findRenderObject() as RenderBox?;
@@ -418,585 +120,599 @@ class RecipeDetailScreen extends StatelessWidget {
     }
   }
 
+  // ── Layout ─────────────────────────────────────────────────────────────────
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Image.asset(
-          'assets/Photos/YesChefLogo_transparent.png',
-          height: 36,
-          cacheHeight: 120,
-          fit: BoxFit.fitHeight,
-          semanticLabel: 'Yes Chef',
-        ),
-        actions: [
-          ValueListenableBuilder<Set<String>>(
-            valueListenable: FavoritesService.favoritesNotifier,
-            builder: (context, favoriteSlugs, _) {
-              final isFavorite = favoriteSlugs.contains(recipe.slug);
-              return IconButton(
-                icon: Icon(
-                  isFavorite ? Icons.favorite : Icons.favorite_border,
-                  color: isFavorite ? const Color(0xFFF58220) : null,
-                ),
-                tooltip: isFavorite
-                    ? 'Remove from Saved Recipes'
-                    : 'Save recipe',
-                onPressed: () => toggleSaveGated(context, recipe),
-              );
-            },
-          ),
-          Builder(
-            builder: (context) => IconButton(
-              icon: const Icon(Icons.share),
-              tooltip: 'Share recipe',
-              onPressed: () => _shareRecipe(context),
-            ),
-          ),
-          Builder(
-            builder: (context) => PopupMenuButton<String>(
-              tooltip: 'Copy or save as PDF',
-              onSelected: (v) =>
-                  v == 'pdf' ? _exportPdf(context) : _copyRecipe(context),
-              itemBuilder: (_) => const [
-                PopupMenuItem(value: 'pdf', child: Text('Save as PDF')),
-                PopupMenuItem(value: 'copy', child: Text('Copy recipe text')),
-              ],
-            ),
-          ),
-        ],
-      ),
-      body: Column(
-        children: [
-          // Kept outside the narrow/wide switch so folding or rotating the
-          // device doesn't recreate it and re-fire recipe_viewed or the teaser.
-          // Fires recipe_viewed, logs button impressions, and shows the
-          // one-time Cook Mode teaser. Renders nothing itself.
-          _CookModeNudge(
-            recipe: recipe,
-            hasCookableSteps: _hasCookableSteps,
-            onTry: () => _openCookMode(context, recipe, source: 'teaser'),
-          ),
-          Expanded(
-            child: LayoutBuilder(
-              builder: (context, constraints) =>
-                  constraints.maxWidth >= _wideBreakpoint
-                  ? _wideBody(context)
-                  : _narrowBody(context),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// Width at which the recipe page switches to two panes: photo and
-  /// ingredients on the left, steps on the right. Based on available width,
-  /// not device model, so it covers an unfolded foldable, iPads and phones
-  /// in landscape.
-  static const double _wideBreakpoint = 700;
-
-  Widget _narrowBody(BuildContext context) => SingleChildScrollView(
-    padding: const EdgeInsets.all(16),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ..._titleAndHero(context),
-        ..._mediaAndIngredients(context),
-        ..._toolsAndDisclosure(context),
-        ..._wineSection(context),
-        ..._stepsSection(context),
-        ..._subRecipesSection(context),
-        ..._footer(context),
-      ],
-    ),
-  );
-
-  Widget _wideBody(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Expanded(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ..._titleAndHero(context),
-              ..._mediaAndIngredients(context),
-              ..._subRecipeIngredientsSection(context),
-              ..._toolsAndDisclosure(context),
-            ],
-          ),
-        ),
-      ),
-      const VerticalDivider(width: 1),
-      Expanded(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ..._stepsSection(context),
-              ..._subRecipeStepsSection(context),
-              ..._wineSection(context),
-              ..._footer(context),
-            ],
-          ),
-        ),
-      ),
-    ],
-  );
-
-  List<Widget> _titleAndHero(BuildContext context) => [
-    // ===== Recipe title =====
-    Padding(
-      padding: const EdgeInsets.only(bottom: 16),
-      child: Text(
-        recipe.name,
-        style: Theme.of(
-          context,
-        ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
-      ),
-    ),
-
-    // ===== Cook Mode hero button =====
-    if (_hasCookableSteps)
-      Padding(
-        padding: const EdgeInsets.only(bottom: 16),
-        child: SizedBox(
-          width: double.infinity,
-          child: ElevatedButton.icon(
-            icon: const Icon(Icons.mic, size: 22),
-            label: const Padding(
-              padding: EdgeInsets.symmetric(vertical: 14),
-              child: Text(
-                'Cook hands-free with your voice',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-              ),
-            ),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFF58220),
-              foregroundColor: Colors.white,
-            ),
-            onPressed: () => _openCookMode(context, recipe, source: 'hero'),
-          ),
-        ),
-      ),
-  ];
-
-  List<Widget> _mediaAndIngredients(BuildContext context) => [
-    // ===== Recipe Info =====
-    if (recipe.imageUrl.isNotEmpty)
-      Padding(
-        padding: const EdgeInsets.only(bottom: 16.0),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: CachedNetworkImage(
-            imageUrl: recipe.imageUrl,
-            fit: BoxFit.cover,
-            width: double.infinity,
-            height: 300,
-            placeholder: (context, url) => Container(
-              height: 300,
-              color: Colors.grey[300],
-              alignment: Alignment.center,
-              child: const CircularProgressIndicator(),
-            ),
-            errorWidget: (context, url, error) => Container(
-              height: 300,
-              color: Colors.grey[300],
-              alignment: Alignment.center,
-              child: const Text('Image failed to load'),
-            ),
-          ),
-        ),
-      ),
-    if (recipe.source.isNotEmpty)
-      Text(
-        'Source: ${recipe.source}',
-        style: const TextStyle(fontStyle: FontStyle.italic),
-      ),
-    if (recipe.chef.isNotEmpty)
-      Text(
-        'Inspiring Chef: ${recipe.chef}',
-        style: const TextStyle(fontStyle: FontStyle.italic),
-      ),
-    if (recipe.description.isNotEmpty) ...[
-      const SizedBox(height: 12),
-      Text(recipe.description, style: const TextStyle(fontSize: 16)),
-    ],
-    if (recipe.yieldInfo.isNotEmpty) ...[
-      const SizedBox(height: 12),
-      Text(recipe.yieldInfo, style: const TextStyle(fontSize: 16)),
-    ],
-
-    const SizedBox(height: 16),
-    const Divider(thickness: 1),
-
-    // ===== Ingredients =====
-    if (recipe.ingredients.isNotEmpty) ...[
-      const Text(
-        'Ingredients:',
-        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-      ),
-      const SizedBox(height: 6),
-      ...recipe.ingredients.map(
-        (ing) => IngredientLine(
-          ingredient: ing,
-          style: const TextStyle(fontSize: 15, height: 1.4),
-        ),
-      ),
-    ],
-  ];
-
-  List<Widget> _toolsAndDisclosure(BuildContext context) => [
-    const SizedBox(height: 16),
-    const Divider(thickness: 1),
-
-    if (recipe.specialtools.isNotEmpty) ...[
-      const SizedBox(height: 16),
-      const Divider(thickness: 1),
-      const Text(
-        'Speciality Items:',
-        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-      ),
-      const SizedBox(height: 10),
-
-      Wrap(
-        spacing: 10,
-        runSpacing: 10,
-        children: recipe.specialtools
-            .map((tool) => _SpecialToolChip(tool: tool))
-            .toList(),
-      ),
-    ],
-    Padding(
-      padding: const EdgeInsets.symmetric(vertical: 16.0),
-      child: Text(
-        'Yes Chef! may earn a commission from qualifying purchases made through links in this app.',
-        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-          color: Theme.of(context).colorScheme.secondary.withValues(alpha: 0.5),
-          fontStyle: FontStyle.italic,
-          fontSize: 12,
-          height: 1.4,
-        ),
-        textAlign: TextAlign.center,
-      ),
-    ),
-  ];
-
-  List<Widget> _wineSection(BuildContext context) => [
-    // ===== Sommelier’s Recommendation =====
-    if (recipe.winePairings.isNotEmpty) ...[
-      const SizedBox(height: 16),
-      Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          gradient: LinearGradient(
-            colors: [const Color(0xFF2B2B2B), const Color(0xFF1A1A1A)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.8),
-              blurRadius: 6,
-              offset: const Offset(0, 3),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: const [
-                Icon(Icons.wine_bar, color: Color(0xFFF58220)),
-                SizedBox(width: 8),
-                Text(
-                  "Sommelier’s Recommendation",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-
-            ...recipe.winePairings.map(
-              (w) => Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "• ${w.name}",
-                      style: const TextStyle(
-                        fontSize: 16,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    if (w.notes.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(left: 14, top: 4),
-                        child: Text(
-                          w.notes,
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.8),
-                            fontSize: 14,
-                          ),
-                        ),
-                      ),
-                    if (w.link.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(left: 14, top: 4),
-                        child: GestureDetector(
-                          onTap: () async {
-                            final uri = Uri.parse(w.link);
-                            if (await canLaunchUrl(uri)) {
-                              await launchUrl(
-                                uri,
-                                mode: LaunchMode.externalApplication,
-                              );
-                            }
-                          },
-                          child: const Text(
-                            'Shop this wine',
-                            style: TextStyle(
-                              color: Color(0xFFF58220),
-                              fontWeight: FontWeight.w600,
-                              fontSize: 13,
-                              decoration: TextDecoration.underline,
+    return Theme(
+      data: Pass.theme,
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.dark,
+        child: Scaffold(
+          body: Builder(
+            builder: (context) => LayoutBuilder(
+              builder: (context, constraints) {
+                final wide = constraints.maxWidth >= _wideBreakpoint;
+                final width = math.min(constraints.maxWidth, 1120.0);
+                return HeatBackground(
+                  controller: _scroll,
+                  child: Stack(
+                    children: [
+                      SingleChildScrollView(
+                        controller: _scroll,
+                        child: Center(
+                          child: SizedBox(
+                            width: width,
+                            child: Stack(
+                              children: [
+                                Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    SizedBox(
+                                        height: 56 +
+                                            MediaQuery.paddingOf(context).top),
+                                    wide
+                                        ? _wideHero(width)
+                                        : _narrowHero(width),
+                                    _tickets(wide),
+                                    _details(context),
+                                  ],
+                                ),
+                                // Over the dish, which reaches up behind it
+                                SafeArea(
+                                    bottom: false, child: _topBar(context)),
+                              ],
                             ),
                           ),
                         ),
                       ),
-                  ],
-                ),
+                      if (recipe.hasCookableSteps) _stickyStart(),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _topBar(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        child: Row(
+          children: [
+            IconButton(
+              icon: const Icon(Icons.arrow_back_ios_new),
+              tooltip: 'Back',
+              onPressed: () => Navigator.maybePop(context),
+            ),
+            const Spacer(),
+            ValueListenableBuilder<Set<String>>(
+              valueListenable: FavoritesService.favoritesNotifier,
+              builder: (context, saved, _) {
+                final isSaved = saved.contains(recipe.slug);
+                return IconButton(
+                  icon: Icon(isSaved ? Icons.favorite : Icons.favorite_border),
+                  tooltip: isSaved ? 'Remove from saved recipes' : 'Save recipe',
+                  onPressed: () => toggleSaveGated(context, recipe),
+                );
+              },
+            ),
+            Builder(
+              builder: (context) => IconButton(
+                icon: const Icon(Icons.ios_share),
+                tooltip: 'Share recipe',
+                onPressed: () => _shareRecipe(context),
+              ),
+            ),
+            Builder(
+              builder: (context) => PopupMenuButton<String>(
+                tooltip: 'Copy or save as PDF',
+                onSelected: (v) =>
+                    v == 'pdf' ? _exportPdf(context) : _copyRecipe(context),
+                itemBuilder: (_) => const [
+                  PopupMenuItem(value: 'pdf', child: Text('Save as PDF')),
+                  PopupMenuItem(value: 'copy', child: Text('Copy recipe text')),
+                ],
               ),
             ),
           ],
         ),
-      ),
-    ],
-  ];
+      );
 
-  List<Widget> _stepsSection(BuildContext context) => [
-    // ===== Steps =====
-    Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  Widget _narrowHero(double width) {
+    final unit = math.min(width, 640.0) / 100;
+    final dish = math.min(width * .92, 460.0);
+    return Stack(
+      clipBehavior: Clip.none,
       children: [
-        const Text(
-          'Steps:',
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+        Positioned(
+          top: -46,
+          right: -44,
+          child: Transform.rotate(
+              angle: -4 * math.pi / 180,
+              child: DishImage(recipe: recipe, size: dish)),
         ),
-        if (_hasCookableSteps)
-          ElevatedButton.icon(
-            icon: const Icon(Icons.restaurant_menu, size: 18),
-            label: const Text('Cook Mode'),
-            onPressed: () => _openCookMode(context, recipe, source: 'steps'),
+        Padding(
+          padding: EdgeInsets.fromLTRB(14, dish - 146, 20, 22),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              NameBubble(name: recipe.name, unit: unit, header: true),
+              Padding(
+                padding: const EdgeInsets.only(left: 6, top: 16),
+                child: _intro(),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _wideHero(double width) {
+    final unit = math.min(width / 100, 6.4);
+    final dish = math.min(width * .5, 600.0);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                NameBubble(
+                  name: recipe.name,
+                  unit: unit,
+                  // Keep the longest name inside its half of the screen
+                  maxFactor: math.min(14.6, 14.6 * width / 1120),
+                  header: true,
+                ),
+                Padding(
+                    padding: const EdgeInsets.only(left: 6, top: 16),
+                    child: _intro()),
+              ],
+            ),
+          ),
+          Transform.rotate(
+              angle: -4 * math.pi / 180,
+              child: DishImage(recipe: recipe, size: dish)),
+        ],
+      ),
+    );
+  }
+
+  Widget _intro() {
+    final rest = splitName(recipe.name).$2;
+    final gear = gearOf(recipe);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (rest.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(rest, style: Pass.text(18, weight: FontWeight.w600, height: 1.3)),
+          ),
+        TimeLine(recipe: recipe),
+        if (recipe.description.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(tidy(recipe.description), style: Pass.text(17)),
+          ),
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text(
+            [
+              if (recipe.yieldInfo.isNotEmpty) recipe.yieldInfo,
+              gear.isEmpty ? 'No special gear' : 'Needs ${gear.join(' and ')}',
+            ].join('. '),
+            style: Pass.text(16, weight: FontWeight.w700),
+          ),
+        ),
+        if (recipe.hasCookableSteps)
+          Padding(
+            key: _startKey,
+            padding: const EdgeInsets.only(top: 20),
+            child: StartCookMode(recipe: recipe, source: 'hero'),
           ),
       ],
-    ),
-    const SizedBox(height: 6),
-    ...recipe.steps.asMap().entries.map(
-      (entry) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8.0),
-        child: Text(
-          '${entry.key + 1}. ${entry.value.instruction}',
-          style: const TextStyle(fontSize: 15, height: 1.5),
+    );
+  }
+
+  Widget _stickyStart() => ValueListenableBuilder<bool>(
+        valueListenable: _startOutOfSight,
+        builder: (context, show, child) => show
+            ? Positioned(left: 0, right: 0, bottom: 0, child: child!)
+            : const SizedBox.shrink(),
+        child: DecoratedBox(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              stops: [0, .46],
+              colors: [Color(0x00FFF6EC), Pass.cream],
+            ),
+          ),
+          child: SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 26, 20, 12),
+              child: Center(
+                heightFactor: 1,
+                child: StartCookMode(recipe: recipe, source: 'sticky'),
+              ),
+            ),
+          ),
         ),
-      ),
-    ),
+      );
 
-    const SizedBox(height: 16),
-  ];
+  // ── Tickets ────────────────────────────────────────────────────────────────
 
-  List<Widget> _subRecipesSection(BuildContext context) => [
-    // ===== Sub-Recipes =====
-    if (recipe.subRecipes.isNotEmpty) ...[
-      const Divider(thickness: 1),
-      const Text(
-        'Sub-Recipes:',
-        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-      ),
-      const SizedBox(height: 8),
-      ...recipe.subRecipes.map((sub) => _buildSubRecipe(sub)),
-    ],
-  ];
+  Widget _tickets(bool wide) => Padding(
+        padding: const EdgeInsets.fromLTRB(14, 24, 14, 0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(6, 0, 6, 18),
+              child: Semantics(
+                  header: true,
+                  child: Text(ticketsTitle(recipe), style: Pass.heading(36))),
+            ),
+            for (var i = 0; i < _parts.length; i++)
+              PullUp(
+                by: i == 0 ? 0 : 20,
+                child: _Ticket(
+                  part: _parts[i],
+                  number: i + 1,
+                  color: Pass.ticket(i, _parts.length),
+                  isOpen: _openTicket == i,
+                  wide: wide,
+                  onTap: () =>
+                      setState(() => _openTicket = _openTicket == i ? -1 : i),
+                ),
+              ),
+          ],
+        ),
+      );
 
-  /// Wide layout, left pane: each sub-recipe's name, yield and ingredients.
-  List<Widget> _subRecipeIngredientsSection(BuildContext context) => [
-    if (recipe.subRecipes.isNotEmpty) ...[
-      const SizedBox(height: 16),
-      const Divider(thickness: 1),
-      const Text(
-        'Sub-Recipe Ingredients:',
-        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-      ),
-      const SizedBox(height: 8),
-      ...recipe.subRecipes.map(
-        (sub) => _buildSubRecipe(sub, showSteps: false),
-      ),
-    ],
-  ];
+  // ── Everything after the tickets ───────────────────────────────────────────
 
-  /// Wide layout, right pane: each sub-recipe's name and steps.
-  List<Widget> _subRecipeStepsSection(BuildContext context) => [
-    if (recipe.subRecipes.isNotEmpty) ...[
-      const Divider(thickness: 1),
-      const Text(
-        'Sub-Recipe Steps:',
-        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-      ),
-      const SizedBox(height: 8),
-      ...recipe.subRecipes.map(
-        (sub) => _buildSubRecipe(sub, showIngredients: false),
-      ),
-    ],
-  ];
-
-  List<Widget> _footer(BuildContext context) => [
-    const SizedBox(height: 24),
-
-    // Ad banner + house ad — once per recipe page, not per sub-recipe
-    const NuggetPromoBanner(),
-    const AdBanner(),
-
-    const SizedBox(height: 16),
-
-    // ===== ⬇️ Added collapsible disclaimer =====
-    const RecipeDisclaimer(),
-  ];
-
-  Widget _buildSubRecipe(
-    Recipe sub, {
-    bool showIngredients = true,
-    bool showSteps = true,
-  }) {
+  Widget _details(BuildContext context) {
+    final credit = [
+      if (recipe.source.trim().isNotEmpty)
+        recipe.source.trim().replaceRange(
+            0, 1, recipe.source.trim().substring(0, 1).toUpperCase()),
+      if (recipe.chef.trim().isNotEmpty) 'Inspiring chef: ${recipe.chef.trim()}',
+    ].join('. ');
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.fromLTRB(20, 26, 20, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            sub.name,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-          ),
-          if (showIngredients && sub.yieldInfo.isNotEmpty)
+          if (recipe.headnote.isNotEmpty)
+            _card('The part that matters',
+                [Text(recipe.headnote, style: Pass.text(16))]),
+          if (recipe.winePairings.isNotEmpty)
+            _card('To drink', [for (final w in recipe.winePairings) _wine(w)]),
+          if (recipe.specialtools.isNotEmpty) ..._gear(),
+          if (credit.isNotEmpty)
             Padding(
-              padding: const EdgeInsets.only(top: 2.0, bottom: 6.0),
-              child: Text(
-                'Yield: ${sub.yieldInfo}',
-                style: const TextStyle(fontStyle: FontStyle.italic),
-              ),
+              padding: const EdgeInsets.only(top: 12, bottom: 16),
+              child: Text('$credit.', style: Pass.text(15)),
             ),
-
-          if (showIngredients) ...[
-            const Text(
-              'Ingredients:',
-              style: TextStyle(fontWeight: FontWeight.w600),
-            ),
-            ...sub.ingredients.map(
-              (ing) => IngredientLine(
-                ingredient: ing,
-                verticalPadding: 1.5,
-                style: const TextStyle(fontSize: 15),
-              ),
-            ),
-            const SizedBox(height: 8),
-          ],
-
-          if (showSteps) ...[
-            if (showIngredients)
-              const Text(
-                'Steps:',
-                style: TextStyle(fontWeight: FontWeight.w600),
-              ),
-            ...sub.steps.asMap().entries.map(
-              (entry) => Padding(
-                padding: const EdgeInsets.symmetric(vertical: 2.0),
-                child: Text(
-                  '${entry.key + 1}. ${entry.value.instruction}',
-                  style: const TextStyle(fontSize: 15),
-                ),
-              ),
-            ),
-          ],
+          // Ad banner + house ad: once per recipe page, not per sub-recipe
+          const NuggetPromoBanner(),
+          const AdBanner(),
+          const RecipeDisclaimer(),
+          // Room for the button that stays at the bottom
+          SizedBox(height: 110 + MediaQuery.paddingOf(context).bottom),
         ],
       ),
+    );
+  }
+
+  Widget _card(String title, List<Widget> children) => Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(bottom: 18),
+        padding: const EdgeInsets.all(22),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: .82),
+          borderRadius: BorderRadius.circular(30),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, style: Pass.heading(24)),
+            const SizedBox(height: 8),
+            ...children,
+          ],
+        ),
+      );
+
+  Widget _wine(WinePairing w) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(w.name, style: Pass.text(16, weight: FontWeight.w700)),
+            if (w.notes.isNotEmpty) Text(w.notes, style: Pass.text(16)),
+            if (w.link.isNotEmpty)
+              _ShopButton(
+                  label: 'Shop this wine', item: w.name, link: w.link),
+          ],
+        ),
+      );
+
+  List<Widget> _gear() => [
+        Text('Gear', style: Pass.heading(34)),
+        const SizedBox(height: 6),
+        if (recipe.specialtools.any((t) => t.link.isNotEmpty))
+          Text(
+            '“Shop” links can pay Yes Chef a commission, at no extra cost to you.',
+            style: Pass.text(15),
+          ),
+        const SizedBox(height: 10),
+        for (final tool in recipe.specialtools)
+          Container(
+            constraints: const BoxConstraints(minHeight: 58),
+            margin: const EdgeInsets.only(bottom: 8),
+            padding: const EdgeInsets.fromLTRB(18, 6, 8, 6),
+            decoration: BoxDecoration(
+                color: Colors.white, borderRadius: BorderRadius.circular(22)),
+            child: Row(
+              children: [
+                Expanded(
+                    child: Text(tool.item,
+                        style: Pass.text(16,
+                            weight: FontWeight.w600, height: 1.3))),
+                if (tool.link.isNotEmpty)
+                  _ShopButton(
+                    label: 'Shop',
+                    item: tool.item,
+                    link: tool.link,
+                    onOpened: () =>
+                        AnalyticsService.specialtyItemTapped(tool.item),
+                  ),
+              ],
+            ),
+          ),
+      ];
+}
+
+/// One part of the dish on its own piece of paper. Tap it to see what it
+/// needs and how to make it.
+class _Ticket extends StatelessWidget {
+  final RecipePart part;
+  final int number;
+  final Color color;
+  final bool isOpen;
+  final bool wide;
+  final VoidCallback onTap;
+
+  const _Ticket({
+    required this.part,
+    required this.number,
+    required this.color,
+    required this.isOpen,
+    required this.wide,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    // Open tickets hang nearly straight, or long ones would drift sideways
+    final tilt = isOpen ? -.15 : (number.isOdd ? -.5 : .6);
+    return Transform.rotate(
+      angle: tilt * math.pi / 180,
+      child: PhysicalShape(
+        clipper: const TornEdge(),
+        color: color,
+        elevation: 5,
+        shadowColor: const Color(0x887A3500),
+        child: Material(
+          type: MaterialType.transparency,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Semantics(
+                button: true,
+                expanded: isOpen,
+                child: InkWell(
+                  onTap: onTap,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(18, 18, 14, 18),
+                    child: Row(
+                      children: [
+                        SizedBox(
+                            width: 46,
+                            child: Text('$number', style: Pass.heading(40))),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(part.title,
+                                  style: Pass.text(20,
+                                      weight: FontWeight.w800, height: 1.15)),
+                              Text(
+                                  '${part.steps.length} ${part.steps.length == 1 ? 'step' : 'steps'}',
+                                  style:
+                                      Pass.text(15, weight: FontWeight.w500)),
+                            ],
+                          ),
+                        ),
+                        Icon(isOpen
+                            ? Icons.keyboard_arrow_up
+                            : Icons.keyboard_arrow_down),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              if (isOpen) _contents(context),
+              const SizedBox(height: 26),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _contents(BuildContext context) {
+    final need = [
+      Text('You need', style: Pass.text(16, weight: FontWeight.w700)),
+      for (final ing in part.ingredients) _IngredientRow(ingredient: ing),
+      const SizedBox(height: 16),
+    ];
+    final steps = [
+      Text('Do this', style: Pass.text(16, weight: FontWeight.w700)),
+      for (var i = 0; i < part.steps.length; i++)
+        _ruled(
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                  width: 30,
+                  child: Text('${i + 1}',
+                      style: Pass.text(16, weight: FontWeight.w800))),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text.rich(stepSpan(part.steps[i].instruction, Pass.text(16))),
+                    if (part.steps[i].note.isNotEmpty)
+                      Text(part.steps[i].note,
+                          style: Pass.text(15, color: Pass.soft)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          10,
+        ),
+    ];
+    Widget column(List<Widget> children) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 18),
+      padding: const EdgeInsets.only(top: 14),
+      decoration: const BoxDecoration(
+          border: Border(top: BorderSide(color: Pass.ink, width: 2))),
+      child: wide && part.ingredients.isNotEmpty
+          ? Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(flex: 10, child: column(need)),
+                const SizedBox(width: 40),
+                Expanded(flex: 17, child: column(steps)),
+              ],
+            )
+          : column([if (part.ingredients.isNotEmpty) ...need, ...steps]),
     );
   }
 }
 
-/// A compact, tappable "product chip" for a recipe's specialty items —
-/// replaces a repeated "Need it? Click here to start cooking" sentence per
-/// item, which read as spammy once a recipe listed several tools. Items
-/// with no affiliate link still render (as plain, non-tappable chips) so a
-/// specialty item mentioned without a link isn't silently dropped.
-class _SpecialToolChip extends StatelessWidget {
-  final SpecialTools tool;
+Widget _ruled(Widget child, double padding) => Container(
+      padding: EdgeInsets.symmetric(vertical: padding),
+      decoration: const BoxDecoration(
+          border: Border(bottom: BorderSide(color: Color(0x2617130F)))),
+      child: child,
+    );
 
-  const _SpecialToolChip({required this.tool});
+/// A step with its times and temperatures in bold.
+TextSpan stepSpan(String text, TextStyle style) {
+  final bold = style.copyWith(fontWeight: FontWeight.w800);
+  final spans = <TextSpan>[];
+  var at = 0;
+  for (final (start, end) in boldRanges(text)) {
+    if (start > at) spans.add(TextSpan(text: text.substring(at, start)));
+    spans.add(TextSpan(text: text.substring(start, end), style: bold));
+    at = end;
+  }
+  if (at < text.length) spans.add(TextSpan(text: text.substring(at)));
+  return TextSpan(style: style, children: spans);
+}
+
+/// One ingredient. If a curated swap exists, it shows a small swap icon and
+/// opens the swap ideas on tap.
+class _IngredientRow extends StatelessWidget {
+  final Ingredient ingredient;
+
+  const _IngredientRow({required this.ingredient});
 
   @override
   Widget build(BuildContext context) {
-    final hasLink = tool.link.isNotEmpty;
-    final chip = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: hasLink
-            ? const Color(0xFFF58220).withValues(alpha: 0.12)
-            : Theme.of(context).colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: hasLink
-              ? const Color(0xFFF58220).withValues(alpha: 0.6)
-              : Theme.of(context).dividerColor,
-        ),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+    final entry = SubstitutionService.lookup(ingredient.item);
+    final row = _ruled(
+      Row(
         children: [
-          Text(
-            tool.item,
-            style: TextStyle(
-              fontSize: 14,
-              color: hasLink
-                  ? const Color(0xFFF58220)
-                  : Theme.of(context).textTheme.bodyMedium?.color,
-              fontWeight: hasLink ? FontWeight.w600 : FontWeight.normal,
+          Expanded(child: Text.rich(ingredientSpan(ingredient, Pass.text(16, height: 1.35)))),
+          if (entry != null)
+            const Padding(
+              padding: EdgeInsets.only(left: 8),
+              child: Icon(Icons.swap_horiz, size: 22, semanticLabel: 'See swaps'),
             ),
-          ),
-          if (hasLink) ...[
-            const SizedBox(width: 6),
-            const Icon(
-              Icons.shopping_bag_outlined,
-              size: 15,
-              color: Color(0xFFF58220),
-            ),
-          ],
         ],
       ),
+      8,
     );
-
-    if (!hasLink) return chip;
-
+    if (entry == null) return row;
     return InkWell(
-      borderRadius: BorderRadius.circular(20),
-      onTap: () async {
-        AnalyticsService.specialtyItemTapped(tool.item);
-        final uri = Uri.parse(tool.link);
-        if (await canLaunchUrl(uri)) {
-          await launchUrl(uri, mode: LaunchMode.externalApplication);
-        }
-      },
-      child: chip,
+      onTap: () => showSubstitutionSheet(context, ingredient, entry),
+      child: row,
     );
   }
+}
+
+/// "1 cup Half & Half, note", with the amount in bold.
+TextSpan ingredientSpan(Ingredient ing, TextStyle style) => TextSpan(
+      style: style,
+      children: [
+        if (ing.quantity.isNotEmpty)
+          TextSpan(
+              text: '${tidy(ing.quantity)} ',
+              style: style.copyWith(fontWeight: FontWeight.w700)),
+        TextSpan(text: ing.item),
+        if (ing.note.isNotEmpty)
+          TextSpan(
+              text: ', ${tidy(ing.note)}',
+              style: style.copyWith(color: Pass.soft)),
+      ],
+    );
+
+class _ShopButton extends StatelessWidget {
+  final String label;
+  final String item;
+  final String link;
+  final VoidCallback? onOpened;
+
+  const _ShopButton(
+      {required this.label, required this.item, required this.link, this.onOpened});
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        label: label == 'Shop' ? 'Shop for $item' : null,
+        excludeSemantics: label == 'Shop',
+        button: true,
+        child: FilledButton(
+          style: FilledButton.styleFrom(
+            backgroundColor: Pass.ink,
+            foregroundColor: Colors.white,
+            minimumSize: const Size(64, 46),
+            textStyle: Pass.text(15, weight: FontWeight.w700),
+          ),
+          onPressed: () async {
+            onOpened?.call();
+            final uri = Uri.parse(link);
+            if (await canLaunchUrl(uri)) {
+              await launchUrl(uri, mode: LaunchMode.externalApplication);
+            }
+          },
+          child: Text(label),
+        ),
+      );
 }
 
 //
@@ -1011,13 +727,13 @@ class RecipeDisclaimer extends StatelessWidget {
       data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: ExpansionTile(
         tilePadding: EdgeInsets.zero,
-        iconColor: Colors.grey[600],
-        collapsedIconColor: Colors.grey[600],
+        iconColor: Pass.soft,
+        collapsedIconColor: Pass.soft,
         title: Text(
-          "More Info",
+          "More info",
           style: TextStyle(
             fontSize: 14,
-            color: Colors.grey[600],
+            color: Pass.soft,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -1035,7 +751,7 @@ class RecipeDisclaimer extends StatelessWidget {
               "that may occur.",
               style: TextStyle(
                 fontSize: 12,
-                color: Colors.grey[700],
+                color: Pass.soft,
                 height: 1.4,
               ),
             ),

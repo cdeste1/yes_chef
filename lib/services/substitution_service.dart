@@ -87,6 +87,9 @@ class SubstitutionService {
     'ô': 'o', 'ö': 'o', 'õ': 'o', 'ù': 'u', 'ú': 'u', 'û': 'u', 'ü': 'u',
   };
 
+  /// Lower case, with accented letters turned into plain ones.
+  static String plain(String s) => _normalize(s);
+
   static String _normalize(String s) {
     final lower = s.toLowerCase().replaceAll('(', ' ').replaceAll(')', ' ');
     final b = StringBuffer();

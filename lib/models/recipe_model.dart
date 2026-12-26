@@ -5,6 +5,8 @@ class Recipe {
   final String imageUrl;
   final String yieldInfo;
   final String description;
+  /// Why the dish works; shown on the recipe page as "The part that matters".
+  final String headnote;
   final String category;
   final String keywords;
   final List<WinePairing> winePairings;
@@ -31,6 +33,7 @@ class Recipe {
     required this.steps,
     required this.subRecipes,
     this.webSlug = '',
+    this.headnote = '',
   });
 
   factory Recipe.fromJson(Map<String, dynamic> json) {
@@ -59,6 +62,7 @@ class Recipe {
           .map((s) => Recipe.fromJson(s))
           .toList(),
       webSlug: json['slug'] ?? '',
+      headnote: json['headnote'] ?? '',
     );
   }
 
@@ -122,11 +126,14 @@ class StepItem {
   final int number;
   final String instruction;
   final int? durationSeconds;
+  /// A tip printed under the step, such as "Don't make lots of bubbles".
+  final String note;
 
   StepItem({
     required this.number,
     required this.instruction,
     this.durationSeconds,
+    this.note = '',
   });
 
   factory StepItem.fromJson(Map<String, dynamic> json) {
@@ -134,6 +141,7 @@ class StepItem {
       number: json['number'] ?? 0,
       instruction: json['instruction'] ?? '',
       durationSeconds: (json['duration_seconds'] as num?)?.toInt(),
+      note: json['note'] ?? '',
     );
   }
 }

@@ -5,58 +5,7 @@ import '../services/analytics_service.dart';
 import '../services/purchase_service.dart';
 import '../services/substitution_service.dart';
 
-/// One ingredient row. If a curated swap exists, shows a small swap icon and
-/// opens the substitution sheet on tap.
-class IngredientLine extends StatelessWidget {
-  final Ingredient ingredient;
-  final TextStyle style;
-  final double verticalPadding;
-
-  const IngredientLine({
-    super.key,
-    required this.ingredient,
-    required this.style,
-    this.verticalPadding = 2,
-  });
-
-  static const Color _flame = Color(0xFFF58220);
-
-  @override
-  Widget build(BuildContext context) {
-    final ing = ingredient;
-    final text = '• '
-        '${ing.quantity.isNotEmpty ? '${ing.quantity} - ' : ''}'
-        '${ing.item}'
-        '${ing.note.isNotEmpty ? ' (${ing.note})' : ''}';
-    final entry = SubstitutionService.lookup(ing.item);
-
-    if (entry == null) {
-      return Padding(
-        padding: EdgeInsets.symmetric(vertical: verticalPadding),
-        child: Text(text, style: style),
-      );
-    }
-
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: verticalPadding),
-      child: InkWell(
-        onTap: () => showSubstitutionSheet(context, ing, entry),
-        child: Text.rich(
-          TextSpan(
-            style: style,
-            children: [
-              TextSpan(text: '$text '),
-              const WidgetSpan(
-                alignment: PlaceholderAlignment.middle,
-                child: Icon(Icons.swap_horiz, size: 18, color: _flame),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
+const Color _flame = Color(0xFFF58220);
 
 /// Everyone sees that a swap exists and the top suggestion's name; buyers get
 /// every option with amounts and notes. Flip [showFullToEveryone] to make the
@@ -102,7 +51,7 @@ Future<void> showSubstitutionSheet(
                   width: double.infinity,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: IngredientLine._flame,
+                      backgroundColor: _flame,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                     ),

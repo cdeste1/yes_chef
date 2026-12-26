@@ -4,6 +4,7 @@
   var SEL = 'a[href*="apps.apple.com"]';
 
   function placement(a) {
+    if (a.dataset.placement) return a.dataset.placement;
     if (a.closest('.header-icons')) return 'header';
     if (a.classList.contains('footer-link')) return 'footer';
     if (a.classList.contains('app-cta')) return 'pdf_cta';

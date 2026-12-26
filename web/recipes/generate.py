@@ -25,6 +25,8 @@ from urllib.parse import quote
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools'))
 from slugs import to_slug, legacy_slug
+sys.dont_write_bytecode = True  # this folder is published, so leave no cache files in it
+import pass_page
 
 # ── Config ────────────────────────────────────────────────────────────────────
 RECIPES_FILE  = "recipes.json"
@@ -414,6 +416,11 @@ for r in recipes:
     page = page.replace('{{PDF_CTA_HTML}}',    PDF_CTA_HTML)
     page = page.replace('{{RELATED_HTML}}',    build_related_html(CARD_BY_SLUG[slug]))
     page = page.replace('{{PDF_GATE_CLASS}}',  PDF_GATE_CLASS)
+
+    # Recipes listed in pass.json get the new page once it is switched on there.
+    if pass_page.uses_pass_page(slug):
+        page = pass_page.render(r, slug, seo_title, seo_description,
+                                build_related_html(CARD_BY_SLUG[slug]), PDF_GATE_CLASS)
 
     out_dir  = os.path.join(OUTPUT_DIR, slug)
     out_file = os.path.join(out_dir, 'index.html')

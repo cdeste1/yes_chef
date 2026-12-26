@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f58220">
+
+  <!-- PostHog analytics -->
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="gu mu yu bu ku init Vu Gu zu Uu Ku el Wu Yu ju rh oh ah uh hh dh capture getExtension Zu fu gh calculateEventProperties ph register register_once register_for_session unregister unregister_for_session Hu mh getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys onActiveMatchingSurveysChanged renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync wh identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset kh shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty yh ih createPersonProfile setInternalOrTestUser bh Su xu opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing th debug il Os getPageViewId captureTraceFeedback captureTraceMetric Du".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_qeCdkTwbRZK4rUKGT8JHA5KbYXEg4d2cJ5AABLVYVYWA', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2026-05-30',
+        person_profiles: 'identified_only',
+    })
+  </script>
+
+  <title>{{SEO_TITLE}}</title>
+  <meta name="description" content="{{SEO_DESCRIPTION}}">
+  <meta name="keywords" content="{{KEYWORDS}}, YesChef, gourmet recipe">
+  <meta property="og:title" content="{{NAME}} – YesChef">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:image" content="{{IMAGE_URL}}">
+  <meta property="og:url" content="https://tryyeschef.app/recipes/{{SLUG}}/">
+  <link rel="canonical" href="https://tryyeschef.app/recipes/{{SLUG}}/">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{IMAGE_URL}}">
+  <link rel="icon" type="image/png" href="/assets/Photos/YesChefLogo-square.png">
+  <link rel="apple-touch-icon" href="/assets/Photos/YesChefLogo-square.png">
+  <link rel="preload" as="image" href="{{CUT}}-960.webp" imagesrcset="{{CUT}}-560.webp 560w, {{CUT}}-960.webp 960w" imagesizes="(min-width:900px) 48vw, 92vw">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/pass/pass.css">
+
+  <!-- AdSense script — load once, in <head> -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2497070669800198" crossorigin="anonymous"></script>
+  {{SCHEMA_TAG}}
+  <script src="/assets/js/appstore-track.js" defer></script>
+  <script src="/assets/pass/pass.js" defer></script>
+</head>
+<body>
+<div id="page">
+  <header class="hd w">
+    <a href="/" aria-label="All recipes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a>
+    <a href="/" class="brand">Yes Chef!</a>
+    <button type="button" id="share" aria-label="Share recipe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v6h14v-6"/></svg></button>
+    <a class="get" data-placement="header" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">Get the app</a>
+  </header>
+
+  <main>
+  <article class="recipe{{PDF_GATE_CLASS}}" data-recipe="{{NAME}}" data-free="{{FREE_STEPS}}">
+    <div class="w rh"><div class="in">
+      <img class="cut" src="{{CUT}}-960.webp" srcset="{{CUT}}-560.webp 560w, {{CUT}}-960.webp 960w" sizes="(min-width:900px) 48vw, 92vw" width="960" height="960" alt="{{NAME}}" fetchpriority="high">
+      <h1 class="bubble" style="--f:{{FACTOR}}">{{NAME_LINES}}{{NAME_REST_HTML}}</h1>
+      <div class="tx">
+        <p class="when">{{WHEN_HTML}}</p>
+        <p class="d">{{DESCRIPTION}}</p>
+        {{YIELD_HTML}}
+        <button type="button" class="start" data-cook="hero" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>Start Cook Mode<small>{{START_NOTE}}</small></span></button>
+      </div>
+    </div></div>
+
+    <div class="w">
+      <section class="stk"><h2>{{TICKETS_TITLE}}</h2>{{TICKETS_HTML}}</section>
+      {{WHY_HTML}}
+      {{GEAR_HTML}}
+      {{WINE_HTML}}
+      {{CREDIT_HTML}}
+      <a class="pdf" data-placement="pdf_cta" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">Print or save this recipe as a PDF, in the app</a>
+
+      <div class="ad-block">
+        <ins class="adsbygoogle" style="display:block;width:100%;height:50px" data-ad-client="ca-pub-2497070669800198" data-ad-slot="1654935049"></ins>
+      </div>
+
+    <a class="house-ad" href="https://nuggget.app/" target="_blank" rel="noopener sponsored">
+      <span class="house-ad-text">
+        <span class="house-ad-title">Nuggget</span>
+        <span class="house-ad-sub">One Ask. One Tap. Done.</span>
+      </span>
+      <span class="house-ad-cta" aria-hidden="true">
+        <span class="house-ad-pop">
+          <img src="/icons/dinos/trex.svg" alt="" loading="lazy">
+          <img src="/icons/dinos/bronto.svg" alt="" loading="lazy">
+          <img src="/icons/dinos/parosaur.svg" alt="" loading="lazy">
+        </span>
+        <span class="house-ad-btn">Get the app</span>
+      </span>
+      <span class="house-ad-by">Safe House Studio</span>
+    </a>
+
+      {{RELATED_HTML}}
+
+      <details class="more">
+        <summary>More info</summary>
+        <p>Disclaimer: The information and recipes provided within this application are intended for general informational and personal use only. Yes Chef makes no guarantees regarding accuracy, ingredient safety, or cooking outcomes. Users are responsible for checking allergen information, food safety temperatures, and proper handling of all ingredients. By using this app, you acknowledge that Yes Chef and its contributors are not liable for any adverse reactions, injuries, or results that may occur.</p>
+      </details>
+      <footer>
+        <a href="https://instagram.com/yeschefbychris/" target="_blank" rel="noopener">Instagram</a>
+        <a data-placement="footer" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">App Store</a>
+        <a href="/legal/privacy.html">Privacy policy</a>
+        <a href="/legal/terms.html">Terms of use</a>
+        <a href="/about.html">About and contact</a>
+      </footer>
+    </div>
+  </article>
+  </main>
+  <div class="low" id="low" hidden><button type="button" class="start" data-cook="sticky" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>Start Cook Mode<small>{{START_NOTE}}</small></span></button></div>
+</div>
+
+<!-- Cook Mode. pass.js fills in the step; the hand-over to the app is here so its link gets tagged like the others. -->
+<div class="ck" id="ck" role="dialog" aria-modal="true" aria-label="Cook Mode" hidden>
+  <div class="ctop"><button type="button" data-act="close" aria-label="Close Cook Mode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><b>{{NAME}}</b><button type="button" data-act="say" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4ZM17 9a4 4 0 0 1 0 6M19.500 6.500a8 8 0 0 1 0 11"/></svg><span>Read aloud</span></button></div>
+  <div class="seg" id="ck-seg" role="img"></div>
+  <div class="tray" id="ck-tray"></div>
+  <div class="main">
+    <div class="hang" id="ck-hang"><div class="under" id="ck-under"></div><div class="paper" id="ck-paper" tabindex="0"></div></div>
+    <div class="gate" id="ck-gate" hidden>
+      <h2 tabindex="-1">{{GATE_TITLE}}</h2>
+      <p>That’s Cook Mode. In the app it reads each step aloud, listens for “next” and keeps every timer.</p>
+      <a class="go" data-placement="cook_gate" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">Finish it in the app, first cook free</a>
+      <button type="button" data-act="close">Keep reading here</button>
+      <small>The recipes stay free. After your first cook, Cook Mode is a one-time unlock.</small>
+    </div>
+  </div>
+  <div class="ft" id="ck-ft"><button type="button" data-act="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" data-act="next">Next</button></div>
+</div>
+</body>
+</html>

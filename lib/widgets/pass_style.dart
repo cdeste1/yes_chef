@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import '../models/recipe_model.dart';
 import '../screens/recipe_detail_screen.dart';
 import '../services/cook_launcher.dart';
+import '../services/cook_progress.dart';
 import '../services/purchase_service.dart';
 import '../services/recipe_extras.dart';
 import '../services/recipe_text.dart';
@@ -359,7 +360,11 @@ class StartCookMode extends StatelessWidget {
 
   const StartCookMode({super.key, required this.recipe, required this.source});
 
-  static String note(PurchaseService p) {
+  String _note(PurchaseService p) {
+    final unfinished = CookProgress.of(recipe);
+    if (unfinished != null && (p.isPurchased || unfinished.free)) {
+      return 'Pick up where you left off';
+    }
     if (p.isPurchased) return 'One step at a time, hands-free';
     if (!p.freeUseUsed) return 'Your first cook is free';
     // Live App Store price only; no number if it hasn't loaded.
@@ -398,8 +403,9 @@ class StartCookMode extends StatelessWidget {
                               color: Colors.white,
                               height: 1.25)),
                       ListenableBuilder(
-                        listenable: PurchaseService.instance,
-                        builder: (_, _) => Text(note(PurchaseService.instance),
+                        listenable: Listenable.merge(
+                            [PurchaseService.instance, CookProgress.current]),
+                        builder: (_, _) => Text(_note(PurchaseService.instance),
                             style: Pass.text(15,
                                 weight: FontWeight.w500,
                                 color: const Color(0xFFE9DDD2))),

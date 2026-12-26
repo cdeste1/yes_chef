@@ -93,7 +93,19 @@ class CookModeScreen extends StatefulWidget {
   /// point where someone is cooking and no longer just looking.
   final VoidCallback? onUnderWay;
 
-  const CookModeScreen({super.key, required this.recipe, this.onUnderWay});
+  /// The page to open on, for someone picking up where they left off.
+  final int startAt;
+
+  /// Called with the page number each time it changes.
+  final ValueChanged<int>? onStep;
+
+  const CookModeScreen({
+    super.key,
+    required this.recipe,
+    this.onUnderWay,
+    this.startAt = 0,
+    this.onStep,
+  });
 
   @override
   State<CookModeScreen> createState() => _CookModeScreenState();
@@ -154,7 +166,8 @@ class _CookModeScreenState extends State<CookModeScreen> {
     super.initState();
     _parts = partsOf(widget.recipe).where((p) => p.steps.isNotEmpty).toList();
     _steps = _flattenSteps(_parts);
-    _pageController = PageController();
+    _currentIndex = widget.startAt.clamp(0, _steps.length - 1).toInt();
+    _pageController = PageController(initialPage: _currentIndex);
     WakelockPlus.enable();
     // Await init before the first speak() so the completion handler (which
     // is what kicks off continuous listening) is registered in time —
@@ -639,6 +652,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
 
   void _onPageChanged(int index) {
     setState(() => _currentIndex = index);
+    widget.onStep?.call(index);
     if (_steps.take(index).where((s) => !s.isOpening).length >= _underWayAfter) {
       _markUnderWay();
     }

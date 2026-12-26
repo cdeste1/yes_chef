@@ -6,6 +6,7 @@ import '../screens/cook_mode_paywall_screen.dart';
 import '../screens/cook_mode_screen.dart';
 import '../widgets/save_gate.dart';
 import 'analytics_service.dart';
+import 'cook_progress.dart';
 import 'favorites_service.dart';
 import 'purchase_service.dart';
 
@@ -14,7 +15,8 @@ import 'purchase_service.dart';
 /// Cook Mode is free once, for one recipe, and then a single non-consumable
 /// purchase. Every button that leads here says so ("Your first cook is free"),
 /// so there is no pop-up in between. The free cook counts once three steps are
-/// done, so someone who only looks, or backs out early, still has it.
+/// done, so someone who only looks, or backs out early, still has it. Closing it
+/// keeps their place, and coming back to that same free cook stays free.
 Future<void> openCookMode(
   BuildContext context,
   Recipe recipe, {
@@ -22,8 +24,11 @@ Future<void> openCookMode(
 }) async {
   AnalyticsService.cookModeButtonTapped(recipe.name, source: source);
   final purchases = PurchaseService.instance;
+  final unfinished = CookProgress.of(recipe);
 
-  if (!purchases.isPurchased && purchases.freeUseUsed) {
+  if (!purchases.isPurchased &&
+      purchases.freeUseUsed &&
+      !(unfinished?.free ?? false)) {
     AnalyticsService.cookModePaywallShown(recipe.name);
     final unlocked = await Navigator.push<bool>(
       context,
@@ -43,7 +48,9 @@ Future<void> openCookMode(
     MaterialPageRoute<bool>(
       builder: (_) => CookModeScreen(
         recipe: recipe,
-        onUnderWay: !wasFreeUse
+        startAt: unfinished?.step ?? 0,
+        onStep: (step) => CookProgress.save(recipe, step, free: wasFreeUse),
+        onUnderWay: !wasFreeUse || purchases.freeUseUsed
             ? null
             : () {
                 AnalyticsService.cookModeFreeUseCounted(recipe.name);
@@ -52,6 +59,7 @@ Future<void> openCookMode(
       ),
     ),
   );
+  if (finished == true) await CookProgress.clear();
   if (finished == true && context.mounted) {
     await _afterFinishedCook(context, recipe, wasFreeUse: wasFreeUse);
   }

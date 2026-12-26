@@ -137,7 +137,7 @@
     // Coming back after the hand-over starts again; otherwise carry on where they were
     if (cooked(at + 1) >= free && seenGate) at = 0;
     ck.hidden = false; $('#page').inert = true; document.documentElement.style.overflow = 'hidden';
-    history.pushState({ cook: 1 }, '');   // so the phone's back gesture closes Cook Mode, not the page
+    try { history.pushState({ cook: 1 }, ''); } catch (e) {}   // so the phone's back gesture closes Cook Mode, not the page
     draw(); paper.focus(); stayAwake(); speak();
     track('web_cook_mode_started', { source: source });
   }

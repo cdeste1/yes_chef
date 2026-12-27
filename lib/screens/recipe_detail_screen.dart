@@ -319,7 +319,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
             [
               if (recipe.yieldInfo.isNotEmpty) recipe.yieldInfo,
               gear.isEmpty ? 'No special gear' : 'Needs ${gear.join(' and ')}',
-            ].join('. '),
+            ].map((s) => '$s.').join(' '),
             style: Pass.text(16, weight: FontWeight.w700),
           ),
         ),

@@ -217,6 +217,21 @@ void main() {
     _expectInReach(tester, find.text('Next'), screen);
   });
 
+  testWidgets('words in Cook Mode stop above the torn edge', (tester) async {
+    _fakePlugins(tester);
+    for (final screen in _screens) {
+      _show(tester, screen);
+      await _cook(tester, lasagna, 14);
+      final pages = find.byType(PageView);
+      final words = find
+          .descendant(of: pages, matching: find.byType(SingleChildScrollView))
+          .first;
+      expect(tester.getRect(words).bottom,
+          lessThanOrEqualTo(tester.getRect(pages).bottom - 12),
+          reason: screen.name);
+    }
+  });
+
   testWidgets('turning or folding keeps the step and its timer',
       (tester) async {
     _fakePlugins(tester);
@@ -258,6 +273,16 @@ void main() {
       expect(place(), before, reason: screen.name);
       expect(tester.takeException(), isNull, reason: screen.name);
     }
+  });
+
+  test('every cut-out dish has its picture', () {
+    final data = jsonDecode(File('assets/recipe_extras.json').readAsStringSync())
+        as Map<String, dynamic>;
+    final pictures = {
+      for (final f in Directory('assets/dishes').listSync())
+        f.uri.pathSegments.last.replaceAll('.webp', '')
+    };
+    expect((data['dishes'] as List).toSet(), pictures);
   });
 
   testWidgets('tickets start closed, unless there is only one',

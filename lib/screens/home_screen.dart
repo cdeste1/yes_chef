@@ -368,7 +368,7 @@ class _RecipesTabState extends State<_RecipesTab> {
     }
     final tallest = tallestName();
     final height =
-        wide ? math.max(dish, tallest + 110) : tallest + dish - 80 + 112;
+        wide ? math.max(dish, tallest + 120) : tallest + dish - 80 + 122;
     return Column(
       children: [
         SizedBox(
@@ -403,7 +403,7 @@ class _RecipesTabState extends State<_RecipesTab> {
                   children: [
                     Positioned(
                       right: wide ? side : -46,
-                      bottom: wide ? (height - dish) / 2 : 112 + bubble - 80,
+                      bottom: wide ? (height - dish) / 2 : 122 + bubble - 80,
                       child: Transform.rotate(
                           angle: -5 * math.pi / 180,
                           child: DishImage(recipe: r, size: dish)),
@@ -411,7 +411,7 @@ class _RecipesTabState extends State<_RecipesTab> {
                     Positioned(
                       left: side - 6,
                       right: side,
-                      bottom: 6,
+                      bottom: 16, // room for the button's shadow
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
@@ -437,7 +437,7 @@ class _RecipesTabState extends State<_RecipesTab> {
             },
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 4),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -463,7 +463,7 @@ class _RecipesTabState extends State<_RecipesTab> {
         children: [
           Padding(
             padding: EdgeInsets.fromLTRB(side, 18, side, 0),
-            child: Text('${widget.recipes.length} recipes, all free.',
+            child: Text('${widget.recipes.length} recipes to choose from',
                 style: Pass.heading(24)),
           ),
           SizedBox(

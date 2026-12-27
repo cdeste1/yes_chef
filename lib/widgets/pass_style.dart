@@ -31,6 +31,8 @@ class Pass {
         fontSize: size,
         height: 1.05,
         letterSpacing: -size * .02,
+        // Numbers as tall as capitals; the font's own drop below the line
+        fontFeatures: const [FontFeature.liningFigures()],
         color: ink,
       );
 
@@ -79,7 +81,8 @@ bool isOnItsSide(BuildContext context) {
 
 /// The orange-to-cream background. It scrolls away with the page and stays
 /// orange when someone pulls down past the top. It fills the whole screen, but
-/// its child keeps clear of the camera and the bars at the sides.
+/// its child keeps clear of the camera and the bars at the sides, and fades out
+/// under the clock as it scrolls.
 class HeatBackground extends StatelessWidget {
   final ScrollController controller;
   final Widget child;
@@ -90,47 +93,82 @@ class HeatBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final clock = MediaQuery.paddingOf(context).top;
     return ColoredBox(
       color: Pass.cream,
       child: Stack(
         fit: StackFit.expand,
         children: [
           AnimatedBuilder(
-            animation: controller,
-            builder: (context, _) {
-              final scrolled = controller.hasClients
-                  ? controller.offset.clamp(0.0, _depth).toDouble()
-                  : 0.0;
-              return Stack(
-                children: [
-                  Positioned(
-                    top: -scrolled,
-                    left: 0,
-                    right: 0,
-                    height: _depth,
-                    child: const DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          stops: [0, .217, .467, .717, 1],
-                          colors: [
-                            Pass.flame,
-                            Color(0xFFFF9C45),
-                            Color(0xFFFFC48B),
-                            Color(0xFFFFE5CA),
-                            Pass.cream,
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
+              animation: controller, builder: (_, _) => _heat(_scrolled)),
           SafeArea(top: false, bottom: false, child: child),
+          if (clock > 0)
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: clock + _fade,
+              child: IgnorePointer(
+                child: AnimatedBuilder(
+                  animation: controller,
+                  builder: (_, _) => _behindClock(clock),
+                ),
+              ),
+            ),
         ],
+      ),
+    );
+  }
+
+  static const double _fade = 12;
+
+  double get _scrolled => controller.hasClients
+      ? controller.offset.clamp(0.0, _depth).toDouble()
+      : 0.0;
+
+  Widget _heat(double scrolled) => Stack(
+        children: [
+          Positioned(
+            top: -scrolled,
+            left: 0,
+            right: 0,
+            height: _depth,
+            child: const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: [0, .217, .467, .717, 1],
+                  colors: [
+                    Pass.flame,
+                    Color(0xFFFF9C45),
+                    Color(0xFFFFC48B),
+                    Color(0xFFFFE5CA),
+                    Pass.cream,
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      );
+
+  /// The same background once more, over whatever scrolls up behind the clock
+  /// and the battery, so both stay readable.
+  Widget _behindClock(double clock) {
+    final scrolled = _scrolled;
+    if (scrolled <= 0) return const SizedBox.shrink();
+    return Opacity(
+      opacity: math.min(1, scrolled / 24),
+      child: ShaderMask(
+        blendMode: BlendMode.dstIn,
+        shaderCallback: (bounds) => LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          stops: [clock / (clock + _fade), 1],
+          colors: const [Colors.black, Colors.transparent],
+        ).createShader(bounds),
+        child: ColoredBox(color: Pass.cream, child: _heat(scrolled)),
       ),
     );
   }

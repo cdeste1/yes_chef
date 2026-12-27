@@ -1205,17 +1205,32 @@ class _CookModeScreenState extends State<CookModeScreen> {
   /// otherwise the line about the next step sits at its bottom.
   Widget _ticket(int index, bool side) {
     final entry = _steps[index];
-    return LayoutBuilder(
-      builder: (context, constraints) => SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 28, 20, 24),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-              minHeight: math.max(0, constraints.maxHeight - 52)),
-          child: IntrinsicHeight(
-            child: entry.isOpening
-                ? _openingPage(entry, constraints.maxWidth, side)
-                : _stepPage(index, entry, constraints.maxWidth,
-                    side ? constraints.maxHeight - 52 : null),
+    return Padding(
+      // Words stop above the torn edge
+      padding: const EdgeInsets.only(bottom: 12),
+      child: LayoutBuilder(
+        builder: (context, constraints) => ShaderMask(
+          // and fade out when there is more to scroll to. At the end the fade
+          // falls on the empty space below the last line.
+          blendMode: BlendMode.dstIn,
+          shaderCallback: (bounds) => LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            stops: [math.max(0, 1 - 18 / bounds.height), 1],
+            colors: const [Colors.black, Colors.transparent],
+          ).createShader(bounds),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 28, 20, 18),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                  minHeight: math.max(0, constraints.maxHeight - 46)),
+              child: IntrinsicHeight(
+                child: entry.isOpening
+                    ? _openingPage(entry, constraints.maxWidth, side)
+                    : _stepPage(index, entry, constraints.maxWidth,
+                        side ? constraints.maxHeight - 46 : null),
+              ),
+            ),
           ),
         ),
       ),

@@ -3,12 +3,13 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
-import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:wakelock_plus/wakelock_plus.dart';
 import '../models/recipe_model.dart';
 import '../services/analytics_service.dart';
 import '../services/recipe_text.dart';
 import '../services/timer_notification_service.dart';
+import '../services/voice_commands.dart';
+import '../services/voice_listener.dart';
 import '../services/voice_settings_service.dart';
 import '../widgets/pass_style.dart';
 import 'recipe_detail_screen.dart' show ingredientSpan, stepSpan;
@@ -129,38 +130,28 @@ class _CookModeScreenState extends State<CookModeScreen> {
   bool _requestedNotificationPermission = false;
 
   // Text-to-speech — speaks each step on arrival; "repeat" re-speaks the
-  // current step. Kept separate from the mic (see phase 6) so the app
-  // never listens while it's talking.
+  // current step. The microphone is off while it talks, so the app never
+  // hears itself.
   final FlutterTts _tts = FlutterTts();
   bool _ttsEnabled = true;
   bool _isSpeaking = false;
   Timer? _speechDebounce;
+  // In case the phone never says that it has finished speaking. The
+  // microphone would stay off.
+  Timer? _speechTimeout;
 
-  // Voice commands — always-on while _continuousMode is true: the mic
-  // re-listens automatically after every session ends (silence, platform
-  // session-length cap, etc.) and after every TTS utterance finishes.
-  // _speech is lazily created on first use so the mic/speech-recognition
-  // permission prompt is contextual, not blind at launch. Never listens
-  // while _isSpeaking (the app shouldn't hear itself) — listening resumes
-  // once TTS's completion handler fires.
-  stt.SpeechToText? _speech;
-  bool _speechInitialized = false;
-  bool _isListening = false;
-  bool _continuousMode = true;
-  // Safety net: some platform/version combos silently fail to deliver any
-  // onResult/onStatus/onError callback after listen() is called, leaving
-  // _isListening stuck true forever with nothing actually listening. If
-  // this fires, nothing else ended the session in time — force a reset.
-  Timer? _listenWatchdog;
-  // Debounces committing a "timer X minutes" command: a few more words can
-  // still change the parsed duration ("...1" becoming "...1 hour 30
-  // minutes"), so a short pause-free window is given before acting on it —
-  // but unlike before, this no longer waits for the platform's finalResult,
-  // which often never arrives for short phrases and left the mic session
-  // open indefinitely. A session left open that way would keep accumulating
-  // the transcript, so a later "next"/"back" got appended to the still-open
-  // "timer" phrase and was swallowed by the timer branch instead of acting.
+  // Voice commands. The first listen asks for permission, so that prompt
+  // comes in Cook Mode and not at launch.
+  late final VoiceListener _voice = VoiceListener(
+    onHeard: _onHeard,
+    onChanged: () {
+      if (mounted) setState(() {});
+    },
+    onRefused: _sayVoiceIsOff,
+  );
+  // Waits for the rest of "timer for 1... hour 30 minutes".
   Timer? _timerCommandDebounce;
+  late final AppLifecycleListener _lifecycle;
 
   @override
   void initState() {
@@ -174,7 +165,15 @@ class _CookModeScreenState extends State<CookModeScreen> {
     // is what kicks off continuous listening) is registered in time —
     // otherwise the very first utterance can finish before anything is
     // listening for its completion.
-    _initTts().then((_) {
+    _voice.hold(); // until the first step has been read out
+    // The phone takes the microphone away in the background
+    _lifecycle = AppLifecycleListener(
+      onHide: _voice.hold,
+      onShow: () {
+        if (!_isSpeaking) _voice.release();
+      },
+    );
+    _initTts().catchError((_) {}).then((_) {
       if (mounted) _speakCurrentStep();
     });
   }
@@ -195,21 +194,32 @@ class _CookModeScreenState extends State<CookModeScreen> {
       }
     }
 
-    _tts.setStartHandler(() {
-      if (mounted) setState(() => _isSpeaking = true);
-      // Yield the mic immediately if a listen session was still open (e.g.
-      // the user swiped to a new step mid-listen) so the app never hears
-      // its own narration.
-      if (_isListening) _endListenSession();
-    });
-    _tts.setCompletionHandler(() {
-      if (mounted) setState(() => _isSpeaking = false);
-      _maybeResumeListening();
-    });
-    _tts.setErrorHandler((msg) {
-      if (mounted) setState(() => _isSpeaking = false);
-      _maybeResumeListening();
-    });
+    _tts.setStartHandler(_beginSpeaking);
+    _tts.setCompletionHandler(_doneSpeaking);
+    // Muting or moving on in the middle of a step
+    _tts.setCancelHandler(_doneSpeaking);
+    _tts.setErrorHandler((_) => _doneSpeaking());
+  }
+
+  void _beginSpeaking() {
+    if (!mounted) return;
+    setState(() => _isSpeaking = true);
+    _voice.hold();
+    _limitSpeaking();
+  }
+
+  void _doneSpeaking() {
+    _speechTimeout?.cancel();
+    if (!mounted) return;
+    setState(() => _isSpeaking = false);
+    _voice.release();
+  }
+
+  void _limitSpeaking() {
+    _speechTimeout?.cancel();
+    _speechTimeout = Timer(
+        Duration(milliseconds: 5000 + 150 * _currentSpokenText.length),
+        _doneSpeaking);
   }
 
   /// Makes hyphenated number ranges ("10-15", "8–10") readable — TTS
@@ -231,23 +241,29 @@ class _CookModeScreenState extends State<CookModeScreen> {
 
   Future<void> _speakCurrentStep() async {
     if (!_ttsEnabled) {
-      _maybeResumeListening();
+      _doneSpeaking();
       return;
     }
     try {
+      _voice.hold();
       await _tts.stop();
+      if (!mounted) return;
+      _limitSpeaking();
       await _tts.speak(_ttsFriendly(_currentSpokenText));
     } catch (e) {
       // Some devices (mostly certain Android OEM builds) ship with no TTS
       // engine installed. Degrade silently rather than repeatedly throwing.
       if (mounted) setState(() => _ttsEnabled = false);
-      _maybeResumeListening();
+      _doneSpeaking();
     }
   }
 
   void _toggleMute() {
     setState(() => _ttsEnabled = !_ttsEnabled);
-    if (!_ttsEnabled) _tts.stop();
+    if (!_ttsEnabled) {
+      _tts.stop();
+      _doneSpeaking();
+    }
   }
 
   Future<void> _showVoicePicker() async {
@@ -398,240 +414,61 @@ class _CookModeScreenState extends State<CookModeScreen> {
     );
   }
 
-  // ── Voice commands ────────────────────────────────────────────────────
-  //
-  // Continuous mode works by re-listening after every session naturally
-  // ends — speech_to_text sessions are capped by the platform (~1 minute
-  // on-device on iOS), so "always on" is really "always restarting."
-  // _maybeResumeListening() is the single place that decides whether to
-  // kick off the next session, called from every place a session could
-  // have just ended: onStatus, onError, and TTS finishing/being skipped.
+  // ── Voice commands ─────────────────────────────────────────────────────────
 
-  void _maybeResumeListening() {
-    _listenWatchdog?.cancel();
-    if (!_continuousMode || _isSpeaking || _isListening || !mounted) return;
-    // Small delay before restarting — starting a new native listen session
-    // immediately after tearing down the last one can race on some
-    // platforms and silently fail without any callback ever firing.
-    Timer(const Duration(milliseconds: 400), () {
-      if (mounted) _startListening();
-    });
-  }
-
-  void _endListenSession() {
-    _listenWatchdog?.cancel();
-    _speech?.stop();
-    if (mounted) setState(() => _isListening = false);
-  }
-
-  Future<void> _startListening() async {
-    if (_isSpeaking || _isListening || !_continuousMode) return;
-
-    _speech ??= stt.SpeechToText();
-    if (!_speechInitialized) {
-      _speechInitialized = await _speech!.initialize(
-        onStatus: (status) {
-          if (!mounted) return;
-          if (status == 'notListening' || status == 'done') {
-            _listenWatchdog?.cancel();
-            setState(() => _isListening = false);
-            _maybeResumeListening();
-          }
-        },
-        onError: (error) {
-          if (!mounted) return;
-          _listenWatchdog?.cancel();
-          setState(() => _isListening = false);
-          _maybeResumeListening();
-        },
-      );
-    }
-
-    if (!_speechInitialized) {
-      if (!mounted) return;
-      setState(() => _continuousMode = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-              "Voice control is off. To enable it, allow Microphone and Speech "
-              "Recognition for Yes Chef in your phone's Settings. You can still "
-              "swipe or tap to move between steps."),
-          duration: Duration(seconds: 8),
-        ),
-      );
-      return;
-    }
-
-    setState(() => _isListening = true);
-    _listenWatchdog?.cancel();
-    _listenWatchdog = Timer(const Duration(seconds: 65), () {
-      if (mounted && _isListening) {
-        setState(() => _isListening = false);
-        _speech?.stop();
-        _maybeResumeListening();
-      }
-    });
-
-    try {
-      await _speech!.listen(
-        onResult: (result) {
-          final n = result.recognizedWords.toLowerCase().trim();
-          _timerCommandDebounce?.cancel();
-
-          // Short commands act the instant a partial result contains them
-          // — waiting for pauseFor-based finalization is the delay that
-          // made "next" feel unresponsive.
-          final isInstantCommand = n.contains('next') ||
-              n.contains('back') ||
-              n.contains('previous') ||
-              n.contains('repeat') ||
-              n.contains('again') ||
-              (n.contains('timer') &&
-                  (n.contains('cancel') || n.contains('stop') || n.contains('clear')));
-
-          if (isInstantCommand || result.finalResult) {
-            _endListenSession();
-            _handleVoiceCommand(result.recognizedWords);
-            _maybeResumeListening();
-            return;
-          }
-
-          // A timer-start phrase with a parseable duration ("timer for 5
-          // minutes") commits after a brief pause-free window instead of
-          // waiting for the platform's finalResult — which on many
-          // platforms never arrives for a short phrase, leaving the mic
-          // session open so later words (e.g. a later "next") get appended
-          // to this same transcript and re-enter the timer branch instead
-          // of acting. Still debounced, not instant, so "...1" committing
-          // to "1 minute" isn't locked in before "...1 hour 30 minutes"
-          // finishes arriving.
-          //
-          // "Start the timer" with no time in it works the same way when the
-          // step names one, after a slightly longer pause in case "...for 5
-          // minutes" is still coming.
-          final duration = _extractTimerDuration(n);
-          final useStepTimer =
-              duration == null && _steps[_currentIndex].timers.isNotEmpty;
-          if (n.contains('timer') &&
-              (useStepTimer || (duration ?? Duration.zero) > Duration.zero)) {
-            _timerCommandDebounce =
-                Timer(Duration(milliseconds: useStepTimer ? 1200 : 700), () {
-              if (!mounted) return;
-              _endListenSession();
-              _handleVoiceCommand(result.recognizedWords);
-              _maybeResumeListening();
-            });
-          }
-        },
-        listenOptions: stt.SpeechListenOptions(
-          // Stay comfortably under iOS's on-device session cap (~60s); the
-          // status callback restarts a fresh session right after this ends.
-          listenFor: const Duration(seconds: 55),
-          pauseFor: const Duration(seconds: 3),
-          cancelOnError: true,
-          partialResults: true,
-          // Tuned for short commands/phrases rather than dictation.
-          listenMode: stt.ListenMode.confirmation,
-        ),
-      );
-    } catch (e) {
-      _listenWatchdog?.cancel();
-      if (mounted) setState(() => _isListening = false);
-      _maybeResumeListening();
-    }
-  }
-
-  void _toggleContinuousListening() {
-    setState(() => _continuousMode = !_continuousMode);
-    if (_continuousMode) {
-      _maybeResumeListening();
+  void _onHeard(String all, String recent) {
+    _timerCommandDebounce?.cancel();
+    final command = readCommand(all,
+        recent: recent, stepHasTimer: _steps[_currentIndex].timers.isNotEmpty);
+    if (command == null) return;
+    if (command.wait == Duration.zero) {
+      _obey(command);
     } else {
-      _listenWatchdog?.cancel();
-      _speech?.stop();
-      setState(() => _isListening = false);
+      _timerCommandDebounce = Timer(command.wait, () => _obey(command));
     }
   }
 
-  static const Map<String, int> _spokenNumbers = {
-    'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5,
-    'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10,
-    'eleven': 11, 'twelve': 12, 'thirteen': 13, 'fourteen': 14,
-    'fifteen': 15, 'twenty': 20, 'thirty': 30, 'forty': 40,
-    'forty-five': 45, 'sixty': 60,
-  };
-
-  /// Extracts the first number in [text], as a digit ("5") or a common
-  /// spoken word ("five") — speech engines usually transcribe numbers as
-  /// digits already, but this is a cheap fallback for when they don't.
-  int? _extractNumber(String text) {
-    final digitMatch = RegExp(r'\d+').firstMatch(text);
-    if (digitMatch != null) return int.tryParse(digitMatch.group(0)!);
-    for (final entry in _spokenNumbers.entries) {
-      if (text.contains(entry.key)) return entry.value;
-    }
-    return null;
-  }
-
-  /// Parses a spoken timer duration, combining hours/minutes/seconds when
-  /// more than one is present ("1 hour 30 minutes", "1 1/2 hours" → 90 min).
-  /// Falls back to treating a bare number with no unit as minutes.
-  Duration? _extractTimerDuration(String text) {
-    var t = ' $text ';
-    // Normalize common fraction phrasing so the number regexes below catch it.
-    t = t.replaceAllMapped(RegExp(r'(\d+)\s+1\s*/\s*2\b'), (m) => '${m.group(1)}.5');
-    t = t.replaceAll(RegExp(r'\bone and a half\b'), '1.5');
-    t = t.replaceAllMapped(RegExp(r'\b(\d+) and a half\b'), (m) => '${m.group(1)}.5');
-    t = t.replaceAll(RegExp(r'\bhalf an? hour\b'), '0.5 hour');
-    t = t.replaceAll(RegExp(r'\ban hour\b'), '1 hour');
-
-    double? numBefore(RegExp unit) {
-      final m = unit.firstMatch(t);
-      return m == null ? null : double.tryParse(m.group(1)!);
-    }
-
-    final hours = numBefore(RegExp(r'(\d+(?:\.\d+)?)\s*(?:hours?|hrs?)\b'));
-    final minutes = numBefore(RegExp(r'(\d+(?:\.\d+)?)\s*(?:minutes?|mins?)\b'));
-    final seconds = numBefore(RegExp(r'(\d+(?:\.\d+)?)\s*(?:seconds?|secs?)\b'));
-
-    if (hours != null || minutes != null || seconds != null) {
-      final totalSeconds = (hours ?? 0) * 3600 + (minutes ?? 0) * 60 + (seconds ?? 0);
-      return Duration(seconds: totalSeconds.round());
-    }
-
-    final bare = _extractNumber(t);
-    return bare == null ? null : Duration(minutes: bare);
-  }
-
-  void _handleVoiceCommand(String heard) {
-    final n = heard.toLowerCase().trim();
-    if (n.contains('timer')) {
-      if (n.contains('cancel') || n.contains('stop') || n.contains('clear')) {
+  void _obey(VoiceCommand command) {
+    if (!mounted) return;
+    // Forget these words, or the next ones would set the command off again
+    _voice.restart();
+    switch (command.action) {
+      case VoiceAction.next:
+        _goNext();
+      case VoiceAction.back:
+        _goBack();
+      case VoiceAction.repeat:
+        _speakCurrentStep();
+      case VoiceAction.stopTimer:
         _removeNearestTimer();
-        return;
-      }
-      final duration = _extractTimerDuration(n);
-      if (duration != null && duration > Duration.zero) {
-        _startTimer(duration);
-      } else if (duration == null) {
-        // Just "timer" or "start the timer": use the time this step names
-        final timers = _steps[_currentIndex].timers;
-        if (timers.isNotEmpty && _timerFor(_currentIndex) == null) {
-          _startTimer(timers.first.duration);
+      case VoiceAction.startTimer:
+        final length = command.length;
+        if (length != null) {
+          _startTimer(length);
+        } else {
+          // Just "start the timer": use the time this step names
+          final timers = _steps[_currentIndex].timers;
+          if (timers.isNotEmpty && _timerFor(_currentIndex) == null) {
+            _startTimer(timers.first.duration);
+          }
         }
-      }
-      return;
     }
-    if (n.contains('next')) {
-      _goNext();
-    } else if (n.contains('back') || n.contains('previous')) {
-      _goBack();
-    } else if (n.contains('repeat') || n.contains('again')) {
-      _speakCurrentStep();
-    }
-    // Unmatched speech is ignored silently — with the mic always on, most
-    // recognized phrases will just be ambient kitchen conversation, and a
-    // toast for every one of those would be constant noise.
   }
+
+  void _sayVoiceIsOff() {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text(
+            "Voice control is off. To enable it, allow Microphone and Speech "
+            "Recognition for Yes Chef in your phone's Settings. You can still "
+            "swipe or tap to move between steps."),
+        duration: Duration(seconds: 8),
+      ),
+    );
+  }
+
+  void _toggleVoice() => _voice.isOn ? _voice.turnOff() : _voice.turnOn();
 
   @override
   void dispose() {
@@ -640,10 +477,11 @@ class _CookModeScreenState extends State<CookModeScreen> {
     // and stays scheduled even if this screen goes away.
     _uiTickTimer?.cancel();
     _speechDebounce?.cancel();
-    _listenWatchdog?.cancel();
+    _speechTimeout?.cancel();
     _timerCommandDebounce?.cancel();
+    _lifecycle.dispose();
+    _voice.dispose();
     _tts.stop();
-    _speech?.stop();
     WakelockPlus.disable();
     AnalyticsService.cookModeClosed(widget.recipe.name,
         step: _currentIndex + 1, of: _steps.length);
@@ -1446,18 +1284,21 @@ class _CookModeScreenState extends State<CookModeScreen> {
 
   // ── Bottom of the screen ───────────────────────────────────────────────────
 
-  /// Says what to say. Tapping it turns the microphone on or off.
+  /// Says what to say. Tapping it turns the microphone on or off. The icon is
+  /// filled in only while the phone really listens.
   Widget _voiceLine(_CookStep entry, {bool side = false}) {
-    final text = !_continuousMode
+    final text = !_voice.isOn
         ? 'Voice control is off. Tap to turn it on'
+        : _voice.isStruggling
+        ? 'The microphone isn’t ready. Trying again'
         : (entry.timers.isNotEmpty && _timerFor(_currentIndex) == null)
             ? 'Say “next”, “back” or “start the timer”'
             : 'Say “next”, “back” or “repeat”';
     return Semantics(
       button: true,
-      toggled: _continuousMode,
+      toggled: _voice.isOn,
       child: InkWell(
-        onTap: _toggleContinuousListening,
+        onTap: _toggleVoice,
         borderRadius: BorderRadius.circular(24),
         child: Padding(
           padding:
@@ -1466,11 +1307,11 @@ class _CookModeScreenState extends State<CookModeScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
-                _continuousMode
-                    ? (_isListening ? Icons.mic : Icons.mic_none)
+                _voice.isOn
+                    ? (_voice.isListening ? Icons.mic : Icons.mic_none)
                     : Icons.mic_off,
                 size: 22,
-                color: _isListening ? Pass.ember : Colors.white,
+                color: _voice.isListening ? Pass.ember : Colors.white,
               ),
               const SizedBox(width: 8),
               Flexible(

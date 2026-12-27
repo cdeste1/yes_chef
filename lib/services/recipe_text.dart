@@ -196,6 +196,9 @@ final Map<String, RegExp> _gear = {
   'centrifuge': RegExp(r'centrifuge', caseSensitive: false),
   'dehydrator': RegExp(r'dehydrator', caseSensitive: false),
   'smoker': RegExp(r'\bsmoker\b', caseSensitive: false),
+  'pasta roller': RegExp(
+      r'(?:pasta|lasagna)(?: sheet)? (?:roller|machine|maker)',
+      caseSensitive: false),
 };
 
 /// Equipment most home kitchens don't have.

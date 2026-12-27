@@ -68,6 +68,11 @@ void main() {
     }
   });
 
+  test('a recipe that needs a pasta roller says so', () {
+    final lasagna = recipes.firstWhere((r) => r.name == 'Pinwheel Lasagna');
+    expect(gearOf(lasagna), contains('pasta roller'));
+  });
+
   test('tickets run from cream to orange', () {
     expect(Pass.ticket(0, 4), Pass.paper);
     expect(Pass.ticket(3, 4), Pass.flame);

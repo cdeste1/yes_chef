@@ -2,11 +2,12 @@ import 'dart:math';
 import '../models/recipe_model.dart';
 
 /// The four dishes on the home carousel: one main, one side, one dessert and
-/// one from any other category, in a new mix and order every day.
+/// one from another category, in a random order.
 ///
-/// If a course has nothing to offer, another recipe takes its place.
-List<Recipe> dailyPicks(List<Recipe> pool, DateTime day) {
-  final random = Random(day.year * 10000 + day.month * 100 + day.day);
+/// The fourth is chosen by category first, so that drinks, which outnumber the
+/// rest, don't fill it most of the time. If a course has nothing to offer,
+/// another recipe takes its place.
+List<Recipe> homePicks(List<Recipe> pool, Random random) {
   final left = List<Recipe>.of(pool)..shuffle(random);
   final picks = <Recipe>[];
 
@@ -19,7 +20,16 @@ List<Recipe> dailyPicks(List<Recipe> pool, DateTime day) {
   for (final course in courses) {
     take((r) => r.category.contains(course));
   }
-  take((r) => !courses.any(r.category.contains));
+
+  final others = {
+    for (final r in left)
+      if (!courses.any(r.category.contains)) r.category
+  }.toList();
+  if (others.isNotEmpty) {
+    final category = others[random.nextInt(others.length)];
+    take((r) => r.category == category);
+  }
+
   while (picks.length < 4 && left.isNotEmpty) {
     take((r) => true);
   }

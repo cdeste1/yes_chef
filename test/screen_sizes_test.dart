@@ -11,6 +11,7 @@ import 'package:yes_chef/screens/home_screen.dart';
 import 'package:yes_chef/screens/recipe_detail_screen.dart';
 import 'package:yes_chef/services/recipe_extras.dart';
 import 'package:yes_chef/services/recipe_service.dart';
+import 'package:yes_chef/services/recipe_text.dart';
 import 'package:yes_chef/widgets/pass_style.dart';
 
 typedef _Screen = ({String name, Size size, FakeViewPadding bars});
@@ -251,6 +252,30 @@ void main() {
     }
   });
 
+  testWidgets('tickets start closed, unless there is only one',
+      (tester) async {
+    _fakePlugins(tester);
+    _show(tester, _screens.first);
+    Future<void> open(Recipe recipe) async {
+      await tester.pumpWidget(MaterialApp(
+        home: RecipeDetailScreen(key: UniqueKey(), recipe: recipe),
+      ));
+      await tester.pump();
+    }
+
+    await open(lasagna);
+    expect(find.text('You need'), findsNothing);
+    final first = find.text(partsOf(lasagna).first.title);
+    await tester.ensureVisible(first);
+    await tester.pump();
+    await tester.tap(first);
+    await tester.pump();
+    expect(find.text('You need'), findsOneWidget);
+
+    await open(corn);
+    expect(find.text('You need'), findsOneWidget);
+  });
+
   testWidgets('the first dish on home clears the tab bar', (tester) async {
     _fakePlugins(tester);
     // The four that home shows, one with a long name
@@ -261,7 +286,19 @@ void main() {
       ]),
     });
     await tester.runAsync(RecipeService.loadRecipes);
-    for (final screen in _screens) {
+    for (final screen in [
+      ..._screens,
+      const (
+        name: 'iPad upright',
+        size: Size(1032, 1376),
+        bars: FakeViewPadding(top: 32, bottom: 20)
+      ),
+      const (
+        name: 'iPad on its side',
+        size: Size(1376, 1032),
+        bars: FakeViewPadding(top: 32, bottom: 20)
+      ),
+    ]) {
       _show(tester, screen);
       await tester.pumpWidget(MaterialApp(home: HomeScreen(key: UniqueKey())));
       await tester.pump();
@@ -271,6 +308,13 @@ void main() {
       expect(cook.hitTestable(), findsOneWidget, reason: screen.name);
       expect(tester.getRect(cook).bottom,
           lessThan(tester.getRect(find.text('Saved').last).top),
+          reason: screen.name);
+      // The logo is there, and the recipe's name stays clear of it
+      final logo = tester.getRect(find.byType(LogoBadge));
+      expect(logo.top, greaterThanOrEqualTo(screen.bars.top),
+          reason: screen.name);
+      expect(logo.overlaps(tester.getRect(find.byType(NameBubble).first)),
+          isFalse,
           reason: screen.name);
     }
   });

@@ -294,29 +294,45 @@ class _RecipesTabState extends State<_RecipesTab> {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final side = math.max(20.0, (constraints.maxWidth - 1120) / 2);
+          final wide = constraints.maxWidth >= 800 || isOnItsSide(context);
+          final small = wide && MediaQuery.sizeOf(context).height < 800;
+          final logo = small ? 48.0 : 104.0;
+          // On an upright phone it hangs in the free corner beside the dish
+          final besideDish = !wide && _heroes.isNotEmpty;
           return CustomScrollView(
             controller: _scroll,
             slivers: [
               SliverToBoxAdapter(
                 child: SafeArea(
                   bottom: false,
-                  child: Padding(
-                    padding: EdgeInsets.fromLTRB(side, 6, side - 8, 0),
-                    child: Row(
-                      children: [
-                        Text('Yes Chef!', style: Pass.heading(25)),
-                        const Spacer(),
-                        IconButton(
-                          icon: const Icon(Icons.settings_outlined),
-                          tooltip: 'Settings',
-                          onPressed: widget.onSettings,
-                        ),
-                      ],
-                    ),
+                  child: Stack(
+                    children: [
+                      Column(
+                        children: [
+                          Container(
+                            height: small || besideDish ? 54 : logo + 12,
+                            padding: EdgeInsets.only(top: 6, right: side - 8),
+                            alignment: Alignment.topRight,
+                            child: IconButton(
+                              icon: const Icon(Icons.settings_outlined),
+                              tooltip: 'Settings',
+                              onPressed: widget.onSettings,
+                            ),
+                          ),
+                          if (_heroes.isNotEmpty)
+                            _heroPages(side, constraints.maxWidth, wide),
+                        ],
+                      ),
+                      Positioned(
+                        left: side - 6,
+                        top: 6,
+                        // Swipes that start on it still turn the dishes
+                        child: IgnorePointer(child: LogoBadge(height: logo)),
+                      ),
+                    ],
                   ),
                 ),
               ),
-              if (_heroes.isNotEmpty) SliverToBoxAdapter(child: _heroPages(side, constraints.maxWidth)),
               if (widget.recipes.isNotEmpty)
                 SliverToBoxAdapter(child: _filterBar(side)),
               SliverPadding(
@@ -330,14 +346,13 @@ class _RecipesTabState extends State<_RecipesTab> {
     );
   }
 
-  Widget _heroPages(double side, double width) {
+  Widget _heroPages(double side, double width, bool wide) {
     const factor = 11.4;
     var unit = math.min(width, 820.0) / 100;
     var dish = (width * .62).clamp(236.0, 460.0).toDouble();
     double tallestName() => _heroes.fold<double>(
         0, (h, r) => math.max(h, NameBubble.heightFor(r.name, unit, factor)));
     final onItsSide = isOnItsSide(context);
-    final wide = width >= 800 || onItsSide;
     if (onItsSide) {
       // Fit it between the row on top (56) and the dots and tab bar (88)
       final edges = MediaQuery.paddingOf(context);

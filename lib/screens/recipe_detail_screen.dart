@@ -34,7 +34,10 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
   final GlobalKey _startKey = GlobalKey();
   final ValueNotifier<bool> _startOutOfSight = ValueNotifier(false);
   late final List<RecipePart> _parts = partsOf(widget.recipe);
-  int _openTicket = 0;
+
+  /// They start closed, so it's clear how many there are. A single ticket
+  /// starts open, because there is nothing to count.
+  late int _openTicket = _parts.length == 1 ? 0 : -1;
 
   Recipe get recipe => widget.recipe;
 

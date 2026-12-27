@@ -136,6 +136,37 @@ class HeatBackground extends StatelessWidget {
   }
 }
 
+/// The Yes Chef! logo in a black bubble. Its silver and copper need the dark
+/// behind them; straight on the orange they disappear.
+class LogoBadge extends StatelessWidget {
+  final double height;
+
+  const LogoBadge({super.key, required this.height});
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        header: true,
+        label: 'Yes Chef!',
+        excludeSemantics: true,
+        child: Container(
+          width: height * .94,
+          height: height,
+          padding: EdgeInsets.all(height * .09),
+          decoration: BoxDecoration(
+            color: Pass.ink,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(height * .24),
+              topRight: Radius.circular(height * .36),
+              bottomRight: Radius.circular(height * .36),
+              bottomLeft: Radius.circular(height * .24),
+            ),
+          ),
+          child: Image.asset('assets/Photos/YesChefLogo_badge.png',
+              fit: BoxFit.contain, filterQuality: FilterQuality.medium),
+        ),
+      );
+}
+
 /// A paper ticket's torn bottom edge.
 class TornEdge extends CustomClipper<Path> {
   const TornEdge();

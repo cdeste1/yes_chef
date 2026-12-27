@@ -100,6 +100,20 @@ void main() {
       expect(length('start the timer'), isNull);
     });
 
+    test('a number said before "timer" is not its length', () {
+      final command =
+          readCommand('add 2 eggs then start the timer', stepHasTimer: true);
+      expect(command!.action, VoiceAction.startTimer);
+      expect(command.length, isNull);
+    });
+
+    test('next said after a mention of the timer moves on', () {
+      expect(action('where is that timer oh well next', stepHasTimer: true),
+          VoiceAction.next);
+      expect(action('start the timer again', stepHasTimer: true),
+          VoiceAction.startTimer);
+    });
+
     test('a time from an earlier chat stays out of the timer', () {
       final command = readCommand(
           'dinner is in 5 minutes I think start the timer',

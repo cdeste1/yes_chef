@@ -33,7 +33,10 @@ VoiceCommand? readCommand(String all,
       return VoiceCommand(VoiceAction.startTimer,
           length: length, wait: const Duration(milliseconds: 700));
     }
-    if (length == null && stepHasTimer) {
+    // "Where's that timer... next" has moved on from the timer
+    final afterTimer = lately.substring(lately.lastIndexOf('timer') + 5);
+    final movedOn = _says(afterTimer, 'next|back|previous|repeat');
+    if (length == null && stepHasTimer && !movedOn) {
       return const VoiceCommand(VoiceAction.startTimer,
           wait: Duration(milliseconds: 1200));
     }
@@ -94,6 +97,9 @@ Duration? timerLength(String text) {
         seconds: ((hours ?? 0) * 3600 + (minutes ?? 0) * 60 + (seconds ?? 0))
             .round());
   }
-  final bare = RegExp(r'\d+').firstMatch(t);
+  // A number with no unit only counts after "timer": "add 2 eggs then start
+  // the timer" means the step's own time, not two minutes
+  final bare =
+      RegExp(r'\d+').firstMatch(t.substring(t.lastIndexOf('timer') + 1));
   return bare == null ? null : Duration(minutes: int.parse(bare.group(0)!));
 }

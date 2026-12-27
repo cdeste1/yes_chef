@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yes_chef/models/recipe_model.dart';
 import 'package:yes_chef/services/recipe_extras.dart';
@@ -73,6 +74,11 @@ void main() {
   });
 
   testWidgets('every name fits its bubble on a small phone', (tester) async {
+    // Tests draw every letter as a wide square unless the real font is loaded
+    final font = File('assets/fonts/PlayfairDisplay-Black.ttf').readAsBytesSync();
+    await (FontLoader(Pass.display)
+          ..addFont(Future.value(ByteData.sublistView(font))))
+        .load();
     RecipeExtras.load(File('assets/recipe_extras.json').readAsStringSync());
     tester.view.physicalSize = const Size(320, 640);
     tester.view.devicePixelRatio = 1;

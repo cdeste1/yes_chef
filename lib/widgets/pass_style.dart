@@ -200,16 +200,21 @@ class NameBubble extends StatelessWidget {
             bottomLeft: Radius.circular(46),
           ),
         ),
-        child: Text(
-          lines.join('\n'),
-          softWrap: false,
-          textScaler: TextScaler.noScaling,
-          style: Pass.heading(size).copyWith(color: Colors.white, height: 1),
-          strutStyle: StrutStyle(
-              fontFamily: Pass.display,
-              fontSize: size,
-              height: 1,
-              forceStrutHeight: true),
+        // The size above fits nearly every name; a few wide letters shrink a little
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(
+            lines.join('\n'),
+            softWrap: false,
+            textScaler: TextScaler.noScaling,
+            style: Pass.heading(size).copyWith(color: Colors.white, height: 1),
+            strutStyle: StrutStyle(
+                fontFamily: Pass.display,
+                fontSize: size,
+                height: 1,
+                forceStrutHeight: true),
+          ),
         ),
       ),
     );

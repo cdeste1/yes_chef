@@ -71,8 +71,15 @@ class Pass {
   );
 }
 
+/// A phone on its side: wide, with little height to work with.
+bool isOnItsSide(BuildContext context) {
+  final size = MediaQuery.sizeOf(context);
+  return size.width > size.height && size.height < 500;
+}
+
 /// The orange-to-cream background. It scrolls away with the page and stays
-/// orange when someone pulls down past the top.
+/// orange when someone pulls down past the top. It fills the whole screen, but
+/// its child keeps clear of the camera and the bars at the sides.
 class HeatBackground extends StatelessWidget {
   final ScrollController controller;
   final Widget child;
@@ -122,7 +129,7 @@ class HeatBackground extends StatelessWidget {
               );
             },
           ),
-          child,
+          SafeArea(top: false, bottom: false, child: child),
         ],
       ),
     );

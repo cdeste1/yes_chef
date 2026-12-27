@@ -9,12 +9,14 @@ void showSettingsSheet(BuildContext outerContext,
     {required VoidCallback onOpenSavedRecipes}) {
   showModalBottomSheet(
     context: outerContext,
+    isScrollControlled: true,
+    useSafeArea: true,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
     builder: (sheetContext) {
       final context = sheetContext;
-      return Padding(
+      return SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisSize: MainAxisSize.min,

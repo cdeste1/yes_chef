@@ -115,6 +115,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
   late final List<RecipePart> _parts;
   late final List<_CookStep> _steps;
   late final PageController _pageController;
+  final GlobalKey _pagesKey = GlobalKey();
   int _currentIndex = 0;
 
   static const int _underWayAfter = 3;
@@ -803,10 +804,12 @@ class _CookModeScreenState extends State<CookModeScreen> {
     await showModalBottomSheet(
       context: context,
       backgroundColor: const Color(0xFF1E1E1E),
+      isScrollControlled: true, // room for the keyboard with the phone on its side
+      useSafeArea: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (sheetContext) => Padding(
+      builder: (sheetContext) => SingleChildScrollView(
         padding: EdgeInsets.only(
           left: 20,
           right: 20,
@@ -870,13 +873,17 @@ class _CookModeScreenState extends State<CookModeScreen> {
   Widget build(BuildContext context) {
     final entry = _steps[_currentIndex];
     final isLast = _currentIndex == _steps.length - 1;
-    final hasNextPart = entry.partIndex < _parts.length - 1;
-    final short = MediaQuery.sizeOf(context).height < 500;
+    final size = MediaQuery.sizeOf(context);
+    // A phone on its side, or an unfolded iPhone Duo: the step fills the left,
+    // and everything you tap is on the right
+    final side = size.width > size.height && size.height < 700;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
         backgroundColor: const Color(0xFF14110F),
+        // Only the timer sheet has a keyboard, and it makes its own room
+        resizeToAvoidBottomInset: false,
         body: DecoratedBox(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
@@ -896,65 +903,20 @@ class _CookModeScreenState extends State<CookModeScreen> {
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 980),
-                child: Column(
-                  children: [
-                    _topBar(),
-                    _progress(),
-                    _otherTimers(),
-                    const SizedBox(height: 12),
-                    Expanded(
-                      child: Stack(
-                        clipBehavior: Clip.none,
+                child: side
+                    ? _sideBySide(entry, isLast, size.width)
+                    : Column(
                         children: [
-                          // The next part's ticket peeks out from behind
-                          if (hasNextPart)
-                            Positioned.fill(
-                              left: 26,
-                              right: 12,
-                              top: 6,
-                              bottom: -8,
-                              child: Transform.rotate(
-                                angle: .024,
-                                alignment: Alignment.topCenter,
-                                child: ClipPath(
-                                  clipper: const TornEdge(),
-                                  child: ColoredBox(
-                                    color: Color.lerp(
-                                        Pass.ticket(entry.partIndex + 1,
-                                            _parts.length),
-                                        Colors.black,
-                                        .16)!,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          PageView.builder(
-                            controller: _pageController,
-                            onPageChanged: _onPageChanged,
-                            itemCount: _steps.length,
-                            itemBuilder: (context, index) => Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 18),
-                              child: ClipPath(
-                                clipper: const TornEdge(),
-                                child: ColoredBox(
-                                  color: Pass.ticket(
-                                      _steps[index].partIndex, _parts.length),
-                                  child: _ticket(index),
-                                ),
-                              ),
-                            ),
-                          ),
-                          const Positioned(
-                              top: -7, left: 0, right: 0, child: _SteelRail()),
+                          _topBar(),
+                          _progress(),
+                          _otherTimers(),
+                          const SizedBox(height: 12),
+                          Expanded(child: _pages(entry)),
+                          const SizedBox(height: 8),
+                          _voiceLine(entry),
+                          _buttons(entry, isLast),
                         ],
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    _voiceLine(entry),
-                    _buttons(entry, isLast, short),
-                  ],
-                ),
               ),
             ),
           ),
@@ -963,7 +925,133 @@ class _CookModeScreenState extends State<CookModeScreen> {
     );
   }
 
-  Widget _topBar() => Padding(
+  /// The step on the left; its timer, its ingredients and the controls on the
+  /// right, so none of them has to be scrolled to.
+  Widget _sideBySide(_CookStep entry, bool isLast, double screenWidth) {
+    final width = (screenWidth * .33).clamp(244.0, 300.0).toDouble();
+    final busy = _timers.any((t) => t.stepIndex != _currentIndex);
+    // The controls have a fixed amount of room, so their type stops growing
+    // before the ticket's does
+    Widget steady(Widget child) =>
+        MediaQuery.withClampedTextScaling(maxScaleFactor: 1.2, child: child);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: Column(
+            children: [
+              steady(_otherTimers()),
+              SizedBox(height: busy ? 12 : 14),
+              Expanded(child: _pages(entry, side: true)),
+              const SizedBox(height: 10),
+            ],
+          ),
+        ),
+        SizedBox(
+          width: width,
+          child: Column(
+            children: [
+              steady(_topBar(side: true)),
+              _progress(),
+              const SizedBox(height: 10),
+              Expanded(child: _panel(entry, width - 14)),
+              steady(_voiceLine(entry, side: true)),
+              steady(_buttons(entry, isLast, side: true)),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// This step's timer, its ingredients and what comes next, on paper
+  /// that matches its ticket.
+  Widget _panel(_CookStep entry, double width) {
+    final timer = _timerFor(_currentIndex);
+    final items = entry.isOpening ? entry.part.ingredients : entry.uses;
+    final isLast = _currentIndex == _steps.length - 1;
+    if (entry.isOpening && items.isEmpty) return const SizedBox.expand();
+    return Padding(
+      padding: const EdgeInsets.only(right: 14),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(18),
+        child: ColoredBox(
+          color: Pass.ticket(entry.partIndex, _parts.length),
+          child: SizedBox.expand(
+            child: SingleChildScrollView(
+              key: ValueKey(_currentIndex), // each step starts at the top
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (!entry.isOpening) ...[
+                    if (timer != null)
+                      _bigTimer(timer, width, edge: 14)
+                    else
+                      _timerButtons(entry),
+                    if (items.isNotEmpty) const SizedBox(height: 12),
+                  ],
+                  if (items.isNotEmpty) _ingredientList(items, 0),
+                  if (!entry.isOpening && !isLast) ...[
+                    const SizedBox(height: 14),
+                    _nextUp(_steps[_currentIndex + 1]),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// The tickets, one page each, hanging from the rail.
+  Widget _pages(_CookStep entry, {bool side = false}) => Stack(
+        clipBehavior: Clip.none,
+        children: [
+          // The next part's ticket peeks out from behind
+          if (entry.partIndex < _parts.length - 1)
+            Positioned.fill(
+              left: 26,
+              right: 12,
+              top: 6,
+              bottom: -8,
+              child: Transform.rotate(
+                angle: .024,
+                alignment: Alignment.topCenter,
+                child: ClipPath(
+                  clipper: const TornEdge(),
+                  child: ColoredBox(
+                    color: Color.lerp(
+                        Pass.ticket(entry.partIndex + 1, _parts.length),
+                        Colors.black,
+                        .16)!,
+                  ),
+                ),
+              ),
+            ),
+          PageView.builder(
+            // Keeps the page when the screen turns, folds or unfolds
+            key: _pagesKey,
+            controller: _pageController,
+            onPageChanged: _onPageChanged,
+            itemCount: _steps.length,
+            itemBuilder: (context, index) => Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              child: ClipPath(
+                clipper: const TornEdge(),
+                child: ColoredBox(
+                  color: Pass.ticket(_steps[index].partIndex, _parts.length),
+                  child: _ticket(index, side),
+                ),
+              ),
+            ),
+          ),
+          const Positioned(top: -7, left: 0, right: 0, child: _SteelRail()),
+        ],
+      );
+
+  Widget _topBar({bool side = false}) => Padding(
         padding: const EdgeInsets.fromLTRB(4, 2, 4, 4),
         child: IconTheme(
           data: const IconThemeData(color: Pass.ink),
@@ -975,13 +1063,15 @@ class _CookModeScreenState extends State<CookModeScreen> {
                 onPressed: () => Navigator.maybePop(context),
               ),
               Expanded(
-                child: Text(
-                  splitName(widget.recipe.name).$1,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  semanticsLabel: widget.recipe.name,
-                  style: Pass.text(16, weight: FontWeight.w700),
-                ),
+                child: side
+                    ? const SizedBox.shrink()
+                    : Text(
+                        splitName(widget.recipe.name).$1,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        semanticsLabel: widget.recipe.name,
+                        style: Pass.text(16, weight: FontWeight.w700),
+                      ),
               ),
               // A visible label, not just an icon behind a tooltip: tooltips
               // only show on a long press, so almost nobody found this.
@@ -1113,7 +1203,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
 
   /// The ticket scrolls when a step is long or the phone's text is large;
   /// otherwise the line about the next step sits at its bottom.
-  Widget _ticket(int index) {
+  Widget _ticket(int index, bool side) {
     final entry = _steps[index];
     return LayoutBuilder(
       builder: (context, constraints) => SingleChildScrollView(
@@ -1123,15 +1213,16 @@ class _CookModeScreenState extends State<CookModeScreen> {
               minHeight: math.max(0, constraints.maxHeight - 52)),
           child: IntrinsicHeight(
             child: entry.isOpening
-                ? _openingPage(entry, constraints.maxWidth)
-                : _stepPage(index, entry, constraints.maxWidth),
+                ? _openingPage(entry, constraints.maxWidth, side)
+                : _stepPage(index, entry, constraints.maxWidth,
+                    side ? constraints.maxHeight - 52 : null),
           ),
         ),
       ),
     );
   }
 
-  Widget _openingPage(_CookStep entry, double width) {
+  Widget _openingPage(_CookStep entry, double width, bool side) {
     final items = entry.part.ingredients;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1143,19 +1234,24 @@ class _CookModeScreenState extends State<CookModeScreen> {
         Text(entry.part.title,
             style: Pass.heading((width * .13).clamp(38, 72).toDouble())),
         const SizedBox(height: 18),
-        if (items.isNotEmpty)
+        if (items.isNotEmpty && !side)
           _ingredientList(items.take(8).toList(), items.length - 8),
       ],
     );
   }
 
-  Widget _stepPage(int index, _CookStep entry, double width) {
+  /// With a [room] in height, the ticket holds the step alone, sized to fill it.
+  Widget _stepPage(int index, _CookStep entry, double width, double? room) {
     final step = entry.step!;
+    final side = room != null;
     final timer = _timerFor(index);
     final next = index + 1 < _steps.length ? _steps[index + 1] : null;
     // Short steps get bigger type: they are read from across the kitchen
     final length = step.instruction.length;
     final share = length < 60 ? .096 : (length < 110 ? .08 : .07);
+    final size = room != null
+        ? _sizeToFit(step, width - 40, room)
+        : (width * share).clamp(26, 46).toDouble();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1164,6 +1260,8 @@ class _CookModeScreenState extends State<CookModeScreen> {
           children: [
             Expanded(
                 child: Text(entry.part.title,
+                    maxLines: side ? 1 : null,
+                    overflow: side ? TextOverflow.ellipsis : null,
                     style:
                         Pass.text(16, weight: FontWeight.w600, height: 1.25))),
             const SizedBox(width: 12),
@@ -1172,38 +1270,69 @@ class _CookModeScreenState extends State<CookModeScreen> {
           ],
         ),
         const SizedBox(height: 18),
-        Text.rich(stepSpan(
-          step.instruction,
-          Pass.text((width * share).clamp(26, 46).toDouble(),
-                  weight: FontWeight.w600, height: 1.3)
-              .copyWith(letterSpacing: -.3),
-        )),
+        Text.rich(stepSpan(step.instruction, _stepType(size))),
         if (step.note.isNotEmpty)
           Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(step.note, style: Pass.text(17))),
-        const SizedBox(height: 14),
-        if (timer != null) _bigTimer(timer, width) else _timerButtons(entry),
-        if (entry.uses.isNotEmpty) ...[
-          const SizedBox(height: 18),
-          _ingredientList(entry.uses, 0),
+        if (!side) ...[
+          const SizedBox(height: 14),
+          if (timer != null) _bigTimer(timer, width) else _timerButtons(entry),
+          if (entry.uses.isNotEmpty) ...[
+            const SizedBox(height: 18),
+            _ingredientList(entry.uses, 0),
+          ],
         ],
-        if (next != null) ...[
+        if (next != null && !side) ...[
           const Spacer(),
           const SizedBox(height: 18),
-          Text.rich(
-            TextSpan(children: [
-              TextSpan(
-                  text: 'Next: ', style: Pass.text(15, weight: FontWeight.w700)),
-              TextSpan(text: next.step?.instruction ?? next.part.title),
-            ]),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: Pass.text(15),
-          ),
+          _nextUp(next),
         ],
       ],
     );
+  }
+
+  Widget _nextUp(_CookStep next) => Text.rich(
+        TextSpan(children: [
+          TextSpan(
+              text: 'Next: ', style: Pass.text(15, weight: FontWeight.w700)),
+          TextSpan(text: next.step?.instruction ?? next.part.title),
+        ]),
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: Pass.text(15),
+      );
+
+  static TextStyle _stepType(double size) =>
+      Pass.text(size, weight: FontWeight.w600, height: 1.3)
+          .copyWith(letterSpacing: -.3);
+
+  /// The biggest type that shows the whole step without scrolling. Only the
+  /// very longest steps still scroll, at 24.
+  double _sizeToFit(StepItem step, double width, double room) {
+    final scaler = MediaQuery.textScalerOf(context);
+    double heightOf(InlineSpan text) {
+      final painter = TextPainter(
+          text: text, textDirection: TextDirection.ltr, textScaler: scaler)
+        ..layout(maxWidth: width);
+      final height = painter.height;
+      painter.dispose();
+      return height;
+    }
+
+    var left = room -
+        18 -
+        heightOf(TextSpan(
+            text: 'Step', style: Pass.text(16, height: 1.25)));
+    if (step.note.isNotEmpty) {
+      left -= 8 + heightOf(TextSpan(text: step.note, style: Pass.text(17)));
+    }
+    for (var size = room > 400 ? 52.0 : 40.0; size > 24; size -= 2) {
+      if (heightOf(stepSpan(step.instruction, _stepType(size))) <= left) {
+        return size;
+      }
+    }
+    return 24;
   }
 
   Widget _ingredientList(List<Ingredient> items, int more) => Container(
@@ -1254,13 +1383,14 @@ class _CookModeScreenState extends State<CookModeScreen> {
       );
 
   /// The countdown on the step it belongs to, big enough to read from the sink.
-  Widget _bigTimer(_CookTimer timer, double width) {
+  /// [edge] is the paper's own padding, which it reaches back over.
+  Widget _bigTimer(_CookTimer timer, double width, {double edge = 20}) {
     final long = timer.remaining >= const Duration(hours: 1);
     final size = (width * (long ? .15 : .21)).clamp(44, 110).toDouble();
     return Transform.translate(
-      offset: const Offset(-20, 0), // starts at the ticket's own edge
+      offset: Offset(-edge, 0), // starts at the paper's own edge
       child: Container(
-        padding: const EdgeInsets.fromLTRB(20, 8, 6, 8),
+        padding: EdgeInsets.fromLTRB(edge, 8, 6, 8),
         decoration: const BoxDecoration(
           color: Pass.ink,
           borderRadius: BorderRadius.horizontal(right: Radius.circular(60)),
@@ -1268,11 +1398,16 @@ class _CookModeScreenState extends State<CookModeScreen> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              timer.done ? 'Done' : _formatDuration(timer.remaining),
-              textScaler: TextScaler.noScaling,
-              style: _digits(size, Pass.ember)
-                  .copyWith(letterSpacing: -size * .05),
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  timer.done ? 'Done' : _formatDuration(timer.remaining),
+                  textScaler: TextScaler.noScaling,
+                  style: _digits(size, Pass.ember)
+                      .copyWith(letterSpacing: -size * .05),
+                ),
+              ),
             ),
             const SizedBox(width: 4),
             if (!timer.done)
@@ -1297,7 +1432,7 @@ class _CookModeScreenState extends State<CookModeScreen> {
   // ── Bottom of the screen ───────────────────────────────────────────────────
 
   /// Says what to say. Tapping it turns the microphone on or off.
-  Widget _voiceLine(_CookStep entry) {
+  Widget _voiceLine(_CookStep entry, {bool side = false}) {
     final text = !_continuousMode
         ? 'Voice control is off. Tap to turn it on'
         : (entry.timers.isNotEmpty && _timerFor(_currentIndex) == null)
@@ -1310,7 +1445,8 @@ class _CookModeScreenState extends State<CookModeScreen> {
         onTap: _toggleContinuousListening,
         borderRadius: BorderRadius.circular(24),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+          padding:
+              EdgeInsets.symmetric(horizontal: 14, vertical: side ? 6 : 11),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -1333,8 +1469,8 @@ class _CookModeScreenState extends State<CookModeScreen> {
     );
   }
 
-  Widget _buttons(_CookStep entry, bool isLast, bool short) {
-    final height = short ? 56.0 : 74.0;
+  Widget _buttons(_CookStep entry, bool isLast, {bool side = false}) {
+    final height = side ? 56.0 : 74.0;
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 2, 14, 12),
       child: Row(

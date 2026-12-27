@@ -48,6 +48,13 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
     AnalyticsService.recipeViewed(recipe.name);
     if (recipe.hasCookableSteps) AnalyticsService.cookModeButtonSeen(recipe.name);
     _scroll.addListener(_watchStart);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Again each time the screen turns, folds or unfolds
+    MediaQuery.sizeOf(context);
     WidgetsBinding.instance.addPostFrameCallback((_) => _watchStart());
   }
 
@@ -130,16 +137,19 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
         value: SystemUiOverlayStyle.dark,
         child: Scaffold(
           body: Builder(
-            builder: (context) => LayoutBuilder(
-              builder: (context, constraints) {
-                final wide = constraints.maxWidth >= _wideBreakpoint;
-                final width = math.min(constraints.maxWidth, 1120.0);
-                return HeatBackground(
+            builder: (context) => Stack(
+              children: [
+                HeatBackground(
                   controller: _scroll,
-                  child: Stack(
-                    children: [
-                      SingleChildScrollView(
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      final wide = constraints.maxWidth >= _wideBreakpoint ||
+                          isOnItsSide(context);
+                      final width = math.min(constraints.maxWidth, 1120.0);
+                      return SingleChildScrollView(
                         controller: _scroll,
+                        // The dish may reach past the side bars to the edge
+                        clipBehavior: Clip.none,
                         child: Center(
                           child: SizedBox(
                             width: width,
@@ -166,12 +176,12 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                             ),
                           ),
                         ),
-                      ),
-                      if (recipe.hasCookableSteps) _stickyStart(),
-                    ],
+                      );
+                    },
                   ),
-                );
-              },
+                ),
+                if (recipe.hasCookableSteps) _stickyStart(),
+              ],
             ),
           ),
         ),
@@ -253,8 +263,9 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
   }
 
   Widget _wideHero(double width) {
-    final unit = math.min(width / 100, 6.4);
-    final dish = math.min(width * .5, 600.0);
+    final dish = math.min(width * (isOnItsSide(context) ? .42 : .5), 600.0);
+    // Keeps the longest name beside the dish
+    final unit = math.min(6.4, (width - 40 - dish) / 80);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       child: Row(
@@ -266,8 +277,6 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                 NameBubble(
                   name: recipe.name,
                   unit: unit,
-                  // Keep the longest name inside its half of the screen
-                  maxFactor: math.min(14.6, 14.6 * width / 1120),
                   header: true,
                 ),
                 Padding(
@@ -338,7 +347,9 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
           child: SafeArea(
             top: false,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 26, 20, 12),
+              padding: isOnItsSide(context)
+                  ? const EdgeInsets.fromLTRB(20, 14, 20, 4)
+                  : const EdgeInsets.fromLTRB(20, 26, 20, 12),
               child: Center(
                 heightFactor: 1,
                 child: StartCookMode(recipe: recipe, source: 'sticky'),

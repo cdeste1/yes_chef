@@ -135,11 +135,12 @@ Future<void> _showPostFreePrompt(BuildContext context, Recipe recipe) async {
   final unlock = await showModalBottomSheet<bool>(
     context: context,
     backgroundColor: const Color(0xFF1E1E1E),
+    isScrollControlled: true,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
     builder: (sheetContext) => SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
         child: Column(
           mainAxisSize: MainAxisSize.min,

@@ -331,12 +331,27 @@ class _RecipesTabState extends State<_RecipesTab> {
   }
 
   Widget _heroPages(double side, double width) {
-    final unit = math.min(width, 820.0) / 100;
-    final dish = (width * .62).clamp(236.0, 460.0).toDouble();
     const factor = 11.4;
-    final wide = width >= 800;
-    final tallest = _heroes.fold<double>(
+    var unit = math.min(width, 820.0) / 100;
+    var dish = (width * .62).clamp(236.0, 460.0).toDouble();
+    double tallestName() => _heroes.fold<double>(
         0, (h, r) => math.max(h, NameBubble.heightFor(r.name, unit, factor)));
+    final onItsSide = isOnItsSide(context);
+    final wide = width >= 800 || onItsSide;
+    if (onItsSide) {
+      // Fit it between the row on top (56) and the dots and tab bar (88)
+      final edges = MediaQuery.paddingOf(context);
+      final room = math.max(
+          200.0,
+          MediaQuery.sizeOf(context).height -
+              edges.top -
+              math.max(14.0, edges.bottom) -
+              144);
+      dish = math.min(width * .42, room);
+      unit = math.min(unit, (width - 2 * side - dish) / 80);
+      unit *= math.min(1.0, (room - 110) / tallestName());
+    }
+    final tallest = tallestName();
     final height =
         wide ? math.max(dish, tallest + 110) : tallest + dish - 80 + 112;
     return Column(

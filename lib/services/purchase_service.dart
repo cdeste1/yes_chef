@@ -1,6 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
-import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -30,17 +28,9 @@ class PurchaseService extends ChangeNotifier {
   static const String _purchasedKey = 'cook_mode_purchased';
   static const String _freeUseUsedKey = 'cook_mode_free_use_used';
 
-  // A no-App-Store-involved comp mechanism for informal arrangements (e.g.
-  // a recipe contributor) that can't wait for an approved app version —
-  // Apple's own promo-code system for the IAP only works once a version has
-  // been through review, so this exists to unblock access before that.
-  // Storing a hash instead of the plaintext code means a casual look at the
-  // (public) repo doesn't hand out the code — it only has to resist casual
-  // discovery, not determined reverse-engineering, since the cost of
-  // someone bypassing a $2.99 feature is trivial.
+  // Set by earlier app versions to unlock without a purchase. Nothing writes
+  // it now, but it is still read so those people stay unlocked.
   static const String _redeemedKey = 'cook_mode_redeemed';
-  static const String _unlockCodeHash =
-      '271899d28a69dc481fee00118dd76445c88f4e0ea637f340871c0e20239c4cea';
 
   final InAppPurchase _iap = InAppPurchase.instance;
   StreamSubscription<List<PurchaseDetails>>? _purchaseSubscription;
@@ -96,21 +86,6 @@ class PurchaseService extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_freeUseUsedKey, true);
     notifyListeners();
-  }
-
-  /// Returns true if [code] matched and Cook Mode is now unlocked. Case- and
-  /// whitespace-insensitive so "mench", "Mench ", etc. all work.
-  Future<bool> redeemCode(String code) async {
-    final normalized = code.trim().toLowerCase();
-    final hash = sha256.convert(utf8.encode(normalized)).toString();
-    if (hash != _unlockCodeHash) return false;
-
-    _isPurchased = true;
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_redeemedKey, true);
-    AnalyticsService.cookModeCodeRedeemed();
-    notifyListeners();
-    return true;
   }
 
   Future<void> buy() async {

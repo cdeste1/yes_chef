@@ -50,7 +50,6 @@ dependencies:
   speech_to_text: ^7.4.0
   in_app_purchase: ^3.2.3
   posthog_flutter: ^5.4.1
-  crypto: ^3.0.6
   pdf: ^3.11.3
   in_app_review: ^2.0.12
   flutter_svg: ^2.0.10

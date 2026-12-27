@@ -171,13 +171,6 @@ class AnalyticsService {
     );
   }
 
-  // Redeem-code unlocks (comps, contributors, testers) are NOT sales. Kept as
-  // a separate event so cook_mode_purchased stays a clean count of paid
-  // App Store purchases.
-  static void cookModeCodeRedeemed() {
-    Posthog().capture(eventName: 'cook_mode_code_redeemed');
-  }
-
   static void cookModePurchased({
     required String productId,
     String? price,

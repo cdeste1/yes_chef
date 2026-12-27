@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
@@ -78,11 +80,17 @@ void _show(WidgetTester tester, _Screen screen) {
 /// The voice, timer and analytics plugins have nothing to talk to in a test,
 /// so every call to them gets an empty answer.
 void _fakePlugins(WidgetTester tester) {
+  // A real launch registers this; a widget test has to do it itself
+  AndroidFlutterLocalNotificationsPlugin.registerWith();
   final messenger = tester.binding.defaultBinaryMessenger;
   messenger.allMessagesHandler = (channel, handler, message) {
     if (handler != null) return handler(message);
     if (channel.startsWith('flutter/')) {
       return messenger.delegate.send(channel, message);
+    }
+    // The store needs real answers, so it gets none, as on a dead connection
+    if (channel.startsWith('dev.flutter.pigeon.in_app_purchase')) {
+      return Completer<ByteData?>().future;
     }
     if (channel.startsWith('dev.flutter.pigeon')) {
       return Future.value(

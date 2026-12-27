@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:yes_chef/main.dart';
@@ -10,7 +11,11 @@ void main() {
 
     expect(find.text('Cook Bold. Elevate Your Dish.'), findsOneWidget);
 
-    // Flush the splash screen's navigation timer so it doesn't leak into the next test.
-    await tester.pump(const Duration(seconds: 3));
+    // Remove the app first so the splash screen doesn't go on to the home
+    // screen, then run out its startup timers: up to 5 s waiting for the app to
+    // become active, then 1 s before the tracking prompt.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pump(const Duration(seconds: 1));
   });
 }

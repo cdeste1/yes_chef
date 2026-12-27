@@ -9,7 +9,7 @@
   "enabled": false,
   "recipes": {
     "corn-creme-brulee": {
-      "minutes": 320,
+      "minutes": 345,
       "minutes_checked": false,
       "cutout": "corn-creme-brulee"
     }

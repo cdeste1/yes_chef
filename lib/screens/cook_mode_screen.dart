@@ -6,7 +6,6 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:wakelock_plus/wakelock_plus.dart';
 import '../models/recipe_model.dart';
-import '../services/voice_phrase.dart';
 import '../services/analytics_service.dart';
 import '../services/recipe_text.dart';
 import '../services/timer_notification_service.dart';
@@ -476,12 +475,12 @@ class _CookModeScreenState extends State<CookModeScreen> {
     try {
       await _speech!.listen(
         onResult: (result) {
-          final n = commandPhrase(result.recognizedWords);
+          final n = result.recognizedWords.toLowerCase().trim();
           _timerCommandDebounce?.cancel();
 
           // Short commands act the instant a partial result contains them
-          // — waiting for the platform to finalize is the delay that made
-          // "next" feel unresponsive.
+          // — waiting for pauseFor-based finalization is the delay that
+          // made "next" feel unresponsive.
           final isInstantCommand = n.contains('next') ||
               n.contains('back') ||
               n.contains('previous') ||
@@ -527,9 +526,8 @@ class _CookModeScreenState extends State<CookModeScreen> {
         listenOptions: stt.SpeechListenOptions(
           // Stay comfortably under iOS's on-device session cap (~60s); the
           // status callback restarts a fresh session right after this ends.
-          // No pauseFor: a cook is often silent for minutes, and ending the
-          // session on silence left the mic deaf while it restarted.
           listenFor: const Duration(seconds: 55),
+          pauseFor: const Duration(seconds: 3),
           cancelOnError: true,
           partialResults: true,
           // Tuned for short commands/phrases rather than dictation.
@@ -600,14 +598,12 @@ class _CookModeScreenState extends State<CookModeScreen> {
       return Duration(seconds: totalSeconds.round());
     }
 
-    // A number with no unit only counts after "timer": "2 eggs, start the
-    // timer" means the step's own time, not two minutes
-    final bare = _extractNumber(t.substring(t.lastIndexOf('timer') + 1));
+    final bare = _extractNumber(t);
     return bare == null ? null : Duration(minutes: bare);
   }
 
   void _handleVoiceCommand(String heard) {
-    final n = commandPhrase(heard);
+    final n = heard.toLowerCase().trim();
     if (n.contains('timer')) {
       if (n.contains('cancel') || n.contains('stop') || n.contains('clear')) {
         _removeNearestTimer();

@@ -7,15 +7,13 @@
  *
  * Secrets (set via `wrangler secret put`):
  *   GITHUB_TOKEN   — your ghp_xxx token
- *   PORTAL_SECRET  — shared password (must match portal CONFIG.password)
+ *   PORTAL_SECRET  — the portal access code. Set it only with `wrangler secret put
+ *                    PORTAL_SECRET`; never write it in the repo or the portal page.
  *
  * wrangler.toml bindings needed:
  *   [[r2_buckets]]
  *   binding = "BUCKET"
  *   bucket_name = "your-bucket-name"
- *
- *   [vars]
- *   PORTAL_SECRET = "yeschef2024"
  */
  
 export default {
@@ -32,7 +30,7 @@ export default {
  
     // ── Auth ───────────────────────────────────────────────────────
     const secret = request.headers.get('X-Portal-Secret') || '';
-    if (secret !== env.PORTAL_SECRET) {
+    if (!env.PORTAL_SECRET || secret !== env.PORTAL_SECRET) {
       return cors(json({ error: 'Unauthorized' }, 401));
     }
  
@@ -115,10 +113,10 @@ async function handleGitHub(request, env) {
  
   // Whitelist — only allow the specific GitHub API calls the portal needs
   const allowed = [
-    /^\/repos\/[^/]+\/[^/]+\/git\/refs\/heads\//,
-    /^\/repos\/[^/]+\/[^/]+\/git\/refs$/,
-    /^\/repos\/[^/]+\/[^/]+\/contents\//,
-    /^\/repos\/[^/]+\/[^/]+\/pulls$/,
+    /^\/repos\/cdeste1\/yes_chef\/git\/refs\/heads\/[\w./-]+$/,
+    /^\/repos\/cdeste1\/yes_chef\/git\/refs$/,
+    /^\/repos\/cdeste1\/yes_chef\/contents\/recipes\/[\w-]+\.json(\?ref=[\w./-]+)?$/,
+    /^\/repos\/cdeste1\/yes_chef\/pulls$/,
   ];
  
   const permitted = allowed.some(re => re.test(endpoint));

@@ -552,7 +552,6 @@
 // CONFIG
 // ══════════════════════════════════════════════════════════
 const CONFIG = {
-  password:      "Y3sCh3f2024!",
   githubOwner:   "cdeste1",
   githubRepo:    "yes_chef",
   r2WorkerUrl:   "https://yeschef-upload.yeschef-upload.workers.dev",
@@ -561,21 +560,43 @@ const CONFIG = {
 // ══════════════════════════════════════════════════════════
 // AUTH
 // ══════════════════════════════════════════════════════════
-function checkPassword() {
-  const val = document.getElementById('portal-password').value;
-  if (val === CONFIG.password) {
-    document.getElementById('login-screen').style.display = 'none';
-    document.getElementById('portal-screen').style.display = 'block';
-    sessionStorage.setItem('yc_auth', '1');
-    initForm();
-  } else {
-    document.getElementById('login-error').textContent = 'Incorrect access code.';
-    document.getElementById('portal-password').value = '';
+// The access code is never stored in this page. Whatever is typed is sent to the
+// upload worker, which compares it with its PORTAL_SECRET and answers 401 if it
+// is wrong. A harmless request with an endpoint the worker always refuses tells
+// a right code (403) from a wrong one (401) without touching GitHub.
+function portalCode() { return sessionStorage.getItem('yc_code') || ''; }
+
+async function checkPassword() {
+  const input = document.getElementById('portal-password');
+  const error = document.getElementById('login-error');
+  const val = input.value;
+  if (!val) return;
+  error.textContent = 'Checking…';
+  try {
+    const resp = await fetch(`${CONFIG.r2WorkerUrl}/github`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Portal-Secret': val },
+      body: JSON.stringify({ endpoint: '/portal-login-check' }),
+    });
+    if (resp.status === 401) {
+      error.textContent = 'Incorrect access code.';
+      input.value = '';
+      return;
+    }
+    if (resp.status !== 403) throw new Error(`Unexpected answer ${resp.status}`);
+  } catch (e) {
+    error.textContent = "Couldn't reach the upload service. Try again.";
+    return;
   }
+  error.textContent = '';
+  sessionStorage.setItem('yc_code', val);
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('portal-screen').style.display = 'block';
+  initForm();
 }
-function logout() { sessionStorage.removeItem('yc_auth'); location.reload(); }
+function logout() { sessionStorage.removeItem('yc_code'); location.reload(); }
 document.getElementById('portal-password').addEventListener('keydown', e => { if (e.key === 'Enter') checkPassword(); });
-if (sessionStorage.getItem('yc_auth')) {
+if (portalCode()) {
   document.getElementById('login-screen').style.display = 'none';
   document.getElementById('portal-screen').style.display = 'block';
   setTimeout(initForm, 0);
@@ -701,11 +722,11 @@ function updateImagePreview(file, suffix) {
 async function gh(endpoint, method = 'GET', payload = null) {
   const resp = await fetch(`${CONFIG.r2WorkerUrl}/github`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Portal-Secret': CONFIG.password },
+    headers: { 'Content-Type': 'application/json', 'X-Portal-Secret': portalCode() },
     body: JSON.stringify({ endpoint, method, payload }),
   });
   const data = await resp.json();
-  if (resp.status === 401) throw new Error('Upload worker rejected the portal secret — its PORTAL_SECRET no longer matches the password on this page.');
+  if (resp.status === 401) throw new Error('The access code was refused. Log out and enter the current one.');
   if (!resp.ok) throw new Error(data.message || data.error || `GitHub error ${resp.status}`);
   return data;
 }
@@ -716,7 +737,7 @@ async function uploadImage(imageFile, slug) {
   formData.append('slug', slug);
   const resp = await fetch(`${CONFIG.r2WorkerUrl}/upload`, {
     method: 'POST',
-    headers: { 'X-Portal-Secret': CONFIG.password },
+    headers: { 'X-Portal-Secret': portalCode() },
     body: formData,
   });
   const data = await resp.json();

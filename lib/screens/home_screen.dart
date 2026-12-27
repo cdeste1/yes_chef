@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../models/recipe_model.dart';
+import '../services/daily_picks.dart';
 import '../services/favorites_service.dart';
 import '../services/recipe_extras.dart';
 import '../services/recipe_service.dart';
@@ -247,15 +248,12 @@ class _RecipesTabState extends State<_RecipesTab> {
 
   void _prepare() {
     final all = widget.recipes;
-    // Four dishes that have a cut-out, new every day
-    final now = DateTime.now();
-    final today = now.year * 10000 + now.month * 100 + now.day;
-    _heroes = (all
+    // One main, side, dessert and one other, from dishes that have a cut-out
+    _heroes = dailyPicks(
+        all
             .where((r) => RecipeExtras.dish(r) != null && r.hasCookableSteps)
-            .toList()
-          ..shuffle(math.Random(today)))
-        .take(4)
-        .toList();
+            .toList(),
+        DateTime.now());
     _counts = [for (final f in _filters) all.where(f.test).length];
     _menu = _pickMenu();
     _show(_filter);

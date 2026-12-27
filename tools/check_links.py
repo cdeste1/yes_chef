@@ -17,7 +17,7 @@ Usage:
   RECIPES_FILE=recipes.json python3 check_links.py   # use a local file
 """
 
-import json, os, sys, time, glob, urllib.request, urllib.error
+import json, os, sys, time, glob, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timezone
 from collections import defaultdict
 
@@ -30,6 +30,13 @@ STATUS_FILE  = os.path.join(_HERE, "link_status.json")
 # the first time a check comes back healthy. Network errors never count:
 # Amazon bot-blocking would otherwise hide good links.
 DISABLE_AFTER = 2
+
+# On some days Amazon answers the checker with a bot page or a stripped-down
+# product page, and 200+ of ~410 links look dead at once although they are fine
+# (for example Dec 20, 22, 25 and 26, 2026). A normal day has 10 to 40. When more than
+# this share of the Amazon links fail in one run, the run says nothing about
+# stock: keep every link exactly as it was.
+MASS_FAILURE_SHARE = 0.20
 
 # ── Config ────────────────────────────────────────────────────────────────────
 R2_URL       = "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/recipes.json"
@@ -57,8 +64,14 @@ OUT_OF_STOCK_PATTERNS = [
     "out of stock",
     "temporarily out of stock",
     "unavailable at this time",
-    "see all buying options",   # shown when the default offer is gone
 ]
+
+
+def is_amazon(url: str) -> bool:
+    """Amazon product pages and Amazon's own short links."""
+    host = (urllib.parse.urlparse(url).hostname or "").lower()
+    return (host in ("amzn.to", "a.co", "link.amazon", "amazon.com")
+            or host.endswith(".amazon.com"))
 
 HEADERS = {
     "User-Agent": (
@@ -137,7 +150,10 @@ def check_link(url: str) -> dict:
 
         # Page loaded fine, but the product itself may be out of stock —
         # Amazon keeps the listing live and just swaps the buy box text.
-        body_lower = body.lower()
+        # These phrases are Amazon's, so only Amazon pages are judged on them.
+        # On other shops they hid products that were in stock: all four
+        # ThermoWorks links were marked out of stock from their first check.
+        body_lower = body.lower() if is_amazon(final_url) else ""
         for pattern in OUT_OF_STOCK_PATTERNS:
             if pattern in body_lower:
                 return {
@@ -219,8 +235,17 @@ try:
 except (FileNotFoundError, json.JSONDecodeError):
     status = {}
 
+amazon = [r for r in results if is_amazon(r["url"])]
+amazon_bad = [r for r in amazon if r["status"] in ("broken", "out_of_stock")]
+mass_failure = bool(amazon) and len(amazon_bad) / len(amazon) > MASS_FAILURE_SHARE
+if mass_failure:
+    print(f"⚠️  {len(amazon_bad)} of {len(amazon)} Amazon links failed at once: "
+          "treating this run as blocked and leaving Amazon links as they were.")
+
 newly_disabled, restored = [], []
 for r in results:
+    if mass_failure and is_amazon(r["url"]) and r["status"] in ("broken", "out_of_stock"):
+        continue
     s = status.setdefault(r["url"], {
         "disabled": False, "fail_count": 0, "failing_since": None,
         "last_ok": None, "last_status": None, "disabled_since": None,
@@ -242,8 +267,8 @@ for r in results:
 # Drop entries for URLs no longer used in any recipe
 status = {u: s for u, s in status.items() if u in link_map}
 for r in results:
-    r["disabled"] = status[r["url"]]["disabled"]
-    r["disabled_since"] = status[r["url"]]["disabled_since"]
+    r["disabled"] = status.get(r["url"], {}).get("disabled", False)
+    r["disabled_since"] = status.get(r["url"], {}).get("disabled_since")
 disabled = [r for r in results if r["disabled"]]
 
 with open(STATUS_FILE, "w", encoding="utf-8") as f:

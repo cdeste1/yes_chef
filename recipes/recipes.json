@@ -464,8 +464,8 @@
     "category": "Main",
     "keywords": "pasta, italian, piemontese, agnolotti, filled pasta",
     "yield": "Serves 6",
-    "source": "adapted from Osteria Francescana (Modena, Italy)",
-    "chef": "Massimo Bottura",
+    "source": "adapted from Eataly",
+    "chef": "Eataly",
     "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/Agnolotti_Plin.png",
     "ingredients": [
       {
@@ -1096,9 +1096,9 @@
   },
   {
     "name": "Baked camembert with roasted grapes, walnuts, rosemary",
-    "source": "adapted from: Classic French Bistro",
+    "source": "adapted from Great British Chefs",
     "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/BakedCamembert_Grapes_Walnuts.webp",
-    "chef": " Alain Ducasse",
+    "chef": "GBC Kitchen",
     "yield": "4",
     "description": "Gooey, melted camembert is pierced with aromatic rosemary sprigs and topped with toasted walnuts and roasted grapes",
     "headnote": "Piercing the wheel with rosemary before it goes in the oven lets the herb's oil perfume the cheese as it melts, instead of just sitting on top as garnish. Roasting the grapes until their skins split does the real work of the dish — it concentrates their sugar into something closer to jam, which is what cuts through all that melted fat.",
@@ -3582,8 +3582,8 @@
     "category": "Dessert",
     "keywords": "brown butter, sablé, tonka bean, ganache, chocolate, pastry, dessert, fine dining",
     "yield": "Serves 6",
-    "source": "adapted from Pierre Gagnaire",
-    "chef": "Pierre Hermé",
+    "source": "Yes Chef! Kitchen",
+    "chef": "",
     "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/BrownButterSable_TonkaGanache.png",
     "ingredients": [
       {
@@ -8863,9 +8863,9 @@
   },
   {
     "name": "Death in Venice",
-    "source": "adapted from The Fat Duck",
+    "source": "adapted from 69 Colebrooke Row (London, England)",
     "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/DeathinVenice.webp",
-    "chef": " Heston Blumenthal",
+    "chef": "Tony Conigliaro",
     "yield": "1",
     "description": "Cocktail that is refreshing and simply prepared",
     "headnote": "It's built like an Aperol spritz but swaps in Campari and grapefruit bitters, which trade a little of the orange-forward sweetness for something drier and more bitter — closer to the Venetian bars this riffs on than the sweeter version most people know.",
@@ -9913,9 +9913,9 @@
   },
   {
     "name": "Duck Consommé with Soba and Shaved Truffle",
-    "source": "adapted from Tetsuya",
+    "source": "Yes Chef! Kitchen, similar to Thomas Keller's duck consommé",
     "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/DuckConsomme_Soba_ShavedTruffle.png",
-    "chef": " Nobu",
+    "chef": "",
     "yield": "Serves 4",
     "description": "A clear duck consommé served with soba noodles and garnished with freshly shaved black truffle. Slow-simmered for clarity and rich flavor.",
     "headnote": "A true consommé is clarified, not just strained — the raft of egg white and aromatics that forms while it simmers pulls impurities out of the stock, which is what lets this one stay glass-clear even with duck's naturally fattier body. Soba's earthy buckwheat flavor is sturdy enough to hold its own next to shaved truffle instead of disappearing into it.",
@@ -15843,7 +15843,7 @@
     "keywords": "pasta, lasagna, dinner, italian",
     "yield": "16 pinwheels (serves 8-10)",
     "source": "adapted from: Don Angie - NYC",
-    "chef": "Angie Rito & Scott Tachinelli",
+    "chef": "Angie Rito & Scott Tacinelli",
     "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/PinWheelLasagna.png",
     "ingredients": [
       {
@@ -16221,9 +16221,9 @@
   },
   {
     "name": "Poached Salmon with Cucumber Spheres and Dill Air",
-    "source": "adapted from Le Bernardin (New York City, USA)",
+    "source": "Yes Chef! Kitchen, similar to JP McMahon's salmon with pickled cucumber and dill oil",
     "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/poachedsalmon_cucumberspheres_dillfoam.webp",
-    "chef": " Mauro Colagreco",
+    "chef": "",
     "yield": "Serves 4",
     "description": "A delicate modernist seafood dish featuring gently poached salmon, refreshing cucumber spheres, and aromatic dill air for a light yet complex presentation.",
     "headnote": "Salmon and dill is a pairing everyone knows, but turning the dill into air instead of a sauce means it perfumes the fish without adding any weight or fat. The cucumber spheres do the same job spherification always does here — they hold a burst of clean, cold liquid inside a fragile skin instead of just sitting on the plate as diced garnish.",
@@ -17121,12 +17121,12 @@
   },
   {
     "name": "Rib-eye, mushroom purée and beef tea",
-    "source": "adapted from The French Laundry (Yountville, USA)",
+    "source": "adapted from Great British Chefs",
     "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/rubeye_mushroompuree_beeftea.png",
-    "chef": " Tom Keller",
+    "chef": "Kevin Mangeolles",
     "yield": "6 plates",
     "description": "An elegant course, pairing beef with mushroom purée and potatoes cooked with bacon.",
-    "headnote": "Beef tea is a clarified broth, not a reduced jus — the technique strips out fat and sediment so what's left is intensely beefy but completely clear, closer to a consommé than a sauce. It's the kind of quiet precision The French Laundry built its reputation on: nothing on the plate is heavier or muddier than it needs to be.",
+    "headnote": "Beef tea is a clarified broth, not a reduced jus — the technique strips out fat and sediment so what's left is intensely beefy but completely clear, closer to a consommé than a sauce. It's quiet, precise cooking: nothing on the plate is heavier or muddier than it needs to be.",
     "category": "Main",
     "keywords": "steak, rib-eye, dinner",
     "winePairings": [
@@ -17237,16 +17237,16 @@
       },
       {
         "number": 7,
-        "instruction": "Roll the trimmed meat in plastic wrap and cut into steaks."
+        "instruction": "Roll the center of the rib-eye tightly in plastic wrap, cut into steaks, and refrigerate until needed."
       },
       {
         "number": 8,
-        "instruction": "Place the rolled steaks, garlic cloves, and thyme leaves into a plastic bag and seal.",
+        "instruction": "Place the meat trimmed from around the rib-eye, the garlic cloves, and thyme leaves into a vacuum bag and seal.",
         "note": "make sure all the air is out of the bag"
       },
       {
         "number": 9,
-        "instruction": "Cook in a water bath at 117°F (47°C) for 4 hours."
+        "instruction": "Cook in a water bath at 181°F (83°C) for 4 hours."
       },
       {
         "number": 10,
@@ -18338,7 +18338,7 @@
     "name": "Smoked Short Rib with Celeriac Purée and Truffle Dust",
     "source": "adpated from CUT",
     "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/SmokedShortRib_CeleriacPuree_TruffleDust.png",
-    "chef": " Gordon Ramsay",
+    "chef": "Wolfgang Puck",
     "yield": "Serves 4",
     "description": "Tender smoked short ribs served with smooth celeriac purée and finished with a delicate truffle dust for aroma and presentation.",
     "headnote": "Smoking short rib low and slow does what braising can't — it renders the fat and breaks down the collagen while also building a smoke ring and bark on the surface, so you get pull-apart tenderness with actual texture on the outside. Celeriac's mineral, slightly bitter sweetness is a deliberate foil against all that richness rather than just a starchy side.",
@@ -19402,7 +19402,7 @@
     "name": "Squid Ink Tagliolini with Sea Urchin and Bottarga",
     "source": "adapted from Le Bernardin (New York City, USA)",
     "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/SquidInkTagliolini_SeaUrchin_Bottarga.png",
-    "chef": " Mauro Colagreco",
+    "chef": "Eric Ripert",
     "yield": "Serves 2",
     "description": "Fresh squid ink tagliolini served with a rich sea urchin sauce, finished with grated bottarga and a drizzle of olive oil. A luxurious, delicate seafood pasta with bright lemon zest and optional herbs.",
     "headnote": "Sea urchin sauce breaks if it ever properly boils, so the pasta finishes in it off the heat, loosened only with starchy pasta water — a small detail that's the entire difference between a sauce that stays glossy and one that curdles into grit. Bottarga grated at the very end, rather than cooked in, is what gives the dish its saline finish without turning fishy.",

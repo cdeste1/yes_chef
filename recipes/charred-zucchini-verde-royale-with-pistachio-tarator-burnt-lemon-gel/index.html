@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f58220">
 
   <!-- PostHog analytics -->
   <script>
@@ -27,133 +28,14 @@
   <meta name="twitter:image" content="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel.png">
   <link rel="icon" type="image/png" href="/assets/Photos/YesChefLogo-square.png">
   <link rel="apple-touch-icon" href="/assets/Photos/YesChefLogo-square.png">
+  <link rel="preload" as="image" href="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
- 
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/pass/pass.css">
+
   <!-- AdSense script — load once, in <head> -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2497070669800198" crossorigin="anonymous"></script>
- 
-  <style>
-    :root{--black:#000;--dark-card:#111;--dark-wine:#2b2b2b;--dark-wine-deep:#1a1a1a;--border:rgba(255,255,255,0.08);--orange:#F58220;--white:#fff;--white-dim:rgba(255,255,255,0.6);--radius:12px;--font-display:'Playfair Display',serif;--font-body:'DM Sans',sans-serif}
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    body{background:var(--black);color:var(--white);font-family:var(--font-body);font-weight:300;min-height:100vh;overflow-x:hidden}
-    header{position:sticky;top:0;z-index:1000;background:rgba(0,0,0,0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
-    .header-left{display:flex;align-items:center;gap:14px}
-    .back-btn{display:flex;align-items:center;background:none;border:none;cursor:pointer;color:var(--white);padding:4px;opacity:.8;transition:opacity .2s;text-decoration:none}
-    .back-btn:hover{opacity:1}
-    .back-btn svg{width:22px;height:22px}
-    .header-left{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
-    .header-title{font-size:16px;font-weight:500;line-height:1.2;white-space:normal;overflow:visible;max-width:none}
-    .header-right{display:flex;align-items:center;gap:14px;flex-shrink:0}
-    .share-btn{display:flex;align-items:center;background:none;border:none;cursor:pointer;color:var(--white);padding:4px;opacity:.8;transition:opacity .2s}
-    .share-btn:hover{opacity:1}
-    .share-btn svg{width:22px;height:22px}
-    .header-logo-link img{width:40px;height:40px;object-fit:contain;display:block}
-    .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(20,20,20,.95);color:var(--white);padding:10px 18px;border-radius:24px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:2000;border:1px solid var(--border)}
-    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-    .recipe-wrap{max-width:720px;margin:0 auto;padding:0 16px 160px}
-    .recipe-hero-img{width:100%;max-height:320px;object-fit:cover;border-radius:var(--radius);display:block;margin:20px 0 16px}
-    .recipe-meta{font-size:14px;font-style:italic;color:var(--white-dim);line-height:1.6;margin-bottom:12px}
-    .recipe-source{font-size:16px;font-style:italic;line-height:1.65;margin-bottom:10px}
-    .recipe-chef{font-size:16px;font-style:italic;line-height:1.65;margin-bottom:10px}
-    .recipe-description{font-size:16px;line-height:1.65;margin-bottom:10px}
-    .recipe-headnote{font-size:15px;line-height:1.7;color:var(--white-dim);margin-bottom:14px;font-family:var(--font-display);font-style:italic}
-    .divider{border:none;border-top:1px solid var(--border);margin:18px 0}
-    .recipe-yield{font-size:15px;margin-bottom:20px}
-    .divider{border:none;border-top:1px solid var(--border);margin:10px 0}
-    .section-heading{font-size:18px;font-weight:700;margin-bottom:10px}
-    .ing-list{list-style:none;margin-bottom:4px}
-    .ing-list li{font-size:15px;line-height:1.5;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
-    .ing-list li::before{content:'• ';color:var(--white-dim)}
-    .steps-list{list-style:none}
-    .steps-list li{font-size:15px;line-height:1.65;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;gap:12px}
-    .step-num{flex-shrink:0;color:var(--orange);font-weight:500;min-width:22px}
-    .divider-double{border:none;height:6px;margin:10px 0;background:repeating-linear-gradient(to bottom,var(--border),var(--border) 1px,transparent 1px,transparent 4px,var(--border) 4px,var(--border) 5px)}
-    .tools-list{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin-bottom:4px}
-    .tool-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:20px;font-size:14px;border:1px solid var(--border);color:var(--white)}
-    .tool-chip.has-link{background:rgba(245,130,32,0.12);border-color:rgba(245,130,32,0.6);color:var(--orange);font-weight:600;text-decoration:none}
-    .tool-chip svg{width:15px;height:15px;flex-shrink:0}
-    .affiliate-link{color:var(--orange);font-weight:500;text-decoration:underline;margin-left:8px}
-    .affiliate-disclosure{font-size:12px;font-style:italic;color:rgba(255,255,255,.3);text-align:center;margin:14px 0;line-height:1.4}
-    .sommelier-block{background:linear-gradient(135deg,var(--dark-wine),var(--dark-wine-deep));border-radius:var(--radius);padding:18px;margin:18px 0;box-shadow:0 3px 12px rgba(0,0,0,.6)}
-    .sommelier-header{display:flex;align-items:center;gap:8px;margin-bottom:14px}
-    .sommelier-title{font-size:17px;font-weight:700}
-    .wine-item{margin-bottom:10px}
-    .wine-name{font-size:15px;font-weight:600;margin-bottom:3px}
-    .wine-name::before{content:'• '}
-    .wine-notes{font-size:13px;color:rgba(255,255,255,.75);padding-left:14px;line-height:1.4}
-    .sub-recipe{margin-bottom:24px}
-    .sub-recipe-name{font-size:16px;font-weight:700;margin-bottom:4px}
-    .sub-recipe-yield{font-size:13px;font-style:italic;color:var(--white-dim);margin-bottom:8px}
-    .sub-label{font-size:14px;font-weight:600;color:var(--white-dim);margin:10px 0 4px}
-    details{margin-top:24px}
-    summary{font-size:14px;color:rgba(255,255,255,.4);cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;user-select:none}
-    summary::-webkit-details-marker{display:none}
-    summary::after{content:'›';font-size:16px;transition:transform .2s}
-    details[open] summary::after{transform:rotate(90deg)}
-    .disclaimer-text{font-size:12px;color:rgba(255,255,255,.35);line-height:1.5;margin-top:10px}
-    footer{position:fixed;bottom:0;left:0;right:0;z-index:900}
-    .footer-nav{background:rgba(20,20,20,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.1);box-shadow:0 -4px 15px rgba(0,0,0,.2);display:flex;justify-content:center;align-items:center;gap:40px;padding:10px 20px}
-    .footer-link{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:rgba(255,255,255,.7);font-size:10px;font-family:var(--font-body);transition:color .2s,transform .15s}
-    .footer-link:hover{color:var(--white);transform:translateY(-2px)}
-    .footer-link img{width:22px;height:22px;filter:invert(1);object-fit:contain}
-    .footer-text-links{background:rgba(10,10,10,.88);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.05);display:flex;justify-content:center;gap:24px;padding:7px 20px}
-    .footer-text-link{color:rgba(255,255,255,.3);font-size:10px;font-family:var(--font-body);text-decoration:none;transition:color .2s}
-    .footer-text-link:hover{color:rgba(255,255,255,.7)}
- 
-    /* ── AD BLOCK ── */
-    .ad-block{margin:20px 0;min-height:60px;display:flex;align-items:center;justify-content:center}
-    .adsbygoogle{display:block}
-
-    /* ── APP CTA (mid-page) ── */
-    .app-cta{display:flex;align-items:center;gap:14px;margin:22px 0;padding:16px;background:linear-gradient(135deg,var(--orange),#c9650f);border-radius:var(--radius);text-decoration:none;color:var(--white);box-shadow:0 4px 16px rgba(245,130,32,.28);transition:transform .15s}
-    .app-cta:hover{transform:translateY(-2px)}
-    .app-cta-icon{width:44px;height:44px;border-radius:10px;object-fit:contain;flex-shrink:0;background:rgba(255,255,255,.15)}
-    .app-cta-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-    .app-cta-title{font-size:15px;font-weight:700;line-height:1.3}
-    .app-cta-sub{font-size:12px;color:rgba(255,255,255,.85)}
-    .app-cta-arrow{font-size:20px;flex-shrink:0;opacity:.85}
-
-    /* ── HOUSE AD (Nuggget) ── */
-    .house-ad{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0;height:78px;padding:0 16px;background:#6fb3ec;border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s}
-    .house-ad:hover{transform:translateY(-1px)}
-    .house-ad-text{display:flex;flex-direction:column;gap:6px;min-width:0}
-    .house-ad-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:30px;line-height:1;letter-spacing:-1px;color:#fffbf5;transform:rotate(-3deg);transform-origin:left center;-webkit-text-stroke:5px #0b3552;paint-order:stroke fill;text-shadow:3px 3px 0 #e5484d,6px 6px 0 #0b3552}
-    .house-ad-sub{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;color:#0b3552;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .house-ad-by{position:absolute;left:16px;bottom:3px;font-size:8px;font-weight:700;color:#325a7b}
-    .house-ad-cta{position:relative;flex-shrink:0;width:104px;height:34px;margin-bottom:11px;align-self:flex-end}
-    .house-ad-btn{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:#f5a623;border:2px solid #0b3552;border-radius:9px;box-shadow:0 3px 0 #0b3552;font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;color:#0b3552}
-    .house-ad-pop{position:absolute;left:0;right:0;bottom:100%;height:44px;overflow:hidden;pointer-events:none}
-    .house-ad-pop img{position:absolute;top:44px;width:38px;height:38px;animation:ha-pop 4.8s ease-in-out infinite}
-    .house-ad-pop img:nth-child(1){left:2px}
-    .house-ad-pop img:nth-child(2){left:33px;animation-delay:1.6s}
-    .house-ad-pop img:nth-child(3){left:64px;animation-delay:3.2s}
-    @keyframes ha-pop{0%,34%,100%{transform:translateY(0)}17%{transform:translateY(-30px)}}
-    @media (prefers-reduced-motion:reduce){.house-ad-pop img{animation:none}.house-ad-pop img:nth-child(2){transform:translateY(-26px)}}
-    @media (max-width:420px){.house-ad-title{font-size:25px}.house-ad-cta{width:92px}.house-ad-pop img:nth-child(2){left:27px}.house-ad-pop img:nth-child(3){left:56px}}
- 
-    /* Light friction against casual copy-paste of the recipe body. Not a
-       security boundary (JSON-LD, view-source and screenshots still work) —
-       the app's paid Copy/PDF export is the supported way to take a recipe. */
-    .pdf-gate .ing-list,.pdf-gate .steps-list,.pdf-gate .sub-recipe{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-
-    /* ── RELATED RECIPES ── */
-    .related{margin:28px 0 8px}
-    .related-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
-    .related-all{display:inline-block;color:var(--orange);font-size:14px;font-weight:500;text-decoration:none}
-    .related-all:hover{text-decoration:underline}
-    .grid-card{display:flex;flex-direction:column;background:var(--dark-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:var(--white);transition:transform .2s,border-color .2s}
-    .grid-card:hover{transform:translateY(-3px);border-color:var(--orange)}
-    .grid-card img{width:100%;height:130px;object-fit:cover;display:block}
-    .grid-card-noimg{width:100%;height:130px;background:#1a1a1a}
-    .grid-card-body{display:flex;flex-direction:column;gap:4px;padding:10px}
-    .grid-card-name{font-size:14px;font-weight:500;line-height:1.3}
-    .grid-card-desc{font-size:12px;font-style:italic;color:var(--white-dim);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-    @media(min-width:600px){.related-grid{grid-template-columns:repeat(4,1fr)}}
-    @media(min-width:600px){.recipe-hero-img{max-height:400px}.header-title{max-width:360px}}
-    @media(min-width:900px){header{padding:12px 40px}.recipe-wrap{padding:0 24px 160px}}
-  </style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -162,8 +44,9 @@
   "description": "A Michelin-level zucchini side dish featuring vacuum-compressed zucchini charred over binchotan charcoal, layered with pistachio tarator, burnt lemon gel, frozen basil snow, and crispy zucchini blossoms. A modern vegetable composition balancing smoke, acidity, creaminess, and temperature contrast.",
   "url": "https://tryyeschef.app/recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel/",
   "author": {
-    "@type": "Person",
-    "name": "Massimo Bottura & René Redzepi"
+    "@type": "Organization",
+    "name": "Yes Chef!",
+    "url": "https://tryyeschef.app"
   },
   "publisher": {
     "@type": "Organization",
@@ -174,198 +57,204 @@
   "keywords": "zucchini, fine dining, Michelin, pistachio tarator, burnt lemon, basil snow, vegetable tasting menu, modern gastronomy",
   "recipeYield": "Serves 4",
   "recipeIngredient": [
-    "4 – baby zucchini (halved lengthwise)",
-    "2 – green zucchini (cut into large batons)",
-    "1 – yellow zucchini (cut into large batons)",
-    "2 tbsp – olive oil (high quality)",
-    "to taste – Maldon sea salt",
-    "to taste – smoked sea salt",
-    "2 sprigs – fresh thyme",
-    "1 – lemon (zest only)",
-    "120g – Sicilian pistachios (shelled)",
-    "1 clove – roasted garlic",
-    "40g – Greek yogurt",
-    "15g – tahini",
-    "10ml – fresh lemon juice",
-    "2 – lemons (for burnt lemon gel)",
-    "150ml – water",
-    "25g – sugar",
-    "2g – agar agar",
-    "1 – shallot (roughly chopped)",
-    "100ml – vegetable stock",
-    "50ml – dry white wine",
-    "1 tsp – sherry vinegar",
-    "1 bunch – fresh basil",
-    "6 – zucchini blossoms",
-    "100g – rice flour",
-    "120ml – sparkling water (ice cold)",
-    "1 bunch – parsley",
-    "1 bunch – chives",
-    "100ml – grapeseed oil",
-    "as needed – micro herbs (for garnish)"
+    "120g Sicilian pistachios (toasted)",
+    "1 clove roasted garlic",
+    "40g Greek yogurt",
+    "15g tahini",
+    "10ml lemon juice",
+    "2 lemons (charred)",
+    "150ml water",
+    "25g sugar",
+    "2g agar agar",
+    "4 baby zucchini (halved lengthwise)",
+    "2 green zucchini (cut into large batons)",
+    "1 yellow zucchini (cut into large batons)",
+    "2 tbsp olive oil (high quality)",
+    "to taste Maldon sea salt",
+    "to taste smoked sea salt",
+    "2 sprigs fresh thyme",
+    "1 lemon (zest only)",
+    "120g Sicilian pistachios (shelled)",
+    "1 clove roasted garlic",
+    "40g Greek yogurt",
+    "15g tahini",
+    "10ml fresh lemon juice",
+    "2 lemons (for burnt lemon gel)",
+    "150ml water",
+    "25g sugar",
+    "2g agar agar",
+    "1 shallot (roughly chopped)",
+    "100ml vegetable stock",
+    "50ml dry white wine",
+    "1 tsp sherry vinegar",
+    "1 bunch fresh basil",
+    "6 zucchini blossoms",
+    "100g rice flour",
+    "120ml sparkling water (ice cold)",
+    "1 bunch parsley",
+    "1 bunch chives",
+    "100ml grapeseed oil",
+    "as needed micro herbs (for garnish)"
   ],
   "recipeInstructions": [
     {
-      "@type": "HowToStep",
-      "text": "Slice the baby zucchini lengthwise and place into vacuum bags with olive oil, thyme, lemon zest, and a small pinch of salt."
+      "@type": "HowToSection",
+      "name": "Pistachio Tarator",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Crush pistachios, garlic, and salt using a mortar.",
+          "url": "https://tryyeschef.app/recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel/#s1-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Blend with yogurt, tahini, lemon juice, and olive oil until silky smooth.",
+          "url": "https://tryyeschef.app/recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel/#s1-2"
+        }
+      ]
     },
     {
-      "@type": "HowToStep",
-      "text": "Vacuum seal at full compression and refrigerate for 1 hour to densify texture."
+      "@type": "HowToSection",
+      "name": "Burnt Lemon Gel",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Simmer charred lemon juice with water and sugar.",
+          "url": "https://tryyeschef.app/recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel/#s2-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Whisk in agar agar, boil briefly, chill until set, then blend smooth.",
+          "url": "https://tryyeschef.app/recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel/#s2-2"
+        }
+      ]
     },
     {
-      "@type": "HowToStep",
-      "text": "Char the lemons directly over open flame until nearly blackened."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Juice the charred lemons into a saucepan with water and sugar. Simmer for 10 minutes."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Strain the liquid, whisk in agar agar, bring briefly to a boil, then chill until set. Blend into a smooth burnt lemon gel and transfer to a squeeze bottle."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Toast pistachios lightly and crush with roasted garlic and salt using a volcanic mortar."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Blend pistachios with tahini, yogurt, lemon juice, olive oil, and enough ice water to achieve a silky consistency."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Roast zucchini trim and shallot until caramelized. Deglaze with white wine, add vegetable stock, and reduce by 75%."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Strain the glaze and whisk in olive oil and sherry vinegar. Infuse with olive wood smoke using a smoking gun."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Blanch basil for 10 seconds, shock in ice water, blend smooth, and freeze using an anti-griddle or Pacojet beaker."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Mix rice flour, sparkling water, and salt into a light batter. Dip zucchini blossoms and fry at 375°F until crisp."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Heat binchotan charcoal until extremely hot. Grill zucchini aggressively on cut sides only until charred outside but bright green inside."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Brush zucchini continuously with smoked zucchini glaze while grilling."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Blend parsley, basil, chives, and grapeseed oil into a vibrant herb oil and strain finely."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Plate with an asymmetrical swipe of pistachio tarator, layered zucchini, dots of burnt lemon gel, crispy blossom shards, basil snow, herb oil, lemon zest, and micro herbs."
+      "@type": "HowToSection",
+      "name": "Put it together",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Slice the baby zucchini lengthwise and place into vacuum bags with olive oil, thyme, lemon zest, and a small pinch of salt.",
+          "url": "https://tryyeschef.app/recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel/#s3-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Vacuum seal at full compression and refrigerate for 1 hour to densify texture.",
+          "url": "https://tryyeschef.app/recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel/#s3-2"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Char the lemons directly over open flame until nearly blackened.",
+          "url": "https://tryyeschef.app/recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel/#s3-3"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Juice the charred lemons into a saucepan with water and sugar. Simmer for 10 minutes.",
+          "url": "https://tryyeschef.app/recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel/#s3-4"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Strain the liquid, whisk in agar agar, bring briefly to a boil, then chill until set. Blend into a smooth burnt lemon gel and transfer to a squeeze bottle.",
+          "url": "https://tryyeschef.app/recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel/#s3-5"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Toast pistachios lightly and crush with roasted garlic and salt using a volcanic mortar.",
+          "url": "https://tryyeschef.app/recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel/#s3-6"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Blend pistachios with tahini, yogurt, lemon juice, olive oil, and enough ice water to achieve a silky consistency.",
+          "url": "https://tryyeschef.app/recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel/#s3-7"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Roast zucchini trim and shallot until caramelized. Deglaze with white wine, add vegetable stock, and reduce by 75%.",
+          "url": "https://tryyeschef.app/recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel/#s3-8"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Strain the glaze and whisk in olive oil and sherry vinegar. Infuse with olive wood smoke using a smoking gun.",
+          "url": "https://tryyeschef.app/recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel/#s3-9"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Blanch basil for 10 seconds, shock in ice water, blend smooth, and freeze using an anti-griddle or Pacojet beaker.",
+          "url": "https://tryyeschef.app/recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel/#s3-10"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Mix rice flour, sparkling water, and salt into a light batter. Dip zucchini blossoms and fry at 375°F until crisp.",
+          "url": "https://tryyeschef.app/recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel/#s3-11"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Heat binchotan charcoal until extremely hot. Grill zucchini aggressively on cut sides only until charred outside but bright green inside.",
+          "url": "https://tryyeschef.app/recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel/#s3-12"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Brush zucchini continuously with smoked zucchini glaze while grilling.",
+          "url": "https://tryyeschef.app/recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel/#s3-13"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Blend parsley, basil, chives, and grapeseed oil into a vibrant herb oil and strain finely.",
+          "url": "https://tryyeschef.app/recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel/#s3-14"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Plate with an asymmetrical swipe of pistachio tarator, layered zucchini, dots of burnt lemon gel, crispy blossom shards, basil snow, herb oil, lemon zest, and micro herbs.",
+          "url": "https://tryyeschef.app/recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel/#s3-15"
+        }
+      ]
     }
   ],
   "image": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel.png",
-  "creditText": "inspired by Osteria Francescana (Modena, Italy) and Noma (Copenhagen, Denmark)",
   "isBasedOn": {
     "@type": "CreativeWork",
     "name": "inspired by Osteria Francescana"
-  }
+  },
+  "creditText": "Inspired by Osteria Francescana (Modena, Italy) and Noma (Copenhagen, Denmark). Inspiring chef: Massimo Bottura & René Redzepi"
 }
 </script>
   <script src="/assets/js/appstore-track.js" defer></script>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+  <script src="/assets/pass/pass.js" defer></script>
 </head>
 <body>
-  <header>
-    <div class="header-left">
-      <a href="/" class="back-btn" aria-label="Back to home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      </a>
-      <span class="header-title">Charred Zucchini Verde Royale with Pistachio Tarator &amp; Burnt Lemon Gel</span>
-    </div>
-    <div class="header-right">
-      <button type="button" class="share-btn" aria-label="Share recipe" onclick="shareRecipe()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-      </button>
-      <a href="/" class="header-logo-link" aria-label="YesChef home">
-        <img src="/assets/Photos/YesChefLogo.png" alt="YesChef">
-      </a>
-    </div>
+<div id="page">
+  <header class="hd w">
+    <a href="/" aria-label="All recipes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a>
+    <a href="/" class="brand"><span class="logo"><img src="/assets/pass/logo.webp" alt="Yes Chef!" width="206" height="240"></span></a>
+    <button type="button" id="share" aria-label="Share recipe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v6h14v-6"/></svg></button>
+    <a class="get" data-placement="header" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">Get the app</a>
   </header>
- 
-  <article class="recipe-wrap pdf-gate" itemscope itemtype="https://schema.org/Recipe">
-    <meta itemprop="name" content="Charred Zucchini Verde Royale with Pistachio Tarator &amp; Burnt Lemon Gel">
-    <img class="recipe-hero-img" src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel.png" alt="Charred Zucchini Verde Royale with Pistachio Tarator &amp; Burnt Lemon Gel" itemprop="image" loading="eager">
-    <div class="recipe-meta">Source: inspired by Osteria Francescana (Modena, Italy) and Noma (Copenhagen, Denmark)<br>Inspiring Chef: Massimo Bottura &amp; René Redzepi</div>
-    <p class="recipe-description" itemprop="description">A Michelin-level zucchini side dish featuring vacuum-compressed zucchini charred over binchotan charcoal, layered with pistachio tarator, burnt lemon gel, frozen basil snow, and crispy zucchini blossoms. A modern vegetable composition balancing smoke, acidity, creaminess, and temperature contrast.</p>
-    <p class="recipe-headnote">Zucchini is mostly water, which is exactly why it usually turns mushy on a grill — vacuum-compressing it first forces out some of that water and tightens the cell structure, so the flesh holds its bite even after direct binchotan heat. Burning the lemons for the gel rather than just juicing them raw pushes the acidity into bitter, smoky territory that plain citrus can&#x27;t reach, balancing the richer pistachio tarator underneath.</p>
-    <p class="recipe-yield" itemprop="recipeYield">Serves 4</p>
-    <hr class="divider">
-    <h2 class="section-heading">Ingredients:</h2><ul class="ing-list" itemprop="recipeIngredient"><li>4 – baby zucchini (halved lengthwise)</li>
-<li>2 – green zucchini (cut into large batons)</li>
-<li>1 – yellow zucchini (cut into large batons)</li>
-<li>2 tbsp – olive oil (high quality)</li>
-<li>to taste – Maldon sea salt</li>
-<li>to taste – smoked sea salt</li>
-<li>2 sprigs – fresh thyme</li>
-<li>1 – lemon (zest only)</li>
-<li>120g – Sicilian pistachios (shelled)</li>
-<li>1 clove – roasted garlic</li>
-<li>40g – Greek yogurt</li>
-<li>15g – tahini</li>
-<li>10ml – fresh lemon juice</li>
-<li>2 – lemons (for burnt lemon gel)</li>
-<li>150ml – water</li>
-<li>25g – sugar</li>
-<li>2g – agar agar</li>
-<li>1 – shallot (roughly chopped)</li>
-<li>100ml – vegetable stock</li>
-<li>50ml – dry white wine</li>
-<li>1 tsp – sherry vinegar</li>
-<li>1 bunch – fresh basil</li>
-<li>6 – zucchini blossoms</li>
-<li>100g – rice flour</li>
-<li>120ml – sparkling water (ice cold)</li>
-<li>1 bunch – parsley</li>
-<li>1 bunch – chives</li>
-<li>100ml – grapeseed oil</li>
-<li>as needed – micro herbs (for garnish)</li></ul>
-    <hr class="divider-double">
-    <hr class="divider"><h2 class="section-heading">Speciality Items:</h2><ul class="tools-list"><li><a href="https://www.amazon.com/dp/B00N65ADP8?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Charcoal Grill<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B0GL8HP3FS?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Vacuum Chamber Sealer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B0FPDLG9D5?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Smoking Gun<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B0H3WRXXMK?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Wood Chips<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://thermoworks.sjv.io/ZVOYZQ" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Infrared Thermometer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B09ZQRLD5V?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Plating Tweezers<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B09RHKTZM3?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Mortar and Pestle<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B0FTB1L7MF?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Plates<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li></ul><p class="affiliate-disclosure">Yes Chef! may earn a commission from qualifying purchases made through links on this page.</p>
-    <div class="sommelier-block"><p>🍷Sommelier's Recommendation</p><div class="wine-item"><strong>Etna Bianco</strong><p>Mineral-driven Sicilian white with volcanic salinity that complements the charred zucchini and pistachio.</p></div><div class="wine-item"><strong>Vintage Champagne Blanc de Blancs</strong><p>High acidity and fine mousse elevate the basil, smoke, and citrus components.</p></div></div>
 
-    <hr class="divider">
-    <h2 class="section-heading">Steps:</h2>
-    <ol class="steps-list" itemprop="recipeInstructions"><li>Slice the baby zucchini lengthwise and place into vacuum bags with olive oil, thyme, lemon zest, and a small pinch of salt.</li>
-<li>Vacuum seal at full compression and refrigerate for 1 hour to densify texture.</li>
-<li>Char the lemons directly over open flame until nearly blackened.</li>
-<li>Juice the charred lemons into a saucepan with water and sugar. Simmer for 10 minutes.</li>
-<li>Strain the liquid, whisk in agar agar, bring briefly to a boil, then chill until set. Blend into a smooth burnt lemon gel and transfer to a squeeze bottle.</li>
-<li>Toast pistachios lightly and crush with roasted garlic and salt using a volcanic mortar.</li>
-<li>Blend pistachios with tahini, yogurt, lemon juice, olive oil, and enough ice water to achieve a silky consistency.</li>
-<li>Roast zucchini trim and shallot until caramelized. Deglaze with white wine, add vegetable stock, and reduce by 75%.</li>
-<li>Strain the glaze and whisk in olive oil and sherry vinegar. Infuse with olive wood smoke using a smoking gun.</li>
-<li>Blanch basil for 10 seconds, shock in ice water, blend smooth, and freeze using an anti-griddle or Pacojet beaker.</li>
-<li>Mix rice flour, sparkling water, and salt into a light batter. Dip zucchini blossoms and fry at 375°F until crisp.</li>
-<li>Heat binchotan charcoal until extremely hot. Grill zucchini aggressively on cut sides only until charred outside but bright green inside.</li>
-<li>Brush zucchini continuously with smoked zucchini glaze while grilling.</li>
-<li>Blend parsley, basil, chives, and grapeseed oil into a vibrant herb oil and strain finely.</li>
-<li>Plate with an asymmetrical swipe of pistachio tarator, layered zucchini, dots of burnt lemon gel, crispy blossom shards, basil snow, herb oil, lemon zest, and micro herbs.</li></ol>
-    <a class="app-cta" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener"><img class="app-cta-icon" src="/icons/applelogosmall.png" alt=""><span class="app-cta-text"><span class="app-cta-title">Print or save this recipe as a PDF</span><span class="app-cta-sub">Get the Yes Chef! app: PDF export, copy, and hands-free Cook Mode</span></span><span class="app-cta-arrow">&rsaquo;</span></a>
-    <hr class="divider">
+  <main>
+  <article class="recipe pdf-gate" data-recipe="Charred Zucchini Verde Royale with Pistachio Tarator &amp; Burnt Lemon Gel" data-free="4">
+    <div class="w rh"><div class="in">
+      <span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/charred-zucchini-verde-royale-with-pistachio-tarator-burnt-lemon-gel.png" alt="Charred Zucchini Verde Royale with Pistachio Tarator &amp; Burnt Lemon Gel" fetchpriority="high" decoding="async"></span>
+      <h1 class="bubble" style="--f:9.33">Charred <br>Zucchini <br>Verde Royale <span class="rest">with Pistachio Tarator &amp; Burnt Lemon Gel</span></h1>
+      <div class="tx">
+        <p class="when"><b>2 hr</b><span>start to finish, 3 parts</span></p>
+        <p class="d">A Michelin-level zucchini side dish featuring vacuum-compressed zucchini charred over binchotan charcoal, layered with pistachio tarator, burnt lemon gel, frozen basil snow, and crispy zucchini blossoms. A modern vegetable composition balancing smoke, acidity, creaminess, and temperature contrast.</p>
+        <p class="m">Serves 4</p>
+        <button type="button" class="start" data-cook="hero" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>Start Cook Mode<small>Try the first steps right here</small></span></button>
+      </div>
+    </div></div>
 
-    <div class="ad-block">
-      <div id="ad-widget">
-  <ins class="adsbygoogle"
-       style="display:block; width:100%; height:50px;"
-       data-ad-client="ca-pub-2497070669800198"
-       data-ad-slot="1654935049">
-  </ins>
-</div>
+    <div class="w">
+      <section class="stk"><h2>Three tickets to dinner</h2><details class="tick" data-part="1" data-tone="#fff4e0" style="--c:#fff4e0" open><summary><span class="no">1</span><span class="nm"><b>Pistachio Tarator</b><small>2 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><p class="makes">Yield: 1 cup</p><ul class="ing-list"><li id="i1-1"><b>120g</b> <span>Sicilian pistachios</span><small>, toasted</small></li><li id="i1-2"><b>1 clove</b> <span>roasted garlic</span></li><li id="i1-3"><b>40g</b> <span>Greek yogurt</span></li><li id="i1-4"><b>15g</b> <span>tahini</span></li><li id="i1-5"><b>10ml</b> <span>lemon juice</span></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s1-1" data-use="1 2" data-timers=""><i>1</i><div><p class="t">Crush pistachios, garlic, and salt using a mortar.</p></div></li><li id="s1-2" data-use="3 4 5" data-timers=""><i>2</i><div><p class="t">Blend with yogurt, tahini, lemon juice, and olive oil until silky smooth.</p></div></li></ol></div></div></details><details class="tick" data-part="2" data-tone="#fac189" style="--c:#fac189"><summary><span class="no">2</span><span class="nm"><b>Burnt Lemon Gel</b><small>2 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><p class="makes">Yield: 1 squeeze bottle</p><ul class="ing-list"><li id="i2-1"><b>2</b> <span>lemons</span><small>, charred</small></li><li id="i2-2"><b>150ml</b> <span>water</span></li><li id="i2-3"><b>25g</b> <span>sugar</span></li><li id="i2-4"><b>2g</b> <span>agar agar</span></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s2-1" data-use="1 2 3" data-timers=""><i>1</i><div><p class="t">Simmer charred lemon juice with water and sugar.</p></div></li><li id="s2-2" data-use="4" data-timers=""><i>2</i><div><p class="t">Whisk in agar agar, boil briefly, chill until set, then blend smooth.</p></div></li></ol></div></div></details><details class="tick" data-part="3" data-tone="#f58220" style="--c:#f58220"><summary><span class="no">3</span><span class="nm"><b>Put it together</b><small>15 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><ul class="ing-list"><li id="i3-1"><b>4</b> <span>baby zucchini</span><small>, halved lengthwise</small></li><li id="i3-2"><b>2</b> <span>green zucchini</span><small>, cut into large batons</small></li><li id="i3-3"><b>1</b> <span>yellow zucchini</span><small>, cut into large batons</small></li><li id="i3-4"><b>2 tbsp</b> <span>olive oil</span><small>, high quality</small></li><li id="i3-5"><b>to taste</b> <span>Maldon sea salt</span></li><li id="i3-6"><b>to taste</b> <span>smoked sea salt</span></li><li id="i3-7"><b>2 sprigs</b> <span>fresh thyme</span></li><li id="i3-8"><b>1</b> <span>lemon</span><small>, zest only</small></li><li id="i3-9"><b>120g</b> <span>Sicilian pistachios</span><small>, shelled</small></li><li id="i3-10"><b>1 clove</b> <span>roasted garlic</span></li><li id="i3-11"><b>40g</b> <span>Greek yogurt</span></li><li id="i3-12"><b>15g</b> <span>tahini</span></li><li id="i3-13"><b>10ml</b> <span>fresh lemon juice</span></li><li id="i3-14"><b>2</b> <span>lemons</span><small>, for burnt lemon gel</small></li><li id="i3-15"><b>150ml</b> <span>water</span></li><li id="i3-16"><b>25g</b> <span>sugar</span></li><li id="i3-17"><b>2g</b> <span>agar agar</span></li><li id="i3-18"><b>1</b> <span>shallot</span><small>, roughly chopped</small></li><li id="i3-19"><b>100ml</b> <span>vegetable stock</span></li><li id="i3-20"><b>50ml</b> <span>dry white wine</span></li><li id="i3-21"><b>1 tsp</b> <span>sherry vinegar</span></li><li id="i3-22"><b>1 bunch</b> <span>fresh basil</span></li><li id="i3-23"><b>6</b> <span>zucchini blossoms</span></li><li id="i3-24"><b>100g</b> <span>rice flour</span></li><li id="i3-25"><b>120ml</b> <span>sparkling water</span><small>, ice cold</small></li><li id="i3-26"><b>1 bunch</b> <span>parsley</span></li><li id="i3-27"><b>1 bunch</b> <span>chives</span></li><li id="i3-28"><b>100ml</b> <span>grapeseed oil</span></li><li id="i3-29"><b>as needed</b> <span>micro herbs</span><small>, for garnish</small></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s3-1" data-use="1 2 3 4 5 6 7 8 13 14 23 28" data-timers=""><i>1</i><div><p class="t">Slice the baby zucchini lengthwise and place into vacuum bags with olive oil, thyme, lemon zest, and a small pinch of salt.</p></div></li><li id="s3-2" data-use="5 6" data-timers="3600:1 hr"><i>2</i><div><p class="t">Vacuum seal at full compression and refrigerate for <b>1 hour</b> to densify texture.</p></div></li><li id="s3-3" data-use="8 13 14" data-timers=""><i>3</i><div><p class="t">Char the lemons directly over open flame until nearly blackened.</p></div></li><li id="s3-4" data-use="8 13 14 15 16 25" data-timers="600:10 min"><i>4</i><div><p class="t">Juice the charred lemons into a saucepan with water and sugar. Simmer for <b>10 minutes</b>.</p></div></li><li id="s3-5" data-use="8 13 14 17" data-timers=""><i>5</i><div><p class="t">Strain the liquid, whisk in agar agar, bring briefly to a boil, then chill until set. Blend into a smooth burnt lemon gel and transfer to a squeeze bottle.</p></div></li><li id="s3-6" data-use="5 6 9 10" data-timers=""><i>6</i><div><p class="t">Toast pistachios lightly and crush with roasted garlic and salt using a volcanic mortar.</p></div></li><li id="s3-7" data-use="4 8 9 11 12 13 14 15 25 28" data-timers=""><i>7</i><div><p class="t">Blend pistachios with tahini, yogurt, lemon juice, olive oil, and enough ice water to achieve a silky consistency.</p></div></li><li id="s3-8" data-use="1 2 3 18 19 20 23" data-timers=""><i>8</i><div><p class="t">Roast zucchini trim and shallot until caramelized. Deglaze with white wine, add vegetable stock, and reduce by 75%.</p></div></li><li id="s3-9" data-use="4 21 28" data-timers=""><i>9</i><div><p class="t">Strain the glaze and whisk in olive oil and sherry vinegar. Infuse with olive wood smoke using a smoking gun.</p></div></li><li id="s3-10" data-use="15 22 25" data-timers=""><i>10</i><div><p class="t">Blanch basil for <b>10 seconds</b>, shock in ice water, blend smooth, and freeze using an anti-griddle or Pacojet beaker.</p></div></li><li id="s3-11" data-use="1 2 3 5 6 15 23 24 25" data-timers=""><i>11</i><div><p class="t">Mix rice flour, sparkling water, and salt into a light batter. Dip zucchini blossoms and fry at <b>375°F</b> until crisp.</p></div></li><li id="s3-12" data-use="1 2 3 23" data-timers=""><i>12</i><div><p class="t">Heat binchotan charcoal until extremely hot. Grill zucchini aggressively on cut sides only until charred outside but bright green inside.</p></div></li><li id="s3-13" data-use="1 2 3 6 23" data-timers=""><i>13</i><div><p class="t">Brush zucchini continuously with smoked zucchini glaze while grilling.</p></div></li><li id="s3-14" data-use="4 22 26 27 28 29" data-timers=""><i>14</i><div><p class="t">Blend parsley, basil, chives, and grapeseed oil into a vibrant herb oil and strain finely.</p></div></li><li id="s3-15" data-use="1 2 3 4 8 9 13 14 22 23 28 29" data-timers=""><i>15</i><div><p class="t">Plate with an asymmetrical swipe of pistachio tarator, layered zucchini, dots of burnt lemon gel, crispy blossom shards, basil snow, herb oil, lemon zest, and micro herbs.</p></div></li></ol></div></div></details></section>
+      <section class="why"><h2>The part that matters</h2><p>Zucchini is mostly water, which is exactly why it usually turns mushy on a grill — vacuum-compressing it first forces out some of that water and tightens the cell structure, so the flesh holds its bite even after direct binchotan heat. Burning the lemons for the gel rather than just juicing them raw pushes the acidity into bitter, smoky territory that plain citrus can&#x27;t reach, balancing the richer pistachio tarator underneath.</p></section>
+      <section class="gear"><h2>Gear</h2><p>“Shop” links can pay Yes Chef a commission, at no extra cost to you.</p><ul><li><span>Charcoal Grill</span><a href="https://www.amazon.com/dp/B00N65ADP8?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Charcoal Grill" aria-label="Shop for Charcoal Grill">Shop</a></li><li><span>Vacuum Chamber Sealer</span><a href="https://www.amazon.com/dp/B0GL8HP3FS?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Vacuum Chamber Sealer" aria-label="Shop for Vacuum Chamber Sealer">Shop</a></li><li><span>Smoking Gun</span><a href="https://www.amazon.com/dp/B0FPDLG9D5?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Smoking Gun" aria-label="Shop for Smoking Gun">Shop</a></li><li><span>Wood Chips</span><a href="https://www.amazon.com/dp/B0H3WRXXMK?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Wood Chips" aria-label="Shop for Wood Chips">Shop</a></li><li><span>Infrared Thermometer</span><a href="https://thermoworks.sjv.io/ZVOYZQ" target="_blank" rel="noopener sponsored" data-gear="Infrared Thermometer" aria-label="Shop for Infrared Thermometer">Shop</a></li><li><span>Plating Tweezers</span><a href="https://www.amazon.com/dp/B09ZQRLD5V?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Plating Tweezers" aria-label="Shop for Plating Tweezers">Shop</a></li><li><span>Mortar and Pestle</span><a href="https://www.amazon.com/dp/B09RHKTZM3?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Mortar and Pestle" aria-label="Shop for Mortar and Pestle">Shop</a></li><li><span>Plates</span><a href="https://www.amazon.com/dp/B0FTB1L7MF?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Plates" aria-label="Shop for Plates">Shop</a></li></ul></section>
+      <section class="why"><h2>To drink</h2><p><b>Etna Bianco</b> Mineral-driven Sicilian white with volcanic salinity that complements the charred zucchini and pistachio.</p><p><b>Vintage Champagne Blanc de Blancs</b> High acidity and fine mousse elevate the basil, smoke, and citrus components.</p></section>
+      <p class="credit">Inspired by Osteria Francescana (Modena, Italy) and Noma (Copenhagen, Denmark). Inspiring chef: Massimo Bottura &amp; René Redzepi.</p>
+      <a class="pdf" data-placement="pdf_cta" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">Print or save this recipe as a PDF, in the app</a>
 
-    </div>
+      <div class="ad-block">
+        <ins class="adsbygoogle" style="display:block;width:100%;height:50px" data-ad-client="ca-pub-2497070669800198" data-ad-slot="1654935049"></ins>
+      </div>
 
     <a class="house-ad" href="https://nuggget.app/" target="_blank" rel="noopener sponsored">
       <span class="house-ad-text">
@@ -383,86 +272,41 @@
       <span class="house-ad-by">Safe House Studio</span>
     </a>
 
-    <hr class="divider-double">
+      <section class="related" aria-label="Related recipes"><h2 class="section-heading">More Sides</h2><div class="related-grid"><a class="grid-card" href="/recipes/charred-asparagus-wrapped-in-prosciutto-with-brown-butter-sabayon/" data-minutes="85"><span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/charred-asparagus-wrapped-in-prosciutto-with-brown-butter-sabayon.png" alt="" loading="lazy" decoding="async"></span><span class="grid-card-body"><span class="grid-card-name">Charred Asparagus Wrapped in Prosciutto with Brown Butter Sabayon</span><span class="grid-card-when"><b>1.5 hr</b> 5 parts</span><span class="grid-card-desc">A Michelin-style starter featuring fire-charred asparagus wrapped in crisp prosciutto, paired with airy brown butter sabayon, preserved lemon gel, hazelnut soil, and black garlic ash.</span></span></a><a class="grid-card" href="/recipes/compressed-watermelon-feta-mousse-basil-pearls/" data-minutes="120"><span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/compressed_watermelon.png" alt="" loading="lazy" decoding="async"></span><span class="grid-card-body"><span class="grid-card-name">Compressed Watermelon, Feta Mousse &amp; Basil Pearls</span><span class="grid-card-when"><b>2 hr</b> 17 steps</span><span class="grid-card-desc">A refined sweet-savory side dish featuring vacuum-compressed watermelon, airy feta mousse, and modern basil pearls for a vibrant, Michelin-style presentation.</span></span></a><a class="grid-card" href="/recipes/corn-creme-brulee/" data-minutes="345"><span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/corncremebrulee.webp" alt="" loading="lazy" decoding="async"></span><span class="grid-card-body"><span class="grid-card-name">Corn Crème Brûlée</span><span class="grid-card-when"><b>6 hr</b> 13 steps</span><span class="grid-card-desc">A side twist on crème brûlée - with sweet corn that is the perfect side to a steak!.</span></span></a><a class="grid-card" href="/recipes/crispy-glazed-brussels-sprouts-with-whipped-goat-cheese/" data-minutes="75"><span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/crispy-glazed-brussels-sprouts-with-whipped-goat-cheese.webp" alt="" loading="lazy" decoding="async"></span><span class="grid-card-body"><span class="grid-card-name">Crispy Glazed Brussels Sprouts with Whipped Goat Cheese</span><span class="grid-card-when"><b>1 hr</b> 3 parts</span><span class="grid-card-desc">Brussels sprouts roasted until shatteringly crisp with Meat Church Honey Hog, tossed in a sticky honey, bacon and grain mustard glaze, and piled over silky whipped goat cheese.</span></span></a></div><a class="related-all" href="/#cat-sides">See all Sides &rsaquo;</a></section>
 
-    <div class="sub-recipe"><h3>Pistachio Tarator</h3><p>Yield: 1 cup</p><h4>Ingredients:</h4><ul><li>120g – Sicilian pistachios (toasted)</li>
-<li>1 clove – roasted garlic</li>
-<li>40g – Greek yogurt</li>
-<li>15g – tahini</li>
-<li>10ml – lemon juice</li></ul><h4>Steps:</h4><ol><li>Crush pistachios, garlic, and salt using a mortar.</li>
-<li>Blend with yogurt, tahini, lemon juice, and olive oil until silky smooth.</li></ol></div><div class="sub-recipe"><h3>Burnt Lemon Gel</h3><p>Yield: 1 squeeze bottle</p><h4>Ingredients:</h4><ul><li>2 – lemons (charred)</li>
-<li>150ml – water</li>
-<li>25g – sugar</li>
-<li>2g – agar agar</li></ul><h4>Steps:</h4><ol><li>Simmer charred lemon juice with water and sugar.</li>
-<li>Whisk in agar agar, boil briefly, chill until set, then blend smooth.</li></ol></div>
-
-    <section class="related" aria-label="Related recipes"><h2 class="section-heading">More Sides</h2><div class="related-grid"><a class="grid-card" href="/recipes/charred-asparagus-wrapped-in-prosciutto-with-brown-butter-sabayon/"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/charred-asparagus-wrapped-in-prosciutto-with-brown-butter-sabayon.png" alt="Charred Asparagus Wrapped in Prosciutto with Brown Butter Sabayon" loading="lazy" width="320" height="200"><span class="grid-card-body"><span class="grid-card-name">Charred Asparagus Wrapped in Prosciutto with Brown Butter Sabayon</span><span class="grid-card-desc">A Michelin-style starter featuring fire-charred asparagus wrapped in crisp prosciutto, paired with airy brown butter sabayon, preserved lemon gel, hazelnut soil, and black garlic ash.</span></span></a><a class="grid-card" href="/recipes/compressed-watermelon-feta-mousse-basil-pearls/"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/compressed_watermelon.png" alt="Compressed Watermelon, Feta Mousse &amp; Basil Pearls" loading="lazy" width="320" height="200"><span class="grid-card-body"><span class="grid-card-name">Compressed Watermelon, Feta Mousse &amp; Basil Pearls</span><span class="grid-card-desc">A refined sweet-savory side dish featuring vacuum-compressed watermelon, airy feta mousse, and modern basil pearls for a vibrant, Michelin-style presentation.</span></span></a><a class="grid-card" href="/recipes/corn-creme-brulee/"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/corncremebrulee.webp" alt="Corn Crème Brûlée" loading="lazy" width="320" height="200"><span class="grid-card-body"><span class="grid-card-name">Corn Crème Brûlée</span><span class="grid-card-desc">A side twist on crème brûlée - with sweet corn that is the perfect side to a steak!.</span></span></a><a class="grid-card" href="/recipes/crispy-glazed-brussels-sprouts-with-whipped-goat-cheese/"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/crispy-glazed-brussels-sprouts-with-whipped-goat-cheese.webp" alt="Crispy Glazed Brussels Sprouts with Whipped Goat Cheese" loading="lazy" width="320" height="200"><span class="grid-card-body"><span class="grid-card-name">Crispy Glazed Brussels Sprouts with Whipped Goat Cheese</span><span class="grid-card-desc">Brussels sprouts roasted until shatteringly crisp with Meat Church Honey Hog, tossed in a sticky honey, bacon and grain mustard glaze, and piled over silky whipped goat cheese.</span></span></a></div><a class="related-all" href="/#cat-sides">See all Sides &rsaquo;</a></section>
-
-    <details>
-      <summary>More Info</summary>
-      <p class="disclaimer-text">Disclaimer: The information and recipes provided within this application are intended for general informational and personal use only. Yes Chef makes no guarantees regarding accuracy, ingredient safety, or cooking outcomes. Users are responsible for checking allergen information, food safety temperatures, and proper handling of all ingredients. By using this app, you acknowledge that Yes Chef and its contributors are not liable for any adverse reactions, injuries, or results that may occur.</p>
-    </details>
-  </article>
- 
-  <footer>
-    <nav class="footer-nav">
-      <a href="https://instagram.com/yeschefbychris/" target="_blank" rel="noopener" class="footer-link">
-        <img src="/icons/instagram.png" alt="Instagram"><span>IG</span>
-      </a>
-      <a href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener" class="footer-link">
-        <img src="/icons/applelogosmall.png" alt="App Store"><span>App</span>
-      </a>
-    </nav>
-    <div class="footer-text-links">
-      <a href="/legal/privacy.html" class="footer-text-link">Privacy Policy</a>
-      <a href="/legal/terms.html" class="footer-text-link">Terms of Use</a>
-      <a href="/about.html" class="footer-text-link">About &amp; Contact</a>
+      <details class="more">
+        <summary>More info</summary>
+        <p>Disclaimer: The information and recipes provided within this application are intended for general informational and personal use only. Yes Chef makes no guarantees regarding accuracy, ingredient safety, or cooking outcomes. Users are responsible for checking allergen information, food safety temperatures, and proper handling of all ingredients. By using this app, you acknowledge that Yes Chef and its contributors are not liable for any adverse reactions, injuries, or results that may occur.</p>
+      </details>
+      <footer>
+        <a href="https://instagram.com/yeschefbychris/" target="_blank" rel="noopener">Instagram</a>
+        <a data-placement="footer" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">App Store</a>
+        <a href="/legal/privacy.html">Privacy policy</a>
+        <a href="/legal/terms.html">Terms of use</a>
+        <a href="/about.html">About and contact</a>
+      </footer>
     </div>
-  </footer>
- 
-  <!-- Initialize each ad unit individually -->
-  <script>
-    window.addEventListener("load", function () {
-      var ads = document.querySelectorAll(".adsbygoogle");
-      ads.forEach(function(ad) {
-        try {
-          (adsbygoogle = window.adsbygoogle || []).push({});
-        } catch (e) {
-          console.warn("AdSense push failed:", e);
-        }
-      });
-    });
-  </script>
+  </article>
+  </main>
+  <div class="low" id="low" hidden><button type="button" class="start" data-cook="sticky" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>Start Cook Mode<small>Try the first steps right here</small></span></button></div>
+</div>
 
-  <!-- Share button -->
-  <script>
-    function showToast(msg) {
-      var toast = document.getElementById('site-toast');
-      if (!toast) {
-        toast = document.createElement('div');
-        toast.id = 'site-toast';
-        toast.className = 'toast';
-        document.body.appendChild(toast);
-      }
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(toast._hideTimer);
-      toast._hideTimer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
-    }
-
-    function shareRecipe() {
-      var url = window.location.href;
-      var title = document.querySelector('.header-title').textContent.trim();
-
-      if (navigator.share) {
-        navigator.share({ title: title, text: title, url: url }).catch(function () {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(function () {
-          showToast('Link copied!');
-        }).catch(function () {});
-      }
-    }
-  </script>
- 
+<!-- Cook Mode. pass.js fills in the step; the hand-over to the app is here so its link gets tagged like the others. -->
+<div class="ck" id="ck" role="dialog" aria-modal="true" aria-label="Cook Mode" hidden>
+  <div class="ctop"><button type="button" data-act="close" aria-label="Close Cook Mode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><b>Charred Zucchini Verde Royale with Pistachio Tarator &amp; Burnt Lemon Gel</b><button type="button" data-act="say" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4ZM17 9a4 4 0 0 1 0 6M19.500 6.500a8 8 0 0 1 0 11"/></svg><span>Read aloud</span></button></div>
+  <div class="seg" id="ck-seg" role="img"></div>
+  <div class="tray" id="ck-tray"></div>
+  <div class="main">
+    <div class="hang" id="ck-hang"><div class="under" id="ck-under"></div><div class="paper" id="ck-paper" tabindex="0"></div></div>
+    <div class="gate" id="ck-gate" hidden>
+      <h2 tabindex="-1">You’ve got the hang of it.</h2>
+      <p>That’s Cook Mode. In the app it reads each step aloud, listens for “next” and keeps every timer.</p>
+      <a class="go" data-placement="cook_gate" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">Finish it in the app, first cook free</a>
+      <button type="button" data-act="close">Keep reading here</button>
+      <small>The recipes stay free. After your first cook, Cook Mode is a one-time unlock.</small>
+    </div>
+  </div>
+  <div class="ft" id="ck-ft"><button type="button" data-act="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" data-act="next">Next</button></div>
+</div>
 </body>
 </html>

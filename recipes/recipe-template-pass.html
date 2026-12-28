@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="{{IMAGE_URL}}">
   <link rel="icon" type="image/png" href="/assets/Photos/YesChefLogo-square.png">
   <link rel="apple-touch-icon" href="/assets/Photos/YesChefLogo-square.png">
-  <link rel="preload" as="image" href="{{CUT}}-960.webp" imagesrcset="{{CUT}}-560.webp 560w, {{CUT}}-960.webp 960w" imagesizes="(min-width:900px) 48vw, 92vw">
+  <link rel="preload" as="image" href="{{IMAGE_URL}}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@
 <div id="page">
   <header class="hd w">
     <a href="/" aria-label="All recipes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a>
-    <a href="/" class="brand">Yes Chef!</a>
+    <a href="/" class="brand"><span class="logo"><img src="/assets/pass/logo.webp" alt="Yes Chef!" width="206" height="240"></span></a>
     <button type="button" id="share" aria-label="Share recipe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v6h14v-6"/></svg></button>
     <a class="get" data-placement="header" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">Get the app</a>
   </header>
@@ -52,8 +52,8 @@
   <main>
   <article class="recipe{{PDF_GATE_CLASS}}" data-recipe="{{NAME}}" data-free="{{FREE_STEPS}}">
     <div class="w rh"><div class="in">
-      <img class="cut" src="{{CUT}}-960.webp" srcset="{{CUT}}-560.webp 560w, {{CUT}}-960.webp 960w" sizes="(min-width:900px) 48vw, 92vw" width="960" height="960" alt="{{NAME}}" fetchpriority="high">
-      <h1 class="bubble" style="--f:{{FACTOR}}">{{NAME_LINES}}{{NAME_REST_HTML}}</h1>
+      {{PHOTO_HTML}}
+      {{BUBBLE_HTML}}
       <div class="tx">
         <p class="when">{{WHEN_HTML}}</p>
         <p class="d">{{DESCRIPTION}}</p>

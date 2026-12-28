@@ -128,21 +128,16 @@ CATEGORY_LABELS = {
     'Main': 'Main Courses', 'Starter': 'Starters', 'Cocktail': 'Cocktails',
     'Sides': 'Sides', 'Brunch': 'Brunch', 'Dessert': 'Desserts', 'Bread': 'Breads',
 }
-GRID_START = '<!-- RECIPE_GRID_START -->'
-GRID_END   = '<!-- RECIPE_GRID_END -->'
-
 def cat_id(cat: str) -> str:
     return 'cat-' + to_slug(cat)
 
 def card_html(r: dict, css_class: str = 'grid-card') -> str:
-    img = (
-        f'<img src="{h(r["image"])}" alt="{h(r["name"])}" loading="lazy" width="320" height="200">'
-        if r['image'] else '<div class="grid-card-noimg"></div>'
-    )
+    img = pass_page.photo_html(r['image'], '', r['slug'])  # the name is right below it
     desc = f'<span class="grid-card-desc">{h(r["desc"])}</span>' if r['desc'] else ''
     return (
-        f'<a class="{css_class}" href="/recipes/{r["slug"]}/">{img}'
-        f'<span class="grid-card-body"><span class="grid-card-name">{h(r["name"])}</span>{desc}</span></a>'
+        f'<a class="{css_class}" href="/recipes/{r["slug"]}/" data-minutes="{r["minutes"] or ""}">{img}'
+        f'<span class="grid-card-body"><span class="grid-card-name">{h(r["name"])}</span>'
+        f'<span class="grid-card-when">{r["when"]}</span>{desc}</span></a>'
     )
 
 CARDS = []
@@ -156,6 +151,8 @@ for _r in recipes:
         'category': _r.get('category', ''),
         'restaurant': extract_restaurant(_r.get('source', '')),
         'chef': _r.get('chef', '').strip(),
+        'minutes': _r.get('total_minutes'),
+        'when': pass_page.short_when(_r),
     })
 CARDS.sort(key=lambda c: c['name'].lower())
 
@@ -163,7 +160,7 @@ def build_grid_html() -> str:
     cats = CATEGORY_ORDER + sorted({c['category'] for c in CARDS if c['category'] and c['category'] not in CATEGORY_ORDER})
     parts = [
         '<section class="all-recipes" id="all-recipes" aria-label="All recipes">',
-        '<h2 class="all-recipes-title">All Recipes</h2>',
+        '<h2 class="all-recipes-title">All recipes</h2>',
         '<p class="all-recipes-intro">Every dish on Yes Chef! is a restaurant-inspired recipe rewritten for the home cook, '
         'with full ingredient lists, step-by-step method and technique notes. Browse by category below.</p>',
     ]
@@ -172,8 +169,9 @@ def build_grid_html() -> str:
         if not group:
             continue
         label = CATEGORY_LABELS.get(cat, cat)
-        parts.append(f'<h3 class="grid-cat-heading" id="{cat_id(cat)}">{h(label)} <span class="grid-cat-count">({len(group)})</span></h3>')
-        parts.append('<div class="recipe-grid">' + ''.join(card_html(c) for c in group) + '</div>')
+        parts.append(f'<section class="cat" data-category="{h(cat)}">'
+                     f'<h3 class="grid-cat-heading" id="{cat_id(cat)}">{h(label)} <span class="grid-cat-count">{len(group)}</span></h3>')
+        parts.append('<div class="recipe-grid">' + ''.join(card_html(c) for c in group) + '</div></section>')
     parts.append('</section>')
     return '\n'.join(parts)
 
@@ -417,10 +415,10 @@ for r in recipes:
     page = page.replace('{{RELATED_HTML}}',    build_related_html(CARD_BY_SLUG[slug]))
     page = page.replace('{{PDF_GATE_CLASS}}',  PDF_GATE_CLASS)
 
-    # Recipes listed in pass.json get the new page once it is switched on there.
+    # The new page, unless it is switched off in pass.json.
     if pass_page.uses_pass_page(slug):
         page = pass_page.render(r, slug, seo_title, seo_description,
-                                build_related_html(CARD_BY_SLUG[slug]), PDF_GATE_CLASS)
+                                build_related_html(CARD_BY_SLUG[slug]), PDF_GATE_CLASS, restaurant)
 
     out_dir  = os.path.join(OUTPUT_DIR, slug)
     out_file = os.path.join(out_dir, 'index.html')
@@ -472,20 +470,43 @@ for r in recipes:
     redirects += 1
 print(f"✓ {redirects} old recipe URLs redirect to their new URLs")
 
-# ── Render the recipe grid into the homepage's static HTML ────────────────────
+# ── Render the recipes into the homepage's static HTML ────────────────────────
+# The dishes at the top, and the menu shown until someone asks for another one.
+# A recipe that is renamed or removed is skipped, so neither list can break the build.
+HOME_DISHES = ['corn-creme-brulee', 'pinwheel-lasagna', 'beef-wellington', 'miso-chocolate-tuile-with-caramelized-cocoa-nibs']
+HOME_MENU = [
+    ('To drink', 'Cocktail', 'caramelized-fig-manhattan'),
+    ('To start', 'Starter', 'burrata-sphere-with-basil-oil-tomato-water-snow'),
+    ('Main', 'Main', 'beef-wellington'),
+    ('On the side', 'Sides', 'corn-creme-brulee'),
+    ('Dessert', 'Dessert', 'brown-butter-sable-with-tonka-bean-ganache'),
+]
+RECIPE_BY_SLUG = {_r.get('slug') or to_slug(_r.get('name', 'Untitled')): _r for _r in recipes}
+
+def build_home_parts() -> dict:
+    dishes = [(s, RECIPE_BY_SLUG[s]) for s in HOME_DISHES if s in RECIPE_BY_SLUG]
+    menu   = [(label, cat, s, RECIPE_BY_SLUG[s]) for label, cat, s in HOME_MENU if s in RECIPE_BY_SLUG]
+    return {
+        'HOME_HERO':   pass_page.hero_html(dishes),
+        'HOME_COUNT':  f'<h2 id="count">{len(CARDS)} recipes to choose from</h2>',
+        'HOME_MENU':   pass_page.menu_html(menu),
+        'RECIPE_GRID': build_grid_html(),
+    }
+
 index_path = os.path.join(OUTPUT_DIR, '..', 'index.html')
 if os.path.exists(index_path):
     with open(index_path, encoding='utf-8') as f:
         index_src = f.read()
-    pat = re.compile(re.escape(GRID_START) + r'.*?' + re.escape(GRID_END), re.S)
-    if pat.search(index_src):
-        new_block = f"{GRID_START}\n{build_grid_html()}\n{GRID_END}"
-        index_src = pat.sub(lambda m: new_block, index_src, count=1)
-        with open(index_path, 'w', encoding='utf-8') as f:
-            f.write(index_src)
-        print(f"✓ homepage recipe grid rendered ({len(CARDS)} recipes) → {index_path}")
-    else:
-        print("! index.html has no RECIPE_GRID markers — grid not rendered")
+    for part, part_html in build_home_parts().items():
+        start, end = f'<!-- {part}_START -->', f'<!-- {part}_END -->'
+        pat = re.compile(re.escape(start) + r'.*?' + re.escape(end), re.S)
+        if pat.search(index_src):
+            index_src = pat.sub(lambda m: f'{start}\n{part_html}\n{end}', index_src, count=1)
+        else:
+            print(f"! index.html has no {part} markers — not rendered")
+    with open(index_path, 'w', encoding='utf-8') as f:
+        f.write(index_src)
+    print(f"✓ homepage rendered ({len(CARDS)} recipes) → {index_path}")
 
 # ── Regenerate sitemap.xml so it never drifts out of sync with the site ───────
 # (previously a hand-maintained file that silently fell behind as recipes

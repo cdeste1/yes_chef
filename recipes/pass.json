@@ -1,17 +1,11 @@
 {
   "_readme": [
-    "Recipes that use the new 'on the pass' page instead of recipe-template.html.",
-    "enabled: false keeps every page exactly as it is today. Set it to true once the app update is live on the App Store.",
-    "minutes: start to finish, shown under the recipe name. Only used when the recipe has no total_minutes of its own, which is set in the portal. With no time at all, the page shows the number of steps.",
-    "minutes_checked: set to true once a person has confirmed the time. Only then is it sent to Google as the recipe's total time.",
-    "cutout: the dish without its background, as /assets/pass/<cutout>-560.webp and -960.webp, on a square canvas."
+    "Settings for the new look ('on the pass') of the recipe pages.",
+    "enabled: false puts every recipe page back to recipe-template.html. The home page keeps the new look.",
+    "photo_position: only for a photo whose dish is off center in its bubble, for example \"beef-wellington\": \"30% 50%\".",
+    "minutes_checked: recipes whose total time a person has confirmed. Only those times are sent to Google. The time itself is set in the portal."
   ],
   "enabled": true,
-  "recipes": {
-    "corn-creme-brulee": {
-      "minutes": 345,
-      "minutes_checked": false,
-      "cutout": "corn-creme-brulee"
-    }
-  }
+  "photo_position": {},
+  "minutes_checked": []
 }

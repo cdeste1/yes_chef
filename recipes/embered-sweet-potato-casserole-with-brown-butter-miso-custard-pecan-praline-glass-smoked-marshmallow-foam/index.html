@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f58220">
 
   <!-- PostHog analytics -->
   <script>
@@ -27,133 +28,14 @@
   <meta name="twitter:image" content="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam.png">
   <link rel="icon" type="image/png" href="/assets/Photos/YesChefLogo-square.png">
   <link rel="apple-touch-icon" href="/assets/Photos/YesChefLogo-square.png">
+  <link rel="preload" as="image" href="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
- 
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/pass/pass.css">
+
   <!-- AdSense script — load once, in <head> -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2497070669800198" crossorigin="anonymous"></script>
- 
-  <style>
-    :root{--black:#000;--dark-card:#111;--dark-wine:#2b2b2b;--dark-wine-deep:#1a1a1a;--border:rgba(255,255,255,0.08);--orange:#F58220;--white:#fff;--white-dim:rgba(255,255,255,0.6);--radius:12px;--font-display:'Playfair Display',serif;--font-body:'DM Sans',sans-serif}
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    body{background:var(--black);color:var(--white);font-family:var(--font-body);font-weight:300;min-height:100vh;overflow-x:hidden}
-    header{position:sticky;top:0;z-index:1000;background:rgba(0,0,0,0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
-    .header-left{display:flex;align-items:center;gap:14px}
-    .back-btn{display:flex;align-items:center;background:none;border:none;cursor:pointer;color:var(--white);padding:4px;opacity:.8;transition:opacity .2s;text-decoration:none}
-    .back-btn:hover{opacity:1}
-    .back-btn svg{width:22px;height:22px}
-    .header-left{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
-    .header-title{font-size:16px;font-weight:500;line-height:1.2;white-space:normal;overflow:visible;max-width:none}
-    .header-right{display:flex;align-items:center;gap:14px;flex-shrink:0}
-    .share-btn{display:flex;align-items:center;background:none;border:none;cursor:pointer;color:var(--white);padding:4px;opacity:.8;transition:opacity .2s}
-    .share-btn:hover{opacity:1}
-    .share-btn svg{width:22px;height:22px}
-    .header-logo-link img{width:40px;height:40px;object-fit:contain;display:block}
-    .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(20,20,20,.95);color:var(--white);padding:10px 18px;border-radius:24px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:2000;border:1px solid var(--border)}
-    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-    .recipe-wrap{max-width:720px;margin:0 auto;padding:0 16px 160px}
-    .recipe-hero-img{width:100%;max-height:320px;object-fit:cover;border-radius:var(--radius);display:block;margin:20px 0 16px}
-    .recipe-meta{font-size:14px;font-style:italic;color:var(--white-dim);line-height:1.6;margin-bottom:12px}
-    .recipe-source{font-size:16px;font-style:italic;line-height:1.65;margin-bottom:10px}
-    .recipe-chef{font-size:16px;font-style:italic;line-height:1.65;margin-bottom:10px}
-    .recipe-description{font-size:16px;line-height:1.65;margin-bottom:10px}
-    .recipe-headnote{font-size:15px;line-height:1.7;color:var(--white-dim);margin-bottom:14px;font-family:var(--font-display);font-style:italic}
-    .divider{border:none;border-top:1px solid var(--border);margin:18px 0}
-    .recipe-yield{font-size:15px;margin-bottom:20px}
-    .divider{border:none;border-top:1px solid var(--border);margin:10px 0}
-    .section-heading{font-size:18px;font-weight:700;margin-bottom:10px}
-    .ing-list{list-style:none;margin-bottom:4px}
-    .ing-list li{font-size:15px;line-height:1.5;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
-    .ing-list li::before{content:'• ';color:var(--white-dim)}
-    .steps-list{list-style:none}
-    .steps-list li{font-size:15px;line-height:1.65;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;gap:12px}
-    .step-num{flex-shrink:0;color:var(--orange);font-weight:500;min-width:22px}
-    .divider-double{border:none;height:6px;margin:10px 0;background:repeating-linear-gradient(to bottom,var(--border),var(--border) 1px,transparent 1px,transparent 4px,var(--border) 4px,var(--border) 5px)}
-    .tools-list{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin-bottom:4px}
-    .tool-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:20px;font-size:14px;border:1px solid var(--border);color:var(--white)}
-    .tool-chip.has-link{background:rgba(245,130,32,0.12);border-color:rgba(245,130,32,0.6);color:var(--orange);font-weight:600;text-decoration:none}
-    .tool-chip svg{width:15px;height:15px;flex-shrink:0}
-    .affiliate-link{color:var(--orange);font-weight:500;text-decoration:underline;margin-left:8px}
-    .affiliate-disclosure{font-size:12px;font-style:italic;color:rgba(255,255,255,.3);text-align:center;margin:14px 0;line-height:1.4}
-    .sommelier-block{background:linear-gradient(135deg,var(--dark-wine),var(--dark-wine-deep));border-radius:var(--radius);padding:18px;margin:18px 0;box-shadow:0 3px 12px rgba(0,0,0,.6)}
-    .sommelier-header{display:flex;align-items:center;gap:8px;margin-bottom:14px}
-    .sommelier-title{font-size:17px;font-weight:700}
-    .wine-item{margin-bottom:10px}
-    .wine-name{font-size:15px;font-weight:600;margin-bottom:3px}
-    .wine-name::before{content:'• '}
-    .wine-notes{font-size:13px;color:rgba(255,255,255,.75);padding-left:14px;line-height:1.4}
-    .sub-recipe{margin-bottom:24px}
-    .sub-recipe-name{font-size:16px;font-weight:700;margin-bottom:4px}
-    .sub-recipe-yield{font-size:13px;font-style:italic;color:var(--white-dim);margin-bottom:8px}
-    .sub-label{font-size:14px;font-weight:600;color:var(--white-dim);margin:10px 0 4px}
-    details{margin-top:24px}
-    summary{font-size:14px;color:rgba(255,255,255,.4);cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;user-select:none}
-    summary::-webkit-details-marker{display:none}
-    summary::after{content:'›';font-size:16px;transition:transform .2s}
-    details[open] summary::after{transform:rotate(90deg)}
-    .disclaimer-text{font-size:12px;color:rgba(255,255,255,.35);line-height:1.5;margin-top:10px}
-    footer{position:fixed;bottom:0;left:0;right:0;z-index:900}
-    .footer-nav{background:rgba(20,20,20,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.1);box-shadow:0 -4px 15px rgba(0,0,0,.2);display:flex;justify-content:center;align-items:center;gap:40px;padding:10px 20px}
-    .footer-link{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:rgba(255,255,255,.7);font-size:10px;font-family:var(--font-body);transition:color .2s,transform .15s}
-    .footer-link:hover{color:var(--white);transform:translateY(-2px)}
-    .footer-link img{width:22px;height:22px;filter:invert(1);object-fit:contain}
-    .footer-text-links{background:rgba(10,10,10,.88);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.05);display:flex;justify-content:center;gap:24px;padding:7px 20px}
-    .footer-text-link{color:rgba(255,255,255,.3);font-size:10px;font-family:var(--font-body);text-decoration:none;transition:color .2s}
-    .footer-text-link:hover{color:rgba(255,255,255,.7)}
- 
-    /* ── AD BLOCK ── */
-    .ad-block{margin:20px 0;min-height:60px;display:flex;align-items:center;justify-content:center}
-    .adsbygoogle{display:block}
-
-    /* ── APP CTA (mid-page) ── */
-    .app-cta{display:flex;align-items:center;gap:14px;margin:22px 0;padding:16px;background:linear-gradient(135deg,var(--orange),#c9650f);border-radius:var(--radius);text-decoration:none;color:var(--white);box-shadow:0 4px 16px rgba(245,130,32,.28);transition:transform .15s}
-    .app-cta:hover{transform:translateY(-2px)}
-    .app-cta-icon{width:44px;height:44px;border-radius:10px;object-fit:contain;flex-shrink:0;background:rgba(255,255,255,.15)}
-    .app-cta-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-    .app-cta-title{font-size:15px;font-weight:700;line-height:1.3}
-    .app-cta-sub{font-size:12px;color:rgba(255,255,255,.85)}
-    .app-cta-arrow{font-size:20px;flex-shrink:0;opacity:.85}
-
-    /* ── HOUSE AD (Nuggget) ── */
-    .house-ad{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0;height:78px;padding:0 16px;background:#6fb3ec;border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s}
-    .house-ad:hover{transform:translateY(-1px)}
-    .house-ad-text{display:flex;flex-direction:column;gap:6px;min-width:0}
-    .house-ad-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:30px;line-height:1;letter-spacing:-1px;color:#fffbf5;transform:rotate(-3deg);transform-origin:left center;-webkit-text-stroke:5px #0b3552;paint-order:stroke fill;text-shadow:3px 3px 0 #e5484d,6px 6px 0 #0b3552}
-    .house-ad-sub{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;color:#0b3552;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .house-ad-by{position:absolute;left:16px;bottom:3px;font-size:8px;font-weight:700;color:#325a7b}
-    .house-ad-cta{position:relative;flex-shrink:0;width:104px;height:34px;margin-bottom:11px;align-self:flex-end}
-    .house-ad-btn{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:#f5a623;border:2px solid #0b3552;border-radius:9px;box-shadow:0 3px 0 #0b3552;font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;color:#0b3552}
-    .house-ad-pop{position:absolute;left:0;right:0;bottom:100%;height:44px;overflow:hidden;pointer-events:none}
-    .house-ad-pop img{position:absolute;top:44px;width:38px;height:38px;animation:ha-pop 4.8s ease-in-out infinite}
-    .house-ad-pop img:nth-child(1){left:2px}
-    .house-ad-pop img:nth-child(2){left:33px;animation-delay:1.6s}
-    .house-ad-pop img:nth-child(3){left:64px;animation-delay:3.2s}
-    @keyframes ha-pop{0%,34%,100%{transform:translateY(0)}17%{transform:translateY(-30px)}}
-    @media (prefers-reduced-motion:reduce){.house-ad-pop img{animation:none}.house-ad-pop img:nth-child(2){transform:translateY(-26px)}}
-    @media (max-width:420px){.house-ad-title{font-size:25px}.house-ad-cta{width:92px}.house-ad-pop img:nth-child(2){left:27px}.house-ad-pop img:nth-child(3){left:56px}}
- 
-    /* Light friction against casual copy-paste of the recipe body. Not a
-       security boundary (JSON-LD, view-source and screenshots still work) —
-       the app's paid Copy/PDF export is the supported way to take a recipe. */
-    .pdf-gate .ing-list,.pdf-gate .steps-list,.pdf-gate .sub-recipe{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-
-    /* ── RELATED RECIPES ── */
-    .related{margin:28px 0 8px}
-    .related-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
-    .related-all{display:inline-block;color:var(--orange);font-size:14px;font-weight:500;text-decoration:none}
-    .related-all:hover{text-decoration:underline}
-    .grid-card{display:flex;flex-direction:column;background:var(--dark-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:var(--white);transition:transform .2s,border-color .2s}
-    .grid-card:hover{transform:translateY(-3px);border-color:var(--orange)}
-    .grid-card img{width:100%;height:130px;object-fit:cover;display:block}
-    .grid-card-noimg{width:100%;height:130px;background:#1a1a1a}
-    .grid-card-body{display:flex;flex-direction:column;gap:4px;padding:10px}
-    .grid-card-name{font-size:14px;font-weight:500;line-height:1.3}
-    .grid-card-desc{font-size:12px;font-style:italic;color:var(--white-dim);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-    @media(min-width:600px){.related-grid{grid-template-columns:repeat(4,1fr)}}
-    @media(min-width:600px){.recipe-hero-img{max-height:400px}.header-title{max-width:360px}}
-    @media(min-width:900px){header{padding:12px 40px}.recipe-wrap{padding:0 24px 160px}}
-  </style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -162,8 +44,9 @@
   "description": "A Michelin-level reinterpretation of sweet potato casserole featuring silky sweet potato custard enriched with brown butter and white miso, ember-roasted sweet potato cubes, smoked marshmallow espuma, pecan praline glass, and maple-miso caramel.",
   "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/",
   "author": {
-    "@type": "Person",
-    "name": "Grant Achatz & Francis Mallmann Inspired"
+    "@type": "Organization",
+    "name": "Yes Chef!",
+    "url": "https://tryyeschef.app"
   },
   "publisher": {
     "@type": "Organization",
@@ -174,146 +57,325 @@
   "keywords": "sweet potato casserole, Michelin side dish, modernist cuisine, smoked marshmallow foam, pecan praline, fine dining vegetable",
   "recipeYield": "Serves 6",
   "recipeIngredient": [
+    "4 large Garnet sweet potatoes",
+    "120g Cultured butter",
+    "90ml Heavy cream",
+    "2 tbsp White miso",
+    "60ml Dark maple syrup",
+    "3 Egg yolks",
+    "1 tsp Smoked Maldon salt",
+    "1/2 tsp Ground cinnamon",
+    "1/4 tsp Ground mace",
+    "1 tsp Vanilla bean paste",
+    "2 Sweet potatoes",
+    "2 tbsp Duck fat",
+    "2 sprigs Fresh thyme",
+    "to taste Smoked sea salt",
+    "100g Granulated sugar",
+    "60g Brown butter",
+    "40ml Heavy cream",
+    "1 tbsp White miso",
+    "1 tsp Bourbon",
+    "150ml Whole milk",
+    "100ml Heavy cream",
+    "6 Marshmallows",
+    "1 Gelatin sheet",
+    "pinch Salt",
+    "150g Sugar",
+    "50g Glucose syrup",
+    "80g Toasted pecans",
+    "pinch Flaky sea salt",
+    "1 Green apple",
+    "50ml Apple cider vinegar",
+    "30ml Water",
+    "1 tbsp Sugar",
     "Sweet Potato Custard Base (see sub-recipe)",
     "Ember-Roasted Sweet Potato Cubes (see sub-recipe)",
     "Brown Butter Miso Caramel (see sub-recipe)",
     "Smoked Marshmallow Foam (see sub-recipe)",
     "Pecan Praline Glass (see sub-recipe)",
     "Pickled Apple Pearls (see sub-recipe)",
-    "for garnish – Micro thyme",
-    "to finish – Smoked flaky sea salt"
+    "for garnish Micro thyme",
+    "to finish Smoked flaky sea salt"
   ],
   "recipeInstructions": [
     {
-      "@type": "HowToStep",
-      "text": "Prepare the sweet potato custard base."
+      "@type": "HowToSection",
+      "name": "Sweet Potato Custard Base",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Vacuum seal sweet potatoes with butter and maple syrup.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s1-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Cook sous vide at 185°F (85°C) for 2½ hours.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s1-2"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Roast at 450°F (232°C) until skins blister and sugars caramelize.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s1-3"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Scoop flesh and blend with cream, miso, egg yolks, spices, vanilla, and salt until ultra-smooth.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s1-4"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Finish with browned cultured butter and reserve warm.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s1-5"
+        }
+      ]
     },
     {
-      "@type": "HowToStep",
-      "text": "Spread the custard into a buttered ceramic casserole vessel and bake at 325°F (163°C) for 22–28 minutes until just set."
+      "@type": "HowToSection",
+      "name": "Ember-Roasted Sweet Potato Cubes",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Cut sweet potatoes into uniform cubes.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s2-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Cook gently in duck fat until tender.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s2-2"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Char over binchotan charcoal on a Konro grill until lightly blistered.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s2-3"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Season with smoked salt and thyme.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s2-4"
+        }
+      ]
     },
     {
-      "@type": "HowToStep",
-      "text": "Prepare the ember-roasted sweet potato cubes."
+      "@type": "HowToSection",
+      "name": "Brown Butter Miso Caramel",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Cook sugar into a dark amber caramel.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s3-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Carefully whisk in warm cream.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s3-2"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Add brown butter, miso, and bourbon.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s3-3"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Reduce until glossy and smooth.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s3-4"
+        }
+      ]
     },
     {
-      "@type": "HowToStep",
-      "text": "Prepare the brown butter miso caramel."
+      "@type": "HowToSection",
+      "name": "Smoked Marshmallow Foam",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Bloom gelatin in cold water.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s4-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Heat milk and cream gently and melt marshmallows into mixture.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s4-2"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Blend smooth with gelatin and strain through a chinois.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s4-3"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Transfer to ISI siphon and charge with 2 N2O cartridges.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s4-4"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Cold smoke with a smoking gun for 45 seconds before serving.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s4-5"
+        }
+      ]
     },
     {
-      "@type": "HowToStep",
-      "text": "Prepare the smoked marshmallow foam."
+      "@type": "HowToSection",
+      "name": "Pecan Praline Glass",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Cook sugar and glucose to deep amber.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s5-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Fold in crushed toasted pecans and salt.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s5-2"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Spread thinly on silicone mat and cool completely.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s5-3"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Shatter into dramatic shards before plating.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s5-4"
+        }
+      ]
     },
     {
-      "@type": "HowToStep",
-      "text": "Prepare the pecan praline glass."
+      "@type": "HowToSection",
+      "name": "Pickled Apple Pearls",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Dice apple into tiny pearls using a melon baller or precision cutter.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s6-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Combine vinegar, water, and sugar.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s6-2"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Quick-pickle apples for 20 minutes before serving.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s6-3"
+        }
+      ]
     },
     {
-      "@type": "HowToStep",
-      "text": "Prepare the pickled apple pearls."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Top the warm casserole with ember-roasted sweet potato cubes."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Pipe smoked marshmallow foam asymmetrically across the casserole."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Drizzle brown butter miso caramel around and over the casserole."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Insert pecan praline glass vertically for height and texture."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Finish with apple pearls, micro thyme, and smoked flaky sea salt."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Cover under a smoke cloche and unveil tableside for dramatic presentation."
+      "@type": "HowToSection",
+      "name": "Put it together",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Prepare the sweet potato custard base.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s7-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Spread the custard into a buttered ceramic casserole vessel and bake at 325°F (163°C) for 22–28 minutes until just set.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s7-2"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Prepare the ember-roasted sweet potato cubes.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s7-3"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Prepare the brown butter miso caramel.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s7-4"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Prepare the smoked marshmallow foam.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s7-5"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Prepare the pecan praline glass.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s7-6"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Prepare the pickled apple pearls.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s7-7"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Top the warm casserole with ember-roasted sweet potato cubes.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s7-8"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Pipe smoked marshmallow foam asymmetrically across the casserole.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s7-9"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Drizzle brown butter miso caramel around and over the casserole.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s7-10"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Insert pecan praline glass vertically for height and texture.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s7-11"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Finish with apple pearls, micro thyme, and smoked flaky sea salt.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s7-12"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Cover under a smoke cloche and unveil tableside for dramatic presentation.",
+          "url": "https://tryyeschef.app/recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam/#s7-13"
+        }
+      ]
     }
   ],
   "image": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam.png",
-  "creditText": "Inspired by modernist live-fire cuisine and progressive vegetable cookery",
   "isBasedOn": {
     "@type": "CreativeWork",
     "name": "Inspired by modernist live"
-  }
+  },
+  "creditText": "Inspired by modernist live-fire cuisine and progressive vegetable cookery. Inspiring chef: Grant Achatz & Francis Mallmann Inspired"
 }
 </script>
   <script src="/assets/js/appstore-track.js" defer></script>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+  <script src="/assets/pass/pass.js" defer></script>
 </head>
 <body>
-  <header>
-    <div class="header-left">
-      <a href="/" class="back-btn" aria-label="Back to home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      </a>
-      <span class="header-title">Embered Sweet Potato Casserole with Brown Butter Miso Custard, Pecan Praline Glass &amp; Smoked Marshmallow Foam</span>
-    </div>
-    <div class="header-right">
-      <button type="button" class="share-btn" aria-label="Share recipe" onclick="shareRecipe()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-      </button>
-      <a href="/" class="header-logo-link" aria-label="YesChef home">
-        <img src="/assets/Photos/YesChefLogo.png" alt="YesChef">
-      </a>
-    </div>
+<div id="page">
+  <header class="hd w">
+    <a href="/" aria-label="All recipes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a>
+    <a href="/" class="brand"><span class="logo"><img src="/assets/pass/logo.webp" alt="Yes Chef!" width="206" height="240"></span></a>
+    <button type="button" id="share" aria-label="Share recipe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v6h14v-6"/></svg></button>
+    <a class="get" data-placement="header" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">Get the app</a>
   </header>
- 
-  <article class="recipe-wrap pdf-gate" itemscope itemtype="https://schema.org/Recipe">
-    <meta itemprop="name" content="Embered Sweet Potato Casserole with Brown Butter Miso Custard, Pecan Praline Glass &amp; Smoked Marshmallow Foam">
-    <img class="recipe-hero-img" src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam.png" alt="Embered Sweet Potato Casserole with Brown Butter Miso Custard, Pecan Praline Glass &amp; Smoked Marshmallow Foam" itemprop="image" loading="eager">
-    <div class="recipe-meta">Source: Inspired by modernist live-fire cuisine and progressive vegetable cookery<br>Inspiring Chef: Grant Achatz &amp; Francis Mallmann Inspired</div>
-    <p class="recipe-description" itemprop="description">A Michelin-level reinterpretation of sweet potato casserole featuring silky sweet potato custard enriched with brown butter and white miso, ember-roasted sweet potato cubes, smoked marshmallow espuma, pecan praline glass, and maple-miso caramel.</p>
-    <p class="recipe-headnote">This is the Thanksgiving sweet potato casserole taken apart and rebuilt piece by piece: the marshmallow topping becomes a smoked foam instead of a broiled layer, the pecan crumble becomes a thin praline glass you crack like sugar work, and white miso folds into the custard for a savory edge the original never had. Ember-roasting a portion of the sweet potato alongside the smooth custard keeps one part of the dish rustic and charred against all that refinement.</p>
-    <p class="recipe-yield" itemprop="recipeYield">Serves 6</p>
-    <hr class="divider">
-    <h2 class="section-heading">Ingredients:</h2><ul class="ing-list" itemprop="recipeIngredient"><li>Sweet Potato Custard Base (see sub-recipe)</li>
-<li>Ember-Roasted Sweet Potato Cubes (see sub-recipe)</li>
-<li>Brown Butter Miso Caramel (see sub-recipe)</li>
-<li>Smoked Marshmallow Foam (see sub-recipe)</li>
-<li>Pecan Praline Glass (see sub-recipe)</li>
-<li>Pickled Apple Pearls (see sub-recipe)</li>
-<li>for garnish – Micro thyme</li>
-<li>to finish – Smoked flaky sea salt</li></ul>
-    <hr class="divider-double">
-    <hr class="divider"><h2 class="section-heading">Speciality Items:</h2><ul class="tools-list"><li><a href="https://www.amazon.com/dp/B0FPDLG9D5?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Smoking Gun<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B00IJ74RBO?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Ceramic Grill<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B08L6ZJQGK?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Binchotan Charcoal<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B002NY6PVO?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Gourmet Whip<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B0DJ2MY7ZG?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Sous Vide Immersion Circulator<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B0C9PT71WW?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Black Walnut Smoke Cloche<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B0CN6XPXQ6?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Copper Sugar Spinning Bowl<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B0CVXYHNDW?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Plates perfect for this dish<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li></ul><p class="affiliate-disclosure">Yes Chef! may earn a commission from qualifying purchases made through links on this page.</p>
-    <div class="sommelier-block"><p>🍷Sommelier's Recommendation</p><div class="wine-item"><strong>White Burgundy</strong><p>Oxidative notes complement brown butter and caramelized sweet potato.</p></div><div class="wine-item"><strong>Vintage Champagne</strong><p>Cuts through the richness while elevating the smoky marshmallow foam.</p></div></div>
 
-    <hr class="divider">
-    <h2 class="section-heading">Steps:</h2>
-    <ol class="steps-list" itemprop="recipeInstructions"><li>Prepare the sweet potato custard base.</li>
-<li>Spread the custard into a buttered ceramic casserole vessel and bake at 325°F (163°C) for 22–28 minutes until just set.</li>
-<li>Prepare the ember-roasted sweet potato cubes.</li>
-<li>Prepare the brown butter miso caramel.</li>
-<li>Prepare the smoked marshmallow foam.</li>
-<li>Prepare the pecan praline glass.</li>
-<li>Prepare the pickled apple pearls.</li>
-<li>Top the warm casserole with ember-roasted sweet potato cubes.</li>
-<li>Pipe smoked marshmallow foam asymmetrically across the casserole.</li>
-<li>Drizzle brown butter miso caramel around and over the casserole.</li>
-<li>Insert pecan praline glass vertically for height and texture.</li>
-<li>Finish with apple pearls, micro thyme, and smoked flaky sea salt.</li>
-<li>Cover under a smoke cloche and unveil tableside for dramatic presentation.</li></ol>
-    <a class="app-cta" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener"><img class="app-cta-icon" src="/icons/applelogosmall.png" alt=""><span class="app-cta-text"><span class="app-cta-title">Print or save this recipe as a PDF</span><span class="app-cta-sub">Get the Yes Chef! app: PDF export, copy, and hands-free Cook Mode</span></span><span class="app-cta-arrow">&rsaquo;</span></a>
-    <hr class="divider">
+  <main>
+  <article class="recipe pdf-gate" data-recipe="Embered Sweet Potato Casserole with Brown Butter Miso Custard, Pecan Praline Glass &amp; Smoked Marshmallow Foam" data-free="5">
+    <div class="w rh"><div class="in">
+      <span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/embered-sweet-potato-casserole-with-brown-butter-miso-custard-pecan-praline-glass-smoked-marshmallow-foam.png" alt="Embered Sweet Potato Casserole with Brown Butter Miso Custard, Pecan Praline Glass &amp; Smoked Marshmallow Foam" fetchpriority="high" decoding="async"></span>
+      <h1 class="bubble" style="--f:9.33">Embered <br>Sweet Potato <br>Casserole <span class="rest">with Brown Butter Miso Custard, Pecan Praline Glass &amp; Smoked Marshmallow Foam</span></h1>
+      <div class="tx">
+        <p class="when"><b>4 hr</b><span>start to finish, 7 parts</span></p>
+        <p class="d">A Michelin-level reinterpretation of sweet potato casserole featuring silky sweet potato custard enriched with brown butter and white miso, ember-roasted sweet potato cubes, smoked marshmallow espuma, pecan praline glass, and maple-miso caramel.</p>
+        <p class="m">Serves 6</p>
+        <button type="button" class="start" data-cook="hero" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>Start Cook Mode<small>Cook the first ticket right here</small></span></button>
+      </div>
+    </div></div>
 
-    <div class="ad-block">
-      <div id="ad-widget">
-  <ins class="adsbygoogle"
-       style="display:block; width:100%; height:50px;"
-       data-ad-client="ca-pub-2497070669800198"
-       data-ad-slot="1654935049">
-  </ins>
-</div>
+    <div class="w">
+      <section class="stk"><h2>Seven tickets to dinner</h2><details class="tick" data-part="1" data-tone="#fff4e0" style="--c:#fff4e0" open><summary><span class="no">1</span><span class="nm"><b>Sweet Potato Custard Base</b><small>5 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><p class="makes">Yield: Base for 1 casserole</p><ul class="ing-list"><li id="i1-1"><b>4 large</b> <span>Garnet sweet potatoes</span></li><li id="i1-2"><b>120g</b> <span>Cultured butter</span></li><li id="i1-3"><b>90ml</b> <span>Heavy cream</span></li><li id="i1-4"><b>2 tbsp</b> <span>White miso</span></li><li id="i1-5"><b>60ml</b> <span>Dark maple syrup</span></li><li id="i1-6"><b>3</b> <span>Egg yolks</span></li><li id="i1-7"><b>1 tsp</b> <span>Smoked Maldon salt</span></li><li id="i1-8"><b>1/2 tsp</b> <span>Ground cinnamon</span></li><li id="i1-9"><b>1/4 tsp</b> <span>Ground mace</span></li><li id="i1-10"><b>1 tsp</b> <span>Vanilla bean paste</span></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s1-1" data-use="1 2 5" data-timers=""><i>1</i><div><p class="t">Vacuum seal sweet potatoes with butter and maple syrup.</p></div></li><li id="s1-2" data-use="" data-timers=""><i>2</i><div><p class="t">Cook sous vide at <b>185°F</b> (<b>85°C</b>) for 2½ hours.</p></div></li><li id="s1-3" data-use="" data-timers=""><i>3</i><div><p class="t">Roast at <b>450°F</b> (<b>232°C</b>) until skins blister and sugars caramelize.</p></div></li><li id="s1-4" data-use="3 4 6 7 10" data-timers=""><i>4</i><div><p class="t">Scoop flesh and blend with cream, miso, egg yolks, spices, vanilla, and salt until ultra-smooth.</p></div></li><li id="s1-5" data-use="2" data-timers=""><i>5</i><div><p class="t">Finish with browned cultured butter and reserve warm.</p></div></li></ol></div></div></details><details class="tick" data-part="2" data-tone="#fee5c8" style="--c:#fee5c8"><summary><span class="no">2</span><span class="nm"><b>Ember-Roasted Sweet Potato Cubes</b><small>4 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><p class="makes">Yield: Garnish for casserole</p><ul class="ing-list"><li id="i2-1"><b>2</b> <span>Sweet potatoes</span></li><li id="i2-2"><b>2 tbsp</b> <span>Duck fat</span></li><li id="i2-3"><b>2 sprigs</b> <span>Fresh thyme</span></li><li id="i2-4"><b>to taste</b> <span>Smoked sea salt</span></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s2-1" data-use="1" data-timers=""><i>1</i><div><p class="t">Cut sweet potatoes into uniform cubes.</p></div></li><li id="s2-2" data-use="2" data-timers=""><i>2</i><div><p class="t">Cook gently in duck fat until tender.</p></div></li><li id="s2-3" data-use="" data-timers=""><i>3</i><div><p class="t">Char over binchotan charcoal on a Konro grill until lightly blistered.</p></div></li><li id="s2-4" data-use="3 4" data-timers=""><i>4</i><div><p class="t">Season with smoked salt and thyme.</p></div></li></ol></div></div></details><details class="tick" data-part="3" data-tone="#fcd4aa" style="--c:#fcd4aa"><summary><span class="no">3</span><span class="nm"><b>Brown Butter Miso Caramel</b><small>4 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><p class="makes">Yield: 1 cup</p><ul class="ing-list"><li id="i3-1"><b>100g</b> <span>Granulated sugar</span></li><li id="i3-2"><b>60g</b> <span>Brown butter</span></li><li id="i3-3"><b>40ml</b> <span>Heavy cream</span></li><li id="i3-4"><b>1 tbsp</b> <span>White miso</span></li><li id="i3-5"><b>1 tsp</b> <span>Bourbon</span></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s3-1" data-use="1" data-timers=""><i>1</i><div><p class="t">Cook sugar into a dark amber caramel.</p></div></li><li id="s3-2" data-use="3" data-timers=""><i>2</i><div><p class="t">Carefully whisk in warm cream.</p></div></li><li id="s3-3" data-use="2 4 5" data-timers=""><i>3</i><div><p class="t">Add brown butter, miso, and bourbon.</p></div></li><li id="s3-4" data-use="" data-timers=""><i>4</i><div><p class="t">Reduce until glossy and smooth.</p></div></li></ol></div></div></details><details class="tick" data-part="4" data-tone="#fac189" style="--c:#fac189"><summary><span class="no">4</span><span class="nm"><b>Smoked Marshmallow Foam</b><small>5 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><p class="makes">Yield: Foam for garnish</p><ul class="ing-list"><li id="i4-1"><b>150ml</b> <span>Whole milk</span></li><li id="i4-2"><b>100ml</b> <span>Heavy cream</span></li><li id="i4-3"><b>6</b> <span>Marshmallows</span></li><li id="i4-4"><b>1</b> <span>Gelatin sheet</span></li><li id="i4-5"><b>pinch</b> <span>Salt</span></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s4-1" data-use="4" data-timers=""><i>1</i><div><p class="t">Bloom gelatin in cold water.</p></div></li><li id="s4-2" data-use="1 2 3" data-timers=""><i>2</i><div><p class="t">Heat milk and cream gently and melt marshmallows into mixture.</p></div></li><li id="s4-3" data-use="4" data-timers=""><i>3</i><div><p class="t">Blend smooth with gelatin and strain through a chinois.</p></div></li><li id="s4-4" data-use="" data-timers=""><i>4</i><div><p class="t">Transfer to ISI siphon and charge with 2 N2O cartridges.</p></div></li><li id="s4-5" data-use="" data-timers="45:45 sec"><i>5</i><div><p class="t">Cold smoke with a smoking gun for <b>45 seconds</b> before serving.</p></div></li></ol></div></div></details><details class="tick" data-part="5" data-tone="#f9ac68" style="--c:#f9ac68"><summary><span class="no">5</span><span class="nm"><b>Pecan Praline Glass</b><small>4 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><p class="makes">Yield: Decorative shards</p><ul class="ing-list"><li id="i5-1"><b>150g</b> <span>Sugar</span></li><li id="i5-2"><b>50g</b> <span>Glucose syrup</span></li><li id="i5-3"><b>80g</b> <span>Toasted pecans</span></li><li id="i5-4"><b>pinch</b> <span>Flaky sea salt</span></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s5-1" data-use="1 2" data-timers=""><i>1</i><div><p class="t">Cook sugar and glucose to deep amber.</p></div></li><li id="s5-2" data-use="3 4" data-timers=""><i>2</i><div><p class="t">Fold in crushed toasted pecans and salt.</p></div></li><li id="s5-3" data-use="" data-timers=""><i>3</i><div><p class="t">Spread thinly on silicone mat and cool completely.</p></div></li><li id="s5-4" data-use="" data-timers=""><i>4</i><div><p class="t">Shatter into dramatic shards before plating.</p></div></li></ol></div></div></details><details class="tick" data-part="6" data-tone="#f79844" style="--c:#f79844"><summary><span class="no">6</span><span class="nm"><b>Pickled Apple Pearls</b><small>3 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><p class="makes">Yield: Accent garnish</p><ul class="ing-list"><li id="i6-1"><b>1</b> <span>Green apple</span></li><li id="i6-2"><b>50ml</b> <span>Apple cider vinegar</span></li><li id="i6-3"><b>30ml</b> <span>Water</span></li><li id="i6-4"><b>1 tbsp</b> <span>Sugar</span></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s6-1" data-use="1 2" data-timers=""><i>1</i><div><p class="t">Dice apple into tiny pearls using a melon baller or precision cutter.</p></div></li><li id="s6-2" data-use="2 3 4" data-timers=""><i>2</i><div><p class="t">Combine vinegar, water, and sugar.</p></div></li><li id="s6-3" data-use="1 2" data-timers="1200:20 min"><i>3</i><div><p class="t">Quick-pickle apples for <b>20 minutes</b> before serving.</p></div></li></ol></div></div></details><details class="tick" data-part="7" data-tone="#f58220" style="--c:#f58220"><summary><span class="no">7</span><span class="nm"><b>Put it together</b><small>13 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><ul class="ing-list"><li id="i7-1"><span>Sweet Potato Custard Base</span><small>, see sub-recipe</small></li><li id="i7-2"><span>Ember-Roasted Sweet Potato Cubes</span><small>, see sub-recipe</small></li><li id="i7-3"><span>Brown Butter Miso Caramel</span><small>, see sub-recipe</small></li><li id="i7-4"><span>Smoked Marshmallow Foam</span><small>, see sub-recipe</small></li><li id="i7-5"><span>Pecan Praline Glass</span><small>, see sub-recipe</small></li><li id="i7-6"><span>Pickled Apple Pearls</span><small>, see sub-recipe</small></li><li id="i7-7"><b>for garnish</b> <span>Micro thyme</span></li><li id="i7-8"><b>to finish</b> <span>Smoked flaky sea salt</span></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s7-1" data-use="1 2" data-timers=""><i>1</i><div><p class="t">Prepare the sweet potato custard base.</p></div></li><li id="s7-2" data-use="1 3" data-timers="1320:22 min"><i>2</i><div><p class="t">Spread the custard into a buttered ceramic casserole vessel and bake at <b>325°F</b> (<b>163°C</b>) for <b>22–28 minutes</b> until just set.</p></div></li><li id="s7-3" data-use="1 2" data-timers=""><i>3</i><div><p class="t">Prepare the ember-roasted sweet potato cubes.</p></div></li><li id="s7-4" data-use="3" data-timers=""><i>4</i><div><p class="t">Prepare the brown butter miso caramel.</p></div></li><li id="s7-5" data-use="4 8" data-timers=""><i>5</i><div><p class="t">Prepare the smoked marshmallow foam.</p></div></li><li id="s7-6" data-use="5" data-timers=""><i>6</i><div><p class="t">Prepare the pecan praline glass.</p></div></li><li id="s7-7" data-use="6" data-timers=""><i>7</i><div><p class="t">Prepare the pickled apple pearls.</p></div></li><li id="s7-8" data-use="1 2" data-timers=""><i>8</i><div><p class="t">Top the warm casserole with ember-roasted sweet potato cubes.</p></div></li><li id="s7-9" data-use="4 8" data-timers=""><i>9</i><div><p class="t">Pipe smoked marshmallow foam asymmetrically across the casserole.</p></div></li><li id="s7-10" data-use="3" data-timers=""><i>10</i><div><p class="t">Drizzle brown butter miso caramel around and over the casserole.</p></div></li><li id="s7-11" data-use="5" data-timers=""><i>11</i><div><p class="t">Insert pecan praline glass vertically for height and texture.</p></div></li><li id="s7-12" data-use="4 6 7 8" data-timers=""><i>12</i><div><p class="t">Finish with apple pearls, micro thyme, and smoked flaky sea salt.</p></div></li><li id="s7-13" data-use="" data-timers=""><i>13</i><div><p class="t">Cover under a smoke cloche and unveil tableside for dramatic presentation.</p></div></li></ol></div></div></details></section>
+      <section class="why"><h2>The part that matters</h2><p>This is the Thanksgiving sweet potato casserole taken apart and rebuilt piece by piece: the marshmallow topping becomes a smoked foam instead of a broiled layer, the pecan crumble becomes a thin praline glass you crack like sugar work, and white miso folds into the custard for a savory edge the original never had. Ember-roasting a portion of the sweet potato alongside the smooth custard keeps one part of the dish rustic and charred against all that refinement.</p></section>
+      <section class="gear"><h2>Gear</h2><p>“Shop” links can pay Yes Chef a commission, at no extra cost to you.</p><ul><li><span>Smoking Gun</span><a href="https://www.amazon.com/dp/B0FPDLG9D5?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Smoking Gun" aria-label="Shop for Smoking Gun">Shop</a></li><li><span>Ceramic Grill</span><a href="https://www.amazon.com/dp/B00IJ74RBO?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Ceramic Grill" aria-label="Shop for Ceramic Grill">Shop</a></li><li><span>Binchotan Charcoal</span><a href="https://www.amazon.com/dp/B08L6ZJQGK?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Binchotan Charcoal" aria-label="Shop for Binchotan Charcoal">Shop</a></li><li><span>Gourmet Whip</span><a href="https://www.amazon.com/dp/B002NY6PVO?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Gourmet Whip" aria-label="Shop for Gourmet Whip">Shop</a></li><li><span>Sous Vide Immersion Circulator</span><a href="https://www.amazon.com/dp/B0DJ2MY7ZG?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Sous Vide Immersion Circulator" aria-label="Shop for Sous Vide Immersion Circulator">Shop</a></li><li><span>Black Walnut Smoke Cloche</span><a href="https://www.amazon.com/dp/B0C9PT71WW?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Black Walnut Smoke Cloche" aria-label="Shop for Black Walnut Smoke Cloche">Shop</a></li><li><span>Copper Sugar Spinning Bowl</span><a href="https://www.amazon.com/dp/B0CN6XPXQ6?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Copper Sugar Spinning Bowl" aria-label="Shop for Copper Sugar Spinning Bowl">Shop</a></li><li><span>Plates perfect for this dish</span><a href="https://www.amazon.com/dp/B0CVXYHNDW?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Plates perfect for this dish" aria-label="Shop for Plates perfect for this dish">Shop</a></li></ul></section>
+      <section class="why"><h2>To drink</h2><p><b>White Burgundy</b> Oxidative notes complement brown butter and caramelized sweet potato.</p><p><b>Vintage Champagne</b> Cuts through the richness while elevating the smoky marshmallow foam.</p></section>
+      <p class="credit">Inspired by modernist live-fire cuisine and progressive vegetable cookery. Inspiring chef: Grant Achatz &amp; Francis Mallmann Inspired.</p>
+      <a class="pdf" data-placement="pdf_cta" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">Print or save this recipe as a PDF, in the app</a>
 
-    </div>
+      <div class="ad-block">
+        <ins class="adsbygoogle" style="display:block;width:100%;height:50px" data-ad-client="ca-pub-2497070669800198" data-ad-slot="1654935049"></ins>
+      </div>
 
     <a class="house-ad" href="https://nuggget.app/" target="_blank" rel="noopener sponsored">
       <span class="house-ad-text">
@@ -331,122 +393,41 @@
       <span class="house-ad-by">Safe House Studio</span>
     </a>
 
-    <hr class="divider-double">
+      <section class="related" aria-label="Related recipes"><h2 class="section-heading">More Sides</h2><div class="related-grid"><a class="grid-card" href="/recipes/glass-laminate-potato-pave-with-truffle-aerated-emulsion/" data-minutes="920"><span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/glass-laminate-potato-pav-with-truffle-aerated-emulsion.jpg" alt="" loading="lazy" decoding="async"></span><span class="grid-card-body"><span class="grid-card-name">Glass-Laminate Potato Pavé with Truffle Aerated Emulsion</span><span class="grid-card-when"><b>15.5 hr</b> 6 steps</span><span class="grid-card-desc">A structural culinary masterpiece featuring 50+ hyper-precise layers of Yukon Gold potatoes, compressed and slow-cooked to a velvet interior with a glass-like crisp exterior, accompanied by a light-as-air truffle-infused warm aeration.</span></span></a><a class="grid-card" href="/recipes/glazed-baby-carrots-with-aerated-herb-foam/" data-minutes="90"><span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/glazed-baby-carrots-with-aerated-herb-foam.jpg" alt="" loading="lazy" decoding="async"></span><span class="grid-card-body"><span class="grid-card-name">Glazed Baby Carrots with Aerated Herb Foam</span><span class="grid-card-when"><b>1.5 hr</b> 9 steps</span><span class="grid-card-desc">A modernist side dish using vacuum compression to intensify flavor and nitrous-oxide aeration for a delicate herb foam.</span></span></a><a class="grid-card" href="/recipes/legumes-du-jardin/" data-minutes="105"><span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/LegumesJardin_Spring.jpg" alt="" loading="lazy" decoding="async"></span><span class="grid-card-body"><span class="grid-card-name">Légumes du Jardin</span><span class="grid-card-when"><b>2 hr</b> 6 parts</span><span class="grid-card-desc">Seasonal vegetables, gently cooked to highlight natural sweetness.</span></span></a><a class="grid-card" href="/recipes/modernist-tabouli-with-herb-oil-precision-texture/" data-minutes="75"><span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/modernist-tabouli-with-herb-oil-precision-texture.png" alt="" loading="lazy" decoding="async"></span><span class="grid-card-body"><span class="grid-card-name">Modernist Tabouli with Herb Oil &amp; Precision Texture</span><span class="grid-card-when"><b>1 hr</b> 11 steps</span><span class="grid-card-desc">A refined tabouli showcasing precision-cut herbs, vacuum-hydrated bulgur, clarified lemon, and vibrant herb oil for a clean, modern presentation.</span></span></a></div><a class="related-all" href="/#cat-sides">See all Sides &rsaquo;</a></section>
 
-    <div class="sub-recipe"><h3>Sweet Potato Custard Base</h3><p>Yield: Base for 1 casserole</p><h4>Ingredients:</h4><ul><li>4 large – Garnet sweet potatoes</li>
-<li>120g – Cultured butter</li>
-<li>90ml – Heavy cream</li>
-<li>2 tbsp – White miso</li>
-<li>60ml – Dark maple syrup</li>
-<li>3 – Egg yolks</li>
-<li>1 tsp – Smoked Maldon salt</li>
-<li>1/2 tsp – Ground cinnamon</li>
-<li>1/4 tsp – Ground mace</li>
-<li>1 tsp – Vanilla bean paste</li></ul><h4>Steps:</h4><ol><li>Vacuum seal sweet potatoes with butter and maple syrup.</li>
-<li>Cook sous vide at 185°F (85°C) for 2½ hours.</li>
-<li>Roast at 450°F (232°C) until skins blister and sugars caramelize.</li>
-<li>Scoop flesh and blend with cream, miso, egg yolks, spices, vanilla, and salt until ultra-smooth.</li>
-<li>Finish with browned cultured butter and reserve warm.</li></ol></div><div class="sub-recipe"><h3>Ember-Roasted Sweet Potato Cubes</h3><p>Yield: Garnish for casserole</p><h4>Ingredients:</h4><ul><li>2 – Sweet potatoes</li>
-<li>2 tbsp – Duck fat</li>
-<li>2 sprigs – Fresh thyme</li>
-<li>to taste – Smoked sea salt</li></ul><h4>Steps:</h4><ol><li>Cut sweet potatoes into uniform cubes.</li>
-<li>Cook gently in duck fat until tender.</li>
-<li>Char over binchotan charcoal on a Konro grill until lightly blistered.</li>
-<li>Season with smoked salt and thyme.</li></ol></div><div class="sub-recipe"><h3>Brown Butter Miso Caramel</h3><p>Yield: 1 cup</p><h4>Ingredients:</h4><ul><li>100g – Granulated sugar</li>
-<li>60g – Brown butter</li>
-<li>40ml – Heavy cream</li>
-<li>1 tbsp – White miso</li>
-<li>1 tsp – Bourbon</li></ul><h4>Steps:</h4><ol><li>Cook sugar into a dark amber caramel.</li>
-<li>Carefully whisk in warm cream.</li>
-<li>Add brown butter, miso, and bourbon.</li>
-<li>Reduce until glossy and smooth.</li></ol></div><div class="sub-recipe"><h3>Smoked Marshmallow Foam</h3><p>Yield: Foam for garnish</p><h4>Ingredients:</h4><ul><li>150ml – Whole milk</li>
-<li>100ml – Heavy cream</li>
-<li>6 – Marshmallows</li>
-<li>1 – Gelatin sheet</li>
-<li>pinch – Salt</li></ul><h4>Steps:</h4><ol><li>Bloom gelatin in cold water.</li>
-<li>Heat milk and cream gently and melt marshmallows into mixture.</li>
-<li>Blend smooth with gelatin and strain through a chinois.</li>
-<li>Transfer to ISI siphon and charge with 2 N2O cartridges.</li>
-<li>Cold smoke with a smoking gun for 45 seconds before serving.</li></ol></div><div class="sub-recipe"><h3>Pecan Praline Glass</h3><p>Yield: Decorative shards</p><h4>Ingredients:</h4><ul><li>150g – Sugar</li>
-<li>50g – Glucose syrup</li>
-<li>80g – Toasted pecans</li>
-<li>pinch – Flaky sea salt</li></ul><h4>Steps:</h4><ol><li>Cook sugar and glucose to deep amber.</li>
-<li>Fold in crushed toasted pecans and salt.</li>
-<li>Spread thinly on silicone mat and cool completely.</li>
-<li>Shatter into dramatic shards before plating.</li></ol></div><div class="sub-recipe"><h3>Pickled Apple Pearls</h3><p>Yield: Accent garnish</p><h4>Ingredients:</h4><ul><li>1 – Green apple</li>
-<li>50ml – Apple cider vinegar</li>
-<li>30ml – Water</li>
-<li>1 tbsp – Sugar</li></ul><h4>Steps:</h4><ol><li>Dice apple into tiny pearls using a melon baller or precision cutter.</li>
-<li>Combine vinegar, water, and sugar.</li>
-<li>Quick-pickle apples for 20 minutes before serving.</li></ol></div>
-
-    <section class="related" aria-label="Related recipes"><h2 class="section-heading">More Sides</h2><div class="related-grid"><a class="grid-card" href="/recipes/glass-laminate-potato-pave-with-truffle-aerated-emulsion/"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/glass-laminate-potato-pav-with-truffle-aerated-emulsion.jpg" alt="Glass-Laminate Potato Pavé with Truffle Aerated Emulsion" loading="lazy" width="320" height="200"><span class="grid-card-body"><span class="grid-card-name">Glass-Laminate Potato Pavé with Truffle Aerated Emulsion</span><span class="grid-card-desc">A structural culinary masterpiece featuring 50+ hyper-precise layers of Yukon Gold potatoes, compressed and slow-cooked to a velvet interior with a glass-like crisp exterior, accompanied by a light-as-air truffle-infused warm aeration.</span></span></a><a class="grid-card" href="/recipes/glazed-baby-carrots-with-aerated-herb-foam/"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/glazed-baby-carrots-with-aerated-herb-foam.jpg" alt="Glazed Baby Carrots with Aerated Herb Foam" loading="lazy" width="320" height="200"><span class="grid-card-body"><span class="grid-card-name">Glazed Baby Carrots with Aerated Herb Foam</span><span class="grid-card-desc">A modernist side dish using vacuum compression to intensify flavor and nitrous-oxide aeration for a delicate herb foam.</span></span></a><a class="grid-card" href="/recipes/legumes-du-jardin/"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/LegumesJardin_Spring.jpg" alt="Légumes du Jardin" loading="lazy" width="320" height="200"><span class="grid-card-body"><span class="grid-card-name">Légumes du Jardin</span><span class="grid-card-desc">Seasonal vegetables, gently cooked to highlight natural sweetness.</span></span></a><a class="grid-card" href="/recipes/modernist-tabouli-with-herb-oil-precision-texture/"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/modernist-tabouli-with-herb-oil-precision-texture.png" alt="Modernist Tabouli with Herb Oil &amp; Precision Texture" loading="lazy" width="320" height="200"><span class="grid-card-body"><span class="grid-card-name">Modernist Tabouli with Herb Oil &amp; Precision Texture</span><span class="grid-card-desc">A refined tabouli showcasing precision-cut herbs, vacuum-hydrated bulgur, clarified lemon, and vibrant herb oil for a clean, modern presentation.</span></span></a></div><a class="related-all" href="/#cat-sides">See all Sides &rsaquo;</a></section>
-
-    <details>
-      <summary>More Info</summary>
-      <p class="disclaimer-text">Disclaimer: The information and recipes provided within this application are intended for general informational and personal use only. Yes Chef makes no guarantees regarding accuracy, ingredient safety, or cooking outcomes. Users are responsible for checking allergen information, food safety temperatures, and proper handling of all ingredients. By using this app, you acknowledge that Yes Chef and its contributors are not liable for any adverse reactions, injuries, or results that may occur.</p>
-    </details>
-  </article>
- 
-  <footer>
-    <nav class="footer-nav">
-      <a href="https://instagram.com/yeschefbychris/" target="_blank" rel="noopener" class="footer-link">
-        <img src="/icons/instagram.png" alt="Instagram"><span>IG</span>
-      </a>
-      <a href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener" class="footer-link">
-        <img src="/icons/applelogosmall.png" alt="App Store"><span>App</span>
-      </a>
-    </nav>
-    <div class="footer-text-links">
-      <a href="/legal/privacy.html" class="footer-text-link">Privacy Policy</a>
-      <a href="/legal/terms.html" class="footer-text-link">Terms of Use</a>
-      <a href="/about.html" class="footer-text-link">About &amp; Contact</a>
+      <details class="more">
+        <summary>More info</summary>
+        <p>Disclaimer: The information and recipes provided within this application are intended for general informational and personal use only. Yes Chef makes no guarantees regarding accuracy, ingredient safety, or cooking outcomes. Users are responsible for checking allergen information, food safety temperatures, and proper handling of all ingredients. By using this app, you acknowledge that Yes Chef and its contributors are not liable for any adverse reactions, injuries, or results that may occur.</p>
+      </details>
+      <footer>
+        <a href="https://instagram.com/yeschefbychris/" target="_blank" rel="noopener">Instagram</a>
+        <a data-placement="footer" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">App Store</a>
+        <a href="/legal/privacy.html">Privacy policy</a>
+        <a href="/legal/terms.html">Terms of use</a>
+        <a href="/about.html">About and contact</a>
+      </footer>
     </div>
-  </footer>
- 
-  <!-- Initialize each ad unit individually -->
-  <script>
-    window.addEventListener("load", function () {
-      var ads = document.querySelectorAll(".adsbygoogle");
-      ads.forEach(function(ad) {
-        try {
-          (adsbygoogle = window.adsbygoogle || []).push({});
-        } catch (e) {
-          console.warn("AdSense push failed:", e);
-        }
-      });
-    });
-  </script>
+  </article>
+  </main>
+  <div class="low" id="low" hidden><button type="button" class="start" data-cook="sticky" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>Start Cook Mode<small>Cook the first ticket right here</small></span></button></div>
+</div>
 
-  <!-- Share button -->
-  <script>
-    function showToast(msg) {
-      var toast = document.getElementById('site-toast');
-      if (!toast) {
-        toast = document.createElement('div');
-        toast.id = 'site-toast';
-        toast.className = 'toast';
-        document.body.appendChild(toast);
-      }
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(toast._hideTimer);
-      toast._hideTimer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
-    }
-
-    function shareRecipe() {
-      var url = window.location.href;
-      var title = document.querySelector('.header-title').textContent.trim();
-
-      if (navigator.share) {
-        navigator.share({ title: title, text: title, url: url }).catch(function () {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(function () {
-          showToast('Link copied!');
-        }).catch(function () {});
-      }
-    }
-  </script>
- 
+<!-- Cook Mode. pass.js fills in the step; the hand-over to the app is here so its link gets tagged like the others. -->
+<div class="ck" id="ck" role="dialog" aria-modal="true" aria-label="Cook Mode" hidden>
+  <div class="ctop"><button type="button" data-act="close" aria-label="Close Cook Mode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><b>Embered Sweet Potato Casserole with Brown Butter Miso Custard, Pecan Praline Glass &amp; Smoked Marshmallow Foam</b><button type="button" data-act="say" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4ZM17 9a4 4 0 0 1 0 6M19.500 6.500a8 8 0 0 1 0 11"/></svg><span>Read aloud</span></button></div>
+  <div class="seg" id="ck-seg" role="img"></div>
+  <div class="tray" id="ck-tray"></div>
+  <div class="main">
+    <div class="hang" id="ck-hang"><div class="under" id="ck-under"></div><div class="paper" id="ck-paper" tabindex="0"></div></div>
+    <div class="gate" id="ck-gate" hidden>
+      <h2 tabindex="-1">One ticket down, 6 to go.</h2>
+      <p>That’s Cook Mode. In the app it reads each step aloud, listens for “next” and keeps every timer.</p>
+      <a class="go" data-placement="cook_gate" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">Finish it in the app, first cook free</a>
+      <button type="button" data-act="close">Keep reading here</button>
+      <small>The recipes stay free. After your first cook, Cook Mode is a one-time unlock.</small>
+    </div>
+  </div>
+  <div class="ft" id="ck-ft"><button type="button" data-act="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" data-act="next">Next</button></div>
+</div>
 </body>
 </html>

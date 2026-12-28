@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f58220">
 
   <!-- PostHog analytics -->
   <script>
@@ -27,133 +28,14 @@
   <meta name="twitter:image" content="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/quinorissotto_artichoke_garlicpuree.png">
   <link rel="icon" type="image/png" href="/assets/Photos/YesChefLogo-square.png">
   <link rel="apple-touch-icon" href="/assets/Photos/YesChefLogo-square.png">
+  <link rel="preload" as="image" href="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/quinorissotto_artichoke_garlicpuree.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
- 
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/pass/pass.css">
+
   <!-- AdSense script — load once, in <head> -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2497070669800198" crossorigin="anonymous"></script>
- 
-  <style>
-    :root{--black:#000;--dark-card:#111;--dark-wine:#2b2b2b;--dark-wine-deep:#1a1a1a;--border:rgba(255,255,255,0.08);--orange:#F58220;--white:#fff;--white-dim:rgba(255,255,255,0.6);--radius:12px;--font-display:'Playfair Display',serif;--font-body:'DM Sans',sans-serif}
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    body{background:var(--black);color:var(--white);font-family:var(--font-body);font-weight:300;min-height:100vh;overflow-x:hidden}
-    header{position:sticky;top:0;z-index:1000;background:rgba(0,0,0,0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
-    .header-left{display:flex;align-items:center;gap:14px}
-    .back-btn{display:flex;align-items:center;background:none;border:none;cursor:pointer;color:var(--white);padding:4px;opacity:.8;transition:opacity .2s;text-decoration:none}
-    .back-btn:hover{opacity:1}
-    .back-btn svg{width:22px;height:22px}
-    .header-left{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
-    .header-title{font-size:16px;font-weight:500;line-height:1.2;white-space:normal;overflow:visible;max-width:none}
-    .header-right{display:flex;align-items:center;gap:14px;flex-shrink:0}
-    .share-btn{display:flex;align-items:center;background:none;border:none;cursor:pointer;color:var(--white);padding:4px;opacity:.8;transition:opacity .2s}
-    .share-btn:hover{opacity:1}
-    .share-btn svg{width:22px;height:22px}
-    .header-logo-link img{width:40px;height:40px;object-fit:contain;display:block}
-    .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(20,20,20,.95);color:var(--white);padding:10px 18px;border-radius:24px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:2000;border:1px solid var(--border)}
-    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-    .recipe-wrap{max-width:720px;margin:0 auto;padding:0 16px 160px}
-    .recipe-hero-img{width:100%;max-height:320px;object-fit:cover;border-radius:var(--radius);display:block;margin:20px 0 16px}
-    .recipe-meta{font-size:14px;font-style:italic;color:var(--white-dim);line-height:1.6;margin-bottom:12px}
-    .recipe-source{font-size:16px;font-style:italic;line-height:1.65;margin-bottom:10px}
-    .recipe-chef{font-size:16px;font-style:italic;line-height:1.65;margin-bottom:10px}
-    .recipe-description{font-size:16px;line-height:1.65;margin-bottom:10px}
-    .recipe-headnote{font-size:15px;line-height:1.7;color:var(--white-dim);margin-bottom:14px;font-family:var(--font-display);font-style:italic}
-    .divider{border:none;border-top:1px solid var(--border);margin:18px 0}
-    .recipe-yield{font-size:15px;margin-bottom:20px}
-    .divider{border:none;border-top:1px solid var(--border);margin:10px 0}
-    .section-heading{font-size:18px;font-weight:700;margin-bottom:10px}
-    .ing-list{list-style:none;margin-bottom:4px}
-    .ing-list li{font-size:15px;line-height:1.5;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
-    .ing-list li::before{content:'• ';color:var(--white-dim)}
-    .steps-list{list-style:none}
-    .steps-list li{font-size:15px;line-height:1.65;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;gap:12px}
-    .step-num{flex-shrink:0;color:var(--orange);font-weight:500;min-width:22px}
-    .divider-double{border:none;height:6px;margin:10px 0;background:repeating-linear-gradient(to bottom,var(--border),var(--border) 1px,transparent 1px,transparent 4px,var(--border) 4px,var(--border) 5px)}
-    .tools-list{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin-bottom:4px}
-    .tool-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:20px;font-size:14px;border:1px solid var(--border);color:var(--white)}
-    .tool-chip.has-link{background:rgba(245,130,32,0.12);border-color:rgba(245,130,32,0.6);color:var(--orange);font-weight:600;text-decoration:none}
-    .tool-chip svg{width:15px;height:15px;flex-shrink:0}
-    .affiliate-link{color:var(--orange);font-weight:500;text-decoration:underline;margin-left:8px}
-    .affiliate-disclosure{font-size:12px;font-style:italic;color:rgba(255,255,255,.3);text-align:center;margin:14px 0;line-height:1.4}
-    .sommelier-block{background:linear-gradient(135deg,var(--dark-wine),var(--dark-wine-deep));border-radius:var(--radius);padding:18px;margin:18px 0;box-shadow:0 3px 12px rgba(0,0,0,.6)}
-    .sommelier-header{display:flex;align-items:center;gap:8px;margin-bottom:14px}
-    .sommelier-title{font-size:17px;font-weight:700}
-    .wine-item{margin-bottom:10px}
-    .wine-name{font-size:15px;font-weight:600;margin-bottom:3px}
-    .wine-name::before{content:'• '}
-    .wine-notes{font-size:13px;color:rgba(255,255,255,.75);padding-left:14px;line-height:1.4}
-    .sub-recipe{margin-bottom:24px}
-    .sub-recipe-name{font-size:16px;font-weight:700;margin-bottom:4px}
-    .sub-recipe-yield{font-size:13px;font-style:italic;color:var(--white-dim);margin-bottom:8px}
-    .sub-label{font-size:14px;font-weight:600;color:var(--white-dim);margin:10px 0 4px}
-    details{margin-top:24px}
-    summary{font-size:14px;color:rgba(255,255,255,.4);cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;user-select:none}
-    summary::-webkit-details-marker{display:none}
-    summary::after{content:'›';font-size:16px;transition:transform .2s}
-    details[open] summary::after{transform:rotate(90deg)}
-    .disclaimer-text{font-size:12px;color:rgba(255,255,255,.35);line-height:1.5;margin-top:10px}
-    footer{position:fixed;bottom:0;left:0;right:0;z-index:900}
-    .footer-nav{background:rgba(20,20,20,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.1);box-shadow:0 -4px 15px rgba(0,0,0,.2);display:flex;justify-content:center;align-items:center;gap:40px;padding:10px 20px}
-    .footer-link{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:rgba(255,255,255,.7);font-size:10px;font-family:var(--font-body);transition:color .2s,transform .15s}
-    .footer-link:hover{color:var(--white);transform:translateY(-2px)}
-    .footer-link img{width:22px;height:22px;filter:invert(1);object-fit:contain}
-    .footer-text-links{background:rgba(10,10,10,.88);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.05);display:flex;justify-content:center;gap:24px;padding:7px 20px}
-    .footer-text-link{color:rgba(255,255,255,.3);font-size:10px;font-family:var(--font-body);text-decoration:none;transition:color .2s}
-    .footer-text-link:hover{color:rgba(255,255,255,.7)}
- 
-    /* ── AD BLOCK ── */
-    .ad-block{margin:20px 0;min-height:60px;display:flex;align-items:center;justify-content:center}
-    .adsbygoogle{display:block}
-
-    /* ── APP CTA (mid-page) ── */
-    .app-cta{display:flex;align-items:center;gap:14px;margin:22px 0;padding:16px;background:linear-gradient(135deg,var(--orange),#c9650f);border-radius:var(--radius);text-decoration:none;color:var(--white);box-shadow:0 4px 16px rgba(245,130,32,.28);transition:transform .15s}
-    .app-cta:hover{transform:translateY(-2px)}
-    .app-cta-icon{width:44px;height:44px;border-radius:10px;object-fit:contain;flex-shrink:0;background:rgba(255,255,255,.15)}
-    .app-cta-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-    .app-cta-title{font-size:15px;font-weight:700;line-height:1.3}
-    .app-cta-sub{font-size:12px;color:rgba(255,255,255,.85)}
-    .app-cta-arrow{font-size:20px;flex-shrink:0;opacity:.85}
-
-    /* ── HOUSE AD (Nuggget) ── */
-    .house-ad{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0;height:78px;padding:0 16px;background:#6fb3ec;border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s}
-    .house-ad:hover{transform:translateY(-1px)}
-    .house-ad-text{display:flex;flex-direction:column;gap:6px;min-width:0}
-    .house-ad-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:30px;line-height:1;letter-spacing:-1px;color:#fffbf5;transform:rotate(-3deg);transform-origin:left center;-webkit-text-stroke:5px #0b3552;paint-order:stroke fill;text-shadow:3px 3px 0 #e5484d,6px 6px 0 #0b3552}
-    .house-ad-sub{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;color:#0b3552;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .house-ad-by{position:absolute;left:16px;bottom:3px;font-size:8px;font-weight:700;color:#325a7b}
-    .house-ad-cta{position:relative;flex-shrink:0;width:104px;height:34px;margin-bottom:11px;align-self:flex-end}
-    .house-ad-btn{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:#f5a623;border:2px solid #0b3552;border-radius:9px;box-shadow:0 3px 0 #0b3552;font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;color:#0b3552}
-    .house-ad-pop{position:absolute;left:0;right:0;bottom:100%;height:44px;overflow:hidden;pointer-events:none}
-    .house-ad-pop img{position:absolute;top:44px;width:38px;height:38px;animation:ha-pop 4.8s ease-in-out infinite}
-    .house-ad-pop img:nth-child(1){left:2px}
-    .house-ad-pop img:nth-child(2){left:33px;animation-delay:1.6s}
-    .house-ad-pop img:nth-child(3){left:64px;animation-delay:3.2s}
-    @keyframes ha-pop{0%,34%,100%{transform:translateY(0)}17%{transform:translateY(-30px)}}
-    @media (prefers-reduced-motion:reduce){.house-ad-pop img{animation:none}.house-ad-pop img:nth-child(2){transform:translateY(-26px)}}
-    @media (max-width:420px){.house-ad-title{font-size:25px}.house-ad-cta{width:92px}.house-ad-pop img:nth-child(2){left:27px}.house-ad-pop img:nth-child(3){left:56px}}
- 
-    /* Light friction against casual copy-paste of the recipe body. Not a
-       security boundary (JSON-LD, view-source and screenshots still work) —
-       the app's paid Copy/PDF export is the supported way to take a recipe. */
-    .pdf-gate .ing-list,.pdf-gate .steps-list,.pdf-gate .sub-recipe{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-
-    /* ── RELATED RECIPES ── */
-    .related{margin:28px 0 8px}
-    .related-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
-    .related-all{display:inline-block;color:var(--orange);font-size:14px;font-weight:500;text-decoration:none}
-    .related-all:hover{text-decoration:underline}
-    .grid-card{display:flex;flex-direction:column;background:var(--dark-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:var(--white);transition:transform .2s,border-color .2s}
-    .grid-card:hover{transform:translateY(-3px);border-color:var(--orange)}
-    .grid-card img{width:100%;height:130px;object-fit:cover;display:block}
-    .grid-card-noimg{width:100%;height:130px;background:#1a1a1a}
-    .grid-card-body{display:flex;flex-direction:column;gap:4px;padding:10px}
-    .grid-card-name{font-size:14px;font-weight:500;line-height:1.3}
-    .grid-card-desc{font-size:12px;font-style:italic;color:var(--white-dim);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-    @media(min-width:600px){.related-grid{grid-template-columns:repeat(4,1fr)}}
-    @media(min-width:600px){.recipe-hero-img{max-height:400px}.header-title{max-width:360px}}
-    @media(min-width:900px){header{padding:12px 40px}.recipe-wrap{padding:0 24px 160px}}
-  </style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -162,8 +44,9 @@
   "description": "A refined plant-based risotto featuring nutty quinoa cooked to creamy perfection, paired with roasted Jerusalem artichokes and umami-rich black garlic purée.",
   "url": "https://tryyeschef.app/recipes/quinoa-risotto-with-jerusalem-artichoke-and-black-garlic/",
   "author": {
-    "@type": "Person",
-    "name": "René Redzepi"
+    "@type": "Organization",
+    "name": "Yes Chef!",
+    "url": "https://tryyeschef.app"
   },
   "publisher": {
     "@type": "Organization",
@@ -174,6 +57,25 @@
   "keywords": "quinoa, risotto, jerusalem artichoke, black garlic, vegetarian, fine dining, plant-based",
   "recipeYield": "Serves 4",
   "recipeIngredient": [
+    "250 g White quinoa (rinsed)",
+    "2 tbsp Olive oil",
+    "2 Shallots (finely chopped)",
+    "100 mL Dry white wine",
+    "600–700 mL Vegetable stock (kept warm)",
+    "30 g Unsalted butter or olive oil (for finishing)",
+    "30 g Parmesan or vegan alternative (finely grated)",
+    "Salt (to taste)",
+    "White pepper (to taste)",
+    "400 g Jerusalem artichokes (washed and halved)",
+    "2 tbsp Olive oil",
+    "2 Thyme sprigs",
+    "Salt (to taste)",
+    "Black pepper (to taste)",
+    "6–8 Black garlic cloves",
+    "50–80 mL Water or vegetable stock",
+    "1 tbsp Olive oil",
+    "1 tsp Lemon juice",
+    "Salt (to taste)",
     "Quinoa Risotto (see sub-recipe)",
     "Jerusalem artichokes (see sub-recipe)",
     "Black Garlic Puree (see sub-recipe)",
@@ -182,87 +84,154 @@
   ],
   "recipeInstructions": [
     {
-      "@type": "HowToStep",
-      "text": "Spoon quinoa risotto onto the center of a warm plate."
+      "@type": "HowToSection",
+      "name": "Quinoa Risotto Base",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Heat olive oil in a risotto pan over medium heat. Add shallots and cook until translucent.",
+          "url": "https://tryyeschef.app/recipes/quinoa-risotto-with-jerusalem-artichoke-and-black-garlic/#s1-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Add rinsed quinoa and toast lightly for 2–3 minutes.",
+          "url": "https://tryyeschef.app/recipes/quinoa-risotto-with-jerusalem-artichoke-and-black-garlic/#s1-2"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Deglaze with white wine and reduce until nearly dry.",
+          "url": "https://tryyeschef.app/recipes/quinoa-risotto-with-jerusalem-artichoke-and-black-garlic/#s1-3"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Add warm vegetable stock one ladle at a time, stirring occasionally until quinoa is tender and creamy (about 20 minutes).",
+          "url": "https://tryyeschef.app/recipes/quinoa-risotto-with-jerusalem-artichoke-and-black-garlic/#s1-4"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Finish with butter and Parmesan (or vegan substitute). Season to taste with salt and pepper.",
+          "url": "https://tryyeschef.app/recipes/quinoa-risotto-with-jerusalem-artichoke-and-black-garlic/#s1-5"
+        }
+      ]
     },
     {
-      "@type": "HowToStep",
-      "text": "Arrange roasted Jerusalem artichokes elegantly on top."
+      "@type": "HowToSection",
+      "name": "Roasted Jerusalem Artichokes",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Preheat oven to 200°C (400°F).",
+          "url": "https://tryyeschef.app/recipes/quinoa-risotto-with-jerusalem-artichoke-and-black-garlic/#s2-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Toss artichokes with olive oil, thyme, salt, and pepper.",
+          "url": "https://tryyeschef.app/recipes/quinoa-risotto-with-jerusalem-artichoke-and-black-garlic/#s2-2"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Roast for 25–30 minutes until golden and tender.",
+          "url": "https://tryyeschef.app/recipes/quinoa-risotto-with-jerusalem-artichoke-and-black-garlic/#s2-3"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Remove thyme sprigs before plating.",
+          "url": "https://tryyeschef.app/recipes/quinoa-risotto-with-jerusalem-artichoke-and-black-garlic/#s2-4"
+        }
+      ]
     },
     {
-      "@type": "HowToStep",
-      "text": "Add dots or a swirl of black garlic purée around the plate."
+      "@type": "HowToSection",
+      "name": "Black Garlic Purée",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Blend black garlic, olive oil, and lemon juice, adding water gradually until smooth and glossy.",
+          "url": "https://tryyeschef.app/recipes/quinoa-risotto-with-jerusalem-artichoke-and-black-garlic/#s3-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Pass through fine mesh strainer for an ultra-smooth texture.",
+          "url": "https://tryyeschef.app/recipes/quinoa-risotto-with-jerusalem-artichoke-and-black-garlic/#s3-2"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Keep warm or gently reheat before serving.",
+          "url": "https://tryyeschef.app/recipes/quinoa-risotto-with-jerusalem-artichoke-and-black-garlic/#s3-3"
+        }
+      ]
     },
     {
-      "@type": "HowToStep",
-      "text": "Finish with micro herbs and a drizzle of olive oil."
+      "@type": "HowToSection",
+      "name": "Put it together",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Spoon quinoa risotto onto the center of a warm plate.",
+          "url": "https://tryyeschef.app/recipes/quinoa-risotto-with-jerusalem-artichoke-and-black-garlic/#s4-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Arrange roasted Jerusalem artichokes elegantly on top.",
+          "url": "https://tryyeschef.app/recipes/quinoa-risotto-with-jerusalem-artichoke-and-black-garlic/#s4-2"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Add dots or a swirl of black garlic purée around the plate.",
+          "url": "https://tryyeschef.app/recipes/quinoa-risotto-with-jerusalem-artichoke-and-black-garlic/#s4-3"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Finish with micro herbs and a drizzle of olive oil.",
+          "url": "https://tryyeschef.app/recipes/quinoa-risotto-with-jerusalem-artichoke-and-black-garlic/#s4-4"
+        }
+      ]
     }
   ],
   "image": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/quinorissotto_artichoke_garlicpuree.png",
-  "creditText": "adapted from Noma (Copenhagen)",
   "isBasedOn": {
     "@type": "CreativeWork",
     "name": "Noma"
-  }
+  },
+  "creditText": "Adapted from Noma (Copenhagen). Inspiring chef: René Redzepi"
 }
 </script>
   <script src="/assets/js/appstore-track.js" defer></script>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+  <script src="/assets/pass/pass.js" defer></script>
 </head>
 <body>
-  <header>
-    <div class="header-left">
-      <a href="/" class="back-btn" aria-label="Back to home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      </a>
-      <span class="header-title">Quinoa Risotto with Jerusalem Artichoke and Black Garlic</span>
-    </div>
-    <div class="header-right">
-      <button type="button" class="share-btn" aria-label="Share recipe" onclick="shareRecipe()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-      </button>
-      <a href="/" class="header-logo-link" aria-label="YesChef home">
-        <img src="/assets/Photos/YesChefLogo.png" alt="YesChef">
-      </a>
-    </div>
+<div id="page">
+  <header class="hd w">
+    <a href="/" aria-label="All recipes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a>
+    <a href="/" class="brand"><span class="logo"><img src="/assets/pass/logo.webp" alt="Yes Chef!" width="206" height="240"></span></a>
+    <button type="button" id="share" aria-label="Share recipe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v6h14v-6"/></svg></button>
+    <a class="get" data-placement="header" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">Get the app</a>
   </header>
- 
-  <article class="recipe-wrap pdf-gate" itemscope itemtype="https://schema.org/Recipe">
-    <meta itemprop="name" content="Quinoa Risotto with Jerusalem Artichoke and Black Garlic">
-    <img class="recipe-hero-img" src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/quinorissotto_artichoke_garlicpuree.png" alt="Quinoa Risotto with Jerusalem Artichoke and Black Garlic" itemprop="image" loading="eager">
-    <div class="recipe-meta">Source: adapted from Noma (Copenhagen)<br>Inspiring Chef: René Redzepi</div>
-    <p class="recipe-description" itemprop="description">A refined plant-based risotto featuring nutty quinoa cooked to creamy perfection, paired with roasted Jerusalem artichokes and umami-rich black garlic purée.</p>
-    <p class="recipe-headnote">Quinoa isn&#x27;t rice, but treating it with risotto&#x27;s slow, stirred-liquid technique still coaxes a creamy starch release from the grain — it just needs a lighter hand since quinoa cooks faster than arborio. Black garlic&#x27;s fermented sweetness is doing the heavy lifting here, standing in for the usual butter-and-parmesan richness against the earthy artichoke.</p>
-    <p class="recipe-yield" itemprop="recipeYield">Serves 4</p>
-    <hr class="divider">
-    <h2 class="section-heading">Ingredients:</h2><ul class="ing-list" itemprop="recipeIngredient"><li>Quinoa Risotto (see sub-recipe)</li>
-<li>Jerusalem artichokes (see sub-recipe)</li>
-<li>Black Garlic Puree (see sub-recipe)</li>
-<li>Micro herbs (for garnish)</li>
-<li>Extra virgin olive oil (for finishing drizzle)</li></ul>
-    <hr class="divider-double">
-    <hr class="divider"><h2 class="section-heading">Speciality Items:</h2><ul class="tools-list"><li><a href="https://www.amazon.com/dp/B0DNVQC8Q3?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Food Scale<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B00939I7EK?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">High-speed blender<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B0CQVL95YH?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Fine mesh strainer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B09S15HT32?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Saucepan or risotto pan<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li></ul><p class="affiliate-disclosure">Yes Chef! may earn a commission from qualifying purchases made through links on this page.</p>
-    
 
-    <hr class="divider">
-    <h2 class="section-heading">Steps:</h2>
-    <ol class="steps-list" itemprop="recipeInstructions"><li>Spoon quinoa risotto onto the center of a warm plate.</li>
-<li>Arrange roasted Jerusalem artichokes elegantly on top.</li>
-<li>Add dots or a swirl of black garlic purée around the plate.</li>
-<li>Finish with micro herbs and a drizzle of olive oil.</li></ol>
-    <a class="app-cta" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener"><img class="app-cta-icon" src="/icons/applelogosmall.png" alt=""><span class="app-cta-text"><span class="app-cta-title">Print or save this recipe as a PDF</span><span class="app-cta-sub">Get the Yes Chef! app: PDF export, copy, and hands-free Cook Mode</span></span><span class="app-cta-arrow">&rsaquo;</span></a>
-    <hr class="divider">
+  <main>
+  <article class="recipe pdf-gate" data-recipe="Quinoa Risotto with Jerusalem Artichoke and Black Garlic" data-free="5">
+    <div class="w rh"><div class="in">
+      <span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/quinorissotto_artichoke_garlicpuree.png" alt="Quinoa Risotto with Jerusalem Artichoke and Black Garlic" fetchpriority="high" decoding="async"></span>
+      <h1 class="bubble" style="--f:14.6">Quinoa <br>Risotto <span class="rest">with Jerusalem Artichoke and Black Garlic</span></h1>
+      <div class="tx">
+        <p class="when"><b>1 hr</b><span>start to finish, 4 parts</span></p>
+        <p class="d">A refined plant-based risotto featuring nutty quinoa cooked to creamy perfection, paired with roasted Jerusalem artichokes and umami-rich black garlic purée.</p>
+        <p class="m">Serves 4</p>
+        <button type="button" class="start" data-cook="hero" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>Start Cook Mode<small>Cook the first ticket right here</small></span></button>
+      </div>
+    </div></div>
 
-    <div class="ad-block">
-      <div id="ad-widget">
-  <ins class="adsbygoogle"
-       style="display:block; width:100%; height:50px;"
-       data-ad-client="ca-pub-2497070669800198"
-       data-ad-slot="1654935049">
-  </ins>
-</div>
+    <div class="w">
+      <section class="stk"><h2>Four tickets to dinner</h2><details class="tick" data-part="1" data-tone="#fff4e0" style="--c:#fff4e0" open><summary><span class="no">1</span><span class="nm"><b>Quinoa Risotto Base</b><small>5 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><ul class="ing-list"><li id="i1-1"><b>250 g</b> <span>White quinoa</span><small>, rinsed</small></li><li id="i1-2"><b>2 tbsp</b> <span>Olive oil</span></li><li id="i1-3"><b>2</b> <span>Shallots</span><small>, finely chopped</small></li><li id="i1-4"><b>100 mL</b> <span>Dry white wine</span></li><li id="i1-5"><b>600–700 mL</b> <span>Vegetable stock</span><small>, kept warm</small></li><li id="i1-6"><b>30 g</b> <span>Unsalted butter or olive oil</span><small>, for finishing</small></li><li id="i1-7"><b>30 g</b> <span>Parmesan or vegan alternative</span><small>, finely grated</small></li><li id="i1-8"><span>Salt</span><small>, to taste</small></li><li id="i1-9"><span>White pepper</span><small>, to taste</small></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s1-1" data-use="2 3 6" data-timers=""><i>1</i><div><p class="t">Heat olive oil in a risotto pan over medium heat. Add shallots and cook until translucent.</p></div></li><li id="s1-2" data-use="1" data-timers="120:2 min"><i>2</i><div><p class="t">Add rinsed quinoa and toast lightly for <b>2–3 minutes</b>.</p></div></li><li id="s1-3" data-use="4" data-timers=""><i>3</i><div><p class="t">Deglaze with white wine and reduce until nearly dry.</p></div></li><li id="s1-4" data-use="1 5" data-timers="1200:20 min"><i>4</i><div><p class="t">Add warm vegetable stock one ladle at a time, stirring occasionally until quinoa is tender and creamy (about <b>20 minutes</b>).</p></div></li><li id="s1-5" data-use="6 7 8 9" data-timers=""><i>5</i><div><p class="t">Finish with butter and Parmesan (or vegan substitute). Season to taste with salt and pepper.</p></div></li></ol></div></div></details><details class="tick" data-part="2" data-tone="#fcd4aa" style="--c:#fcd4aa"><summary><span class="no">2</span><span class="nm"><b>Roasted Jerusalem Artichokes</b><small>4 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><ul class="ing-list"><li id="i2-1"><b>400 g</b> <span>Jerusalem artichokes</span><small>, washed and halved</small></li><li id="i2-2"><b>2 tbsp</b> <span>Olive oil</span></li><li id="i2-3"><b>2</b> <span>Thyme sprigs</span></li><li id="i2-4"><span>Salt</span><small>, to taste</small></li><li id="i2-5"><span>Black pepper</span><small>, to taste</small></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s2-1" data-use="" data-timers=""><i>1</i><div><p class="t">Preheat oven to <b>200°C</b> (<b>400°F</b>).</p></div></li><li id="s2-2" data-use="1 2 3 4 5" data-timers=""><i>2</i><div><p class="t">Toss artichokes with olive oil, thyme, salt, and pepper.</p></div></li><li id="s2-3" data-use="" data-timers="1500:25 min"><i>3</i><div><p class="t">Roast for <b>25–30 minutes</b> until golden and tender.</p></div></li><li id="s2-4" data-use="3" data-timers=""><i>4</i><div><p class="t">Remove thyme sprigs before plating.</p></div></li></ol></div></div></details><details class="tick" data-part="3" data-tone="#f9ac68" style="--c:#f9ac68"><summary><span class="no">3</span><span class="nm"><b>Black Garlic Purée</b><small>3 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><ul class="ing-list"><li id="i3-1"><b>6–8</b> <span>Black garlic cloves</span></li><li id="i3-2"><b>50–80 mL</b> <span>Water or vegetable stock</span></li><li id="i3-3"><b>1 tbsp</b> <span>Olive oil</span></li><li id="i3-4"><b>1 tsp</b> <span>Lemon juice</span></li><li id="i3-5"><span>Salt</span><small>, to taste</small></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s3-1" data-use="1 2 3 4" data-timers=""><i>1</i><div><p class="t">Blend black garlic, olive oil, and lemon juice, adding water gradually until smooth and glossy.</p></div></li><li id="s3-2" data-use="" data-timers=""><i>2</i><div><p class="t">Pass through fine mesh strainer for an ultra-smooth texture.</p></div></li><li id="s3-3" data-use="" data-timers=""><i>3</i><div><p class="t">Keep warm or gently reheat before serving.</p></div></li></ol></div></div></details><details class="tick" data-part="4" data-tone="#f58220" style="--c:#f58220"><summary><span class="no">4</span><span class="nm"><b>Put it together</b><small>4 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><ul class="ing-list"><li id="i4-1"><span>Quinoa Risotto</span><small>, see sub-recipe</small></li><li id="i4-2"><span>Jerusalem artichokes</span><small>, see sub-recipe</small></li><li id="i4-3"><span>Black Garlic Puree</span><small>, see sub-recipe</small></li><li id="i4-4"><span>Micro herbs</span><small>, for garnish</small></li><li id="i4-5"><span>Extra virgin olive oil</span><small>, for finishing drizzle</small></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s4-1" data-use="1" data-timers=""><i>1</i><div><p class="t">Spoon quinoa risotto onto the center of a warm plate.</p></div></li><li id="s4-2" data-use="2" data-timers=""><i>2</i><div><p class="t">Arrange roasted Jerusalem artichokes elegantly on top.</p></div></li><li id="s4-3" data-use="3" data-timers=""><i>3</i><div><p class="t">Add dots or a swirl of black garlic purée around the plate.</p></div></li><li id="s4-4" data-use="4 5" data-timers=""><i>4</i><div><p class="t">Finish with micro herbs and a drizzle of olive oil.</p></div></li></ol></div></div></details></section>
+      <section class="why"><h2>The part that matters</h2><p>Quinoa isn&#x27;t rice, but treating it with risotto&#x27;s slow, stirred-liquid technique still coaxes a creamy starch release from the grain — it just needs a lighter hand since quinoa cooks faster than arborio. Black garlic&#x27;s fermented sweetness is doing the heavy lifting here, standing in for the usual butter-and-parmesan richness against the earthy artichoke.</p></section>
+      <section class="gear"><h2>Gear</h2><p>“Shop” links can pay Yes Chef a commission, at no extra cost to you.</p><ul><li><span>Food Scale</span><a href="https://www.amazon.com/dp/B0DNVQC8Q3?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Food Scale" aria-label="Shop for Food Scale">Shop</a></li><li><span>High-speed blender</span><a href="https://www.amazon.com/dp/B00939I7EK?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="High-speed blender" aria-label="Shop for High-speed blender">Shop</a></li><li><span>Fine mesh strainer</span><a href="https://www.amazon.com/dp/B0CQVL95YH?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Fine mesh strainer" aria-label="Shop for Fine mesh strainer">Shop</a></li><li><span>Saucepan or risotto pan</span><a href="https://www.amazon.com/dp/B09S15HT32?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Saucepan or risotto pan" aria-label="Shop for Saucepan or risotto pan">Shop</a></li></ul></section>
+      
+      <p class="credit">Adapted from Noma (Copenhagen). Inspiring chef: René Redzepi.</p>
+      <a class="pdf" data-placement="pdf_cta" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">Print or save this recipe as a PDF, in the app</a>
 
-    </div>
+      <div class="ad-block">
+        <ins class="adsbygoogle" style="display:block;width:100%;height:50px" data-ad-client="ca-pub-2497070669800198" data-ad-slot="1654935049"></ins>
+      </div>
 
     <a class="house-ad" href="https://nuggget.app/" target="_blank" rel="noopener sponsored">
       <span class="house-ad-text">
@@ -280,102 +249,41 @@
       <span class="house-ad-by">Safe House Studio</span>
     </a>
 
-    <hr class="divider-double">
+      <section class="related" aria-label="Related recipes"><h2 class="section-heading">More Main Courses</h2><div class="related-grid"><a class="grid-card" href="/recipes/buckwheat-brioche-with-cultured-butter/" data-minutes="1650"><span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/BuckwheatBrioche.webp" alt="" loading="lazy" decoding="async"></span><span class="grid-card-body"><span class="grid-card-name">Buckwheat Brioche with Cultured Butter</span><span class="grid-card-when"><b>1 day</b> 3 parts</span><span class="grid-card-desc">A nutty, deeply aromatic buckwheat brioche paired with tangy house-cultured butter.</span></span></a><a class="grid-card" href="/recipes/malted-barley-flatbread-with-wildflower-butter/" data-minutes="55"><span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/MaltedBarleyFlatbread_FlowerButter.jpg" alt="" loading="lazy" decoding="async"></span><span class="grid-card-body"><span class="grid-card-name">Malted Barley Flatbread with Wildflower Butter</span><span class="grid-card-when"><b>55 min</b> 2 parts</span><span class="grid-card-desc">Primitive-style flatbread using malted barley flour, served with aromatic wildflower butter.</span></span></a><a class="grid-card" href="/recipes/rib-eye-mushroom-puree-and-beef-tea/" data-minutes="445"><span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/rubeye_mushroompuree_beeftea.png" alt="" loading="lazy" decoding="async"></span><span class="grid-card-body"><span class="grid-card-name">Rib-eye, mushroom purée and beef tea</span><span class="grid-card-when"><b>7.5 hr</b> 4 parts</span><span class="grid-card-desc">Seared rib-eye and slow-cooked beef over silky mushroom purée, with golden bacon potato cakes on the side.</span></span></a><a class="grid-card" href="/recipes/roasted-chicken-with-wild-mushrooms-and-sherry-reduction/" data-minutes="135"><span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/RoastedChicken_WildMushroom_SherryReduction.png" alt="" loading="lazy" decoding="async"></span><span class="grid-card-body"><span class="grid-card-name">Roasted Chicken with Wild Mushrooms and Sherry Reduction</span><span class="grid-card-when"><b>2 hr</b> 4 parts</span><span class="grid-card-desc">A refined take on classic roast chicken — perfectly crisped skin, tender meat, and a luxurious sherry reduction paired with earthy wild mushrooms.</span></span></a></div><a class="related-all" href="/#cat-main">See all Main Courses &rsaquo;</a></section>
 
-    <div class="sub-recipe"><h3>Quinoa Risotto Base</h3><h4>Ingredients:</h4><ul><li>250 g – White quinoa (rinsed)</li>
-<li>2 tbsp – Olive oil</li>
-<li>2 – Shallots (finely chopped)</li>
-<li>100 mL – Dry white wine</li>
-<li>600–700 mL – Vegetable stock (kept warm)</li>
-<li>30 g – Unsalted butter or olive oil (for finishing)</li>
-<li>30 g – Parmesan or vegan alternative (finely grated)</li>
-<li>Salt (to taste)</li>
-<li>White pepper (to taste)</li></ul><h4>Steps:</h4><ol><li>Heat olive oil in a risotto pan over medium heat. Add shallots and cook until translucent.</li>
-<li>Add rinsed quinoa and toast lightly for 2–3 minutes.</li>
-<li>Deglaze with white wine and reduce until nearly dry.</li>
-<li>Add warm vegetable stock one ladle at a time, stirring occasionally until quinoa is tender and creamy (about 20 minutes).</li>
-<li>Finish with butter and Parmesan (or vegan substitute). Season to taste with salt and pepper.</li></ol></div><div class="sub-recipe"><h3>Roasted Jerusalem Artichokes</h3><h4>Ingredients:</h4><ul><li>400 g – Jerusalem artichokes (washed and halved)</li>
-<li>2 tbsp – Olive oil</li>
-<li>2 – Thyme sprigs</li>
-<li>Salt (to taste)</li>
-<li>Black pepper (to taste)</li></ul><h4>Steps:</h4><ol><li>Preheat oven to 200°C (400°F).</li>
-<li>Toss artichokes with olive oil, thyme, salt, and pepper.</li>
-<li>Roast for 25–30 minutes until golden and tender.</li>
-<li>Remove thyme sprigs before plating.</li></ol></div><div class="sub-recipe"><h3>Black Garlic Purée</h3><h4>Ingredients:</h4><ul><li>6–8 – Black garlic cloves</li>
-<li>50–80 mL – Water or vegetable stock</li>
-<li>1 tbsp – Olive oil</li>
-<li>1 tsp – Lemon juice</li>
-<li>Salt (to taste)</li></ul><h4>Steps:</h4><ol><li>Blend black garlic, olive oil, and lemon juice, adding water gradually until smooth and glossy.</li>
-<li>Pass through fine mesh strainer for an ultra-smooth texture.</li>
-<li>Keep warm or gently reheat before serving.</li></ol></div>
-
-    <section class="related" aria-label="Related recipes"><h2 class="section-heading">More Main Courses</h2><div class="related-grid"><a class="grid-card" href="/recipes/buckwheat-brioche-with-cultured-butter/"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/BuckwheatBrioche.webp" alt="Buckwheat Brioche with Cultured Butter" loading="lazy" width="320" height="200"><span class="grid-card-body"><span class="grid-card-name">Buckwheat Brioche with Cultured Butter</span><span class="grid-card-desc">A nutty, deeply aromatic buckwheat brioche paired with tangy house-cultured butter.</span></span></a><a class="grid-card" href="/recipes/malted-barley-flatbread-with-wildflower-butter/"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/MaltedBarleyFlatbread_FlowerButter.jpg" alt="Malted Barley Flatbread with Wildflower Butter" loading="lazy" width="320" height="200"><span class="grid-card-body"><span class="grid-card-name">Malted Barley Flatbread with Wildflower Butter</span><span class="grid-card-desc">Primitive-style flatbread using malted barley flour, served with aromatic wildflower butter.</span></span></a><a class="grid-card" href="/recipes/rib-eye-mushroom-puree-and-beef-tea/"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/rubeye_mushroompuree_beeftea.png" alt="Rib-eye, mushroom purée and beef tea" loading="lazy" width="320" height="200"><span class="grid-card-body"><span class="grid-card-name">Rib-eye, mushroom purée and beef tea</span><span class="grid-card-desc">Seared rib-eye and slow-cooked beef over silky mushroom purée, with golden bacon potato cakes on the side.</span></span></a><a class="grid-card" href="/recipes/roasted-chicken-with-wild-mushrooms-and-sherry-reduction/"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/RoastedChicken_WildMushroom_SherryReduction.png" alt="Roasted Chicken with Wild Mushrooms and Sherry Reduction" loading="lazy" width="320" height="200"><span class="grid-card-body"><span class="grid-card-name">Roasted Chicken with Wild Mushrooms and Sherry Reduction</span><span class="grid-card-desc">A refined take on classic roast chicken — perfectly crisped skin, tender meat, and a luxurious sherry reduction paired with earthy wild mushrooms.</span></span></a></div><a class="related-all" href="/#cat-main">See all Main Courses &rsaquo;</a></section>
-
-    <details>
-      <summary>More Info</summary>
-      <p class="disclaimer-text">Disclaimer: The information and recipes provided within this application are intended for general informational and personal use only. Yes Chef makes no guarantees regarding accuracy, ingredient safety, or cooking outcomes. Users are responsible for checking allergen information, food safety temperatures, and proper handling of all ingredients. By using this app, you acknowledge that Yes Chef and its contributors are not liable for any adverse reactions, injuries, or results that may occur.</p>
-    </details>
-  </article>
- 
-  <footer>
-    <nav class="footer-nav">
-      <a href="https://instagram.com/yeschefbychris/" target="_blank" rel="noopener" class="footer-link">
-        <img src="/icons/instagram.png" alt="Instagram"><span>IG</span>
-      </a>
-      <a href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener" class="footer-link">
-        <img src="/icons/applelogosmall.png" alt="App Store"><span>App</span>
-      </a>
-    </nav>
-    <div class="footer-text-links">
-      <a href="/legal/privacy.html" class="footer-text-link">Privacy Policy</a>
-      <a href="/legal/terms.html" class="footer-text-link">Terms of Use</a>
-      <a href="/about.html" class="footer-text-link">About &amp; Contact</a>
+      <details class="more">
+        <summary>More info</summary>
+        <p>Disclaimer: The information and recipes provided within this application are intended for general informational and personal use only. Yes Chef makes no guarantees regarding accuracy, ingredient safety, or cooking outcomes. Users are responsible for checking allergen information, food safety temperatures, and proper handling of all ingredients. By using this app, you acknowledge that Yes Chef and its contributors are not liable for any adverse reactions, injuries, or results that may occur.</p>
+      </details>
+      <footer>
+        <a href="https://instagram.com/yeschefbychris/" target="_blank" rel="noopener">Instagram</a>
+        <a data-placement="footer" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">App Store</a>
+        <a href="/legal/privacy.html">Privacy policy</a>
+        <a href="/legal/terms.html">Terms of use</a>
+        <a href="/about.html">About and contact</a>
+      </footer>
     </div>
-  </footer>
- 
-  <!-- Initialize each ad unit individually -->
-  <script>
-    window.addEventListener("load", function () {
-      var ads = document.querySelectorAll(".adsbygoogle");
-      ads.forEach(function(ad) {
-        try {
-          (adsbygoogle = window.adsbygoogle || []).push({});
-        } catch (e) {
-          console.warn("AdSense push failed:", e);
-        }
-      });
-    });
-  </script>
+  </article>
+  </main>
+  <div class="low" id="low" hidden><button type="button" class="start" data-cook="sticky" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>Start Cook Mode<small>Cook the first ticket right here</small></span></button></div>
+</div>
 
-  <!-- Share button -->
-  <script>
-    function showToast(msg) {
-      var toast = document.getElementById('site-toast');
-      if (!toast) {
-        toast = document.createElement('div');
-        toast.id = 'site-toast';
-        toast.className = 'toast';
-        document.body.appendChild(toast);
-      }
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(toast._hideTimer);
-      toast._hideTimer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
-    }
-
-    function shareRecipe() {
-      var url = window.location.href;
-      var title = document.querySelector('.header-title').textContent.trim();
-
-      if (navigator.share) {
-        navigator.share({ title: title, text: title, url: url }).catch(function () {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(function () {
-          showToast('Link copied!');
-        }).catch(function () {});
-      }
-    }
-  </script>
- 
+<!-- Cook Mode. pass.js fills in the step; the hand-over to the app is here so its link gets tagged like the others. -->
+<div class="ck" id="ck" role="dialog" aria-modal="true" aria-label="Cook Mode" hidden>
+  <div class="ctop"><button type="button" data-act="close" aria-label="Close Cook Mode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><b>Quinoa Risotto with Jerusalem Artichoke and Black Garlic</b><button type="button" data-act="say" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4ZM17 9a4 4 0 0 1 0 6M19.500 6.500a8 8 0 0 1 0 11"/></svg><span>Read aloud</span></button></div>
+  <div class="seg" id="ck-seg" role="img"></div>
+  <div class="tray" id="ck-tray"></div>
+  <div class="main">
+    <div class="hang" id="ck-hang"><div class="under" id="ck-under"></div><div class="paper" id="ck-paper" tabindex="0"></div></div>
+    <div class="gate" id="ck-gate" hidden>
+      <h2 tabindex="-1">One ticket down, 3 to go.</h2>
+      <p>That’s Cook Mode. In the app it reads each step aloud, listens for “next” and keeps every timer.</p>
+      <a class="go" data-placement="cook_gate" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">Finish it in the app, first cook free</a>
+      <button type="button" data-act="close">Keep reading here</button>
+      <small>The recipes stay free. After your first cook, Cook Mode is a one-time unlock.</small>
+    </div>
+  </div>
+  <div class="ft" id="ck-ft"><button type="button" data-act="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" data-act="next">Next</button></div>
+</div>
 </body>
 </html>

@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f58220">
 
   <!-- PostHog analytics -->
   <script>
@@ -27,133 +28,14 @@
   <meta name="twitter:image" content="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/PinWheelLasagna.png">
   <link rel="icon" type="image/png" href="/assets/Photos/YesChefLogo-square.png">
   <link rel="apple-touch-icon" href="/assets/Photos/YesChefLogo-square.png">
+  <link rel="preload" as="image" href="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/PinWheelLasagna.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
- 
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/pass/pass.css">
+
   <!-- AdSense script — load once, in <head> -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2497070669800198" crossorigin="anonymous"></script>
- 
-  <style>
-    :root{--black:#000;--dark-card:#111;--dark-wine:#2b2b2b;--dark-wine-deep:#1a1a1a;--border:rgba(255,255,255,0.08);--orange:#F58220;--white:#fff;--white-dim:rgba(255,255,255,0.6);--radius:12px;--font-display:'Playfair Display',serif;--font-body:'DM Sans',sans-serif}
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    body{background:var(--black);color:var(--white);font-family:var(--font-body);font-weight:300;min-height:100vh;overflow-x:hidden}
-    header{position:sticky;top:0;z-index:1000;background:rgba(0,0,0,0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
-    .header-left{display:flex;align-items:center;gap:14px}
-    .back-btn{display:flex;align-items:center;background:none;border:none;cursor:pointer;color:var(--white);padding:4px;opacity:.8;transition:opacity .2s;text-decoration:none}
-    .back-btn:hover{opacity:1}
-    .back-btn svg{width:22px;height:22px}
-    .header-left{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
-    .header-title{font-size:16px;font-weight:500;line-height:1.2;white-space:normal;overflow:visible;max-width:none}
-    .header-right{display:flex;align-items:center;gap:14px;flex-shrink:0}
-    .share-btn{display:flex;align-items:center;background:none;border:none;cursor:pointer;color:var(--white);padding:4px;opacity:.8;transition:opacity .2s}
-    .share-btn:hover{opacity:1}
-    .share-btn svg{width:22px;height:22px}
-    .header-logo-link img{width:40px;height:40px;object-fit:contain;display:block}
-    .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(20,20,20,.95);color:var(--white);padding:10px 18px;border-radius:24px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:2000;border:1px solid var(--border)}
-    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-    .recipe-wrap{max-width:720px;margin:0 auto;padding:0 16px 160px}
-    .recipe-hero-img{width:100%;max-height:320px;object-fit:cover;border-radius:var(--radius);display:block;margin:20px 0 16px}
-    .recipe-meta{font-size:14px;font-style:italic;color:var(--white-dim);line-height:1.6;margin-bottom:12px}
-    .recipe-source{font-size:16px;font-style:italic;line-height:1.65;margin-bottom:10px}
-    .recipe-chef{font-size:16px;font-style:italic;line-height:1.65;margin-bottom:10px}
-    .recipe-description{font-size:16px;line-height:1.65;margin-bottom:10px}
-    .recipe-headnote{font-size:15px;line-height:1.7;color:var(--white-dim);margin-bottom:14px;font-family:var(--font-display);font-style:italic}
-    .divider{border:none;border-top:1px solid var(--border);margin:18px 0}
-    .recipe-yield{font-size:15px;margin-bottom:20px}
-    .divider{border:none;border-top:1px solid var(--border);margin:10px 0}
-    .section-heading{font-size:18px;font-weight:700;margin-bottom:10px}
-    .ing-list{list-style:none;margin-bottom:4px}
-    .ing-list li{font-size:15px;line-height:1.5;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
-    .ing-list li::before{content:'• ';color:var(--white-dim)}
-    .steps-list{list-style:none}
-    .steps-list li{font-size:15px;line-height:1.65;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;gap:12px}
-    .step-num{flex-shrink:0;color:var(--orange);font-weight:500;min-width:22px}
-    .divider-double{border:none;height:6px;margin:10px 0;background:repeating-linear-gradient(to bottom,var(--border),var(--border) 1px,transparent 1px,transparent 4px,var(--border) 4px,var(--border) 5px)}
-    .tools-list{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin-bottom:4px}
-    .tool-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:20px;font-size:14px;border:1px solid var(--border);color:var(--white)}
-    .tool-chip.has-link{background:rgba(245,130,32,0.12);border-color:rgba(245,130,32,0.6);color:var(--orange);font-weight:600;text-decoration:none}
-    .tool-chip svg{width:15px;height:15px;flex-shrink:0}
-    .affiliate-link{color:var(--orange);font-weight:500;text-decoration:underline;margin-left:8px}
-    .affiliate-disclosure{font-size:12px;font-style:italic;color:rgba(255,255,255,.3);text-align:center;margin:14px 0;line-height:1.4}
-    .sommelier-block{background:linear-gradient(135deg,var(--dark-wine),var(--dark-wine-deep));border-radius:var(--radius);padding:18px;margin:18px 0;box-shadow:0 3px 12px rgba(0,0,0,.6)}
-    .sommelier-header{display:flex;align-items:center;gap:8px;margin-bottom:14px}
-    .sommelier-title{font-size:17px;font-weight:700}
-    .wine-item{margin-bottom:10px}
-    .wine-name{font-size:15px;font-weight:600;margin-bottom:3px}
-    .wine-name::before{content:'• '}
-    .wine-notes{font-size:13px;color:rgba(255,255,255,.75);padding-left:14px;line-height:1.4}
-    .sub-recipe{margin-bottom:24px}
-    .sub-recipe-name{font-size:16px;font-weight:700;margin-bottom:4px}
-    .sub-recipe-yield{font-size:13px;font-style:italic;color:var(--white-dim);margin-bottom:8px}
-    .sub-label{font-size:14px;font-weight:600;color:var(--white-dim);margin:10px 0 4px}
-    details{margin-top:24px}
-    summary{font-size:14px;color:rgba(255,255,255,.4);cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;user-select:none}
-    summary::-webkit-details-marker{display:none}
-    summary::after{content:'›';font-size:16px;transition:transform .2s}
-    details[open] summary::after{transform:rotate(90deg)}
-    .disclaimer-text{font-size:12px;color:rgba(255,255,255,.35);line-height:1.5;margin-top:10px}
-    footer{position:fixed;bottom:0;left:0;right:0;z-index:900}
-    .footer-nav{background:rgba(20,20,20,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.1);box-shadow:0 -4px 15px rgba(0,0,0,.2);display:flex;justify-content:center;align-items:center;gap:40px;padding:10px 20px}
-    .footer-link{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:rgba(255,255,255,.7);font-size:10px;font-family:var(--font-body);transition:color .2s,transform .15s}
-    .footer-link:hover{color:var(--white);transform:translateY(-2px)}
-    .footer-link img{width:22px;height:22px;filter:invert(1);object-fit:contain}
-    .footer-text-links{background:rgba(10,10,10,.88);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.05);display:flex;justify-content:center;gap:24px;padding:7px 20px}
-    .footer-text-link{color:rgba(255,255,255,.3);font-size:10px;font-family:var(--font-body);text-decoration:none;transition:color .2s}
-    .footer-text-link:hover{color:rgba(255,255,255,.7)}
- 
-    /* ── AD BLOCK ── */
-    .ad-block{margin:20px 0;min-height:60px;display:flex;align-items:center;justify-content:center}
-    .adsbygoogle{display:block}
-
-    /* ── APP CTA (mid-page) ── */
-    .app-cta{display:flex;align-items:center;gap:14px;margin:22px 0;padding:16px;background:linear-gradient(135deg,var(--orange),#c9650f);border-radius:var(--radius);text-decoration:none;color:var(--white);box-shadow:0 4px 16px rgba(245,130,32,.28);transition:transform .15s}
-    .app-cta:hover{transform:translateY(-2px)}
-    .app-cta-icon{width:44px;height:44px;border-radius:10px;object-fit:contain;flex-shrink:0;background:rgba(255,255,255,.15)}
-    .app-cta-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-    .app-cta-title{font-size:15px;font-weight:700;line-height:1.3}
-    .app-cta-sub{font-size:12px;color:rgba(255,255,255,.85)}
-    .app-cta-arrow{font-size:20px;flex-shrink:0;opacity:.85}
-
-    /* ── HOUSE AD (Nuggget) ── */
-    .house-ad{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0;height:78px;padding:0 16px;background:#6fb3ec;border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s}
-    .house-ad:hover{transform:translateY(-1px)}
-    .house-ad-text{display:flex;flex-direction:column;gap:6px;min-width:0}
-    .house-ad-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:30px;line-height:1;letter-spacing:-1px;color:#fffbf5;transform:rotate(-3deg);transform-origin:left center;-webkit-text-stroke:5px #0b3552;paint-order:stroke fill;text-shadow:3px 3px 0 #e5484d,6px 6px 0 #0b3552}
-    .house-ad-sub{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;color:#0b3552;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .house-ad-by{position:absolute;left:16px;bottom:3px;font-size:8px;font-weight:700;color:#325a7b}
-    .house-ad-cta{position:relative;flex-shrink:0;width:104px;height:34px;margin-bottom:11px;align-self:flex-end}
-    .house-ad-btn{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:#f5a623;border:2px solid #0b3552;border-radius:9px;box-shadow:0 3px 0 #0b3552;font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;color:#0b3552}
-    .house-ad-pop{position:absolute;left:0;right:0;bottom:100%;height:44px;overflow:hidden;pointer-events:none}
-    .house-ad-pop img{position:absolute;top:44px;width:38px;height:38px;animation:ha-pop 4.8s ease-in-out infinite}
-    .house-ad-pop img:nth-child(1){left:2px}
-    .house-ad-pop img:nth-child(2){left:33px;animation-delay:1.6s}
-    .house-ad-pop img:nth-child(3){left:64px;animation-delay:3.2s}
-    @keyframes ha-pop{0%,34%,100%{transform:translateY(0)}17%{transform:translateY(-30px)}}
-    @media (prefers-reduced-motion:reduce){.house-ad-pop img{animation:none}.house-ad-pop img:nth-child(2){transform:translateY(-26px)}}
-    @media (max-width:420px){.house-ad-title{font-size:25px}.house-ad-cta{width:92px}.house-ad-pop img:nth-child(2){left:27px}.house-ad-pop img:nth-child(3){left:56px}}
- 
-    /* Light friction against casual copy-paste of the recipe body. Not a
-       security boundary (JSON-LD, view-source and screenshots still work) —
-       the app's paid Copy/PDF export is the supported way to take a recipe. */
-    .pdf-gate .ing-list,.pdf-gate .steps-list,.pdf-gate .sub-recipe{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-
-    /* ── RELATED RECIPES ── */
-    .related{margin:28px 0 8px}
-    .related-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
-    .related-all{display:inline-block;color:var(--orange);font-size:14px;font-weight:500;text-decoration:none}
-    .related-all:hover{text-decoration:underline}
-    .grid-card{display:flex;flex-direction:column;background:var(--dark-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:var(--white);transition:transform .2s,border-color .2s}
-    .grid-card:hover{transform:translateY(-3px);border-color:var(--orange)}
-    .grid-card img{width:100%;height:130px;object-fit:cover;display:block}
-    .grid-card-noimg{width:100%;height:130px;background:#1a1a1a}
-    .grid-card-body{display:flex;flex-direction:column;gap:4px;padding:10px}
-    .grid-card-name{font-size:14px;font-weight:500;line-height:1.3}
-    .grid-card-desc{font-size:12px;font-style:italic;color:var(--white-dim);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-    @media(min-width:600px){.related-grid{grid-template-columns:repeat(4,1fr)}}
-    @media(min-width:600px){.recipe-hero-img{max-height:400px}.header-title{max-width:360px}}
-    @media(min-width:900px){header{padding:12px 40px}.recipe-wrap{padding:0 24px 160px}}
-  </style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -162,8 +44,9 @@
   "description": "A rolled lasagna pinwheel filled with sausage bolognese, besciamella, mozzarella, and Parmigiano-Reggiano, baked in tomato sauce and finished with robiolina.",
   "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/",
   "author": {
-    "@type": "Person",
-    "name": "Angie Rito & Scott Tacinelli"
+    "@type": "Organization",
+    "name": "Yes Chef!",
+    "url": "https://tryyeschef.app"
   },
   "publisher": {
     "@type": "Organization",
@@ -174,135 +57,259 @@
   "keywords": "pasta, lasagna, dinner, italian",
   "recipeYield": "16 pinwheels (serves 8-10)",
   "recipeIngredient": [
+    "10 ounces All-purpose or '00' flour",
+    "3 Large Egg Yolk",
+    "2 Large Egg",
+    "½ cup (1 stick) Unsalted butter (cubed)",
+    "1 head Garlic (halved horizontally)",
+    "1/3 cup Shallots (thinly sliced (about 1 medium))",
+    "1 Bay leaf",
+    "1 Thyme sprig",
+    "¼ teaspoon Black peppercorns",
+    "1 teaspoon Kosher salt",
+    "½ cup All-purpose or '00' flour",
+    "2 cups Cold whole milk",
+    "2 Yellow onions (coarsely chopped)",
+    "4 Garlic cloves (peeled)",
+    "5 Celery ribs (coarsely chopped)",
+    "2 Carrots (coarsely chopped)",
+    "4 ounces Pancetta (cut into 1-inch cubes)",
+    "1 pound Sweet Italian sausage (casings removed)",
+    "1 pound Ground veal (Ground beef can be used as a substitute)",
+    "3 tablespoons Kosher salt",
+    "2 tablespoons Extra-virgin olive oil",
+    "½ cup Tomato paste",
+    "1 cup White wine",
+    "2 cans (28 oz each) Whole tomatoes (San Marzano DOP)",
+    "2 cups Whole milk",
+    "2 whole Star anise",
+    "2 teaspoons Colatura or fish sauce (Optional, but adds flavor.  Add more to taste)",
+    "1 tablespoon Sugar",
+    "2 tablespoons Fresh lemon juice",
+    "2 cans (28 oz each) Whole San Marzano tomatoes (DOP)",
+    "½ cup Extra-virgin olive oil",
+    "8 Garlic cloves (smashed)",
+    "1 tablespoon + 1 teaspoon Kosher salt",
+    "¼ teaspoon Crushed red pepper flakes",
+    "1 tablespoon Sugar",
+    "2 Basil sprigs",
     "Kosher salt (for the pasta water (see Note))",
-    "8 sheets – Northern-Style Egg Yolk Pasta (12 × 7 inches, see sub-recipe; or use store-bought fresh pasta sheets)",
-    "1 cup + 3 tablespoons – Besciamella (see sub-recipe)",
-    "4 cups – Whole-milk mozzarella cheese (shredded)",
-    "1 cup – Parmigiano-Reggiano cheese (finely grated)",
-    "4 cups – Italian Sausage Bolognese (see sub-recipe)",
-    "2 cups – 10-Minute San Marzano Tomato Sauce (see sub-recipe)",
-    "½ cup – Robiolina cheese or whipped ricotta cheese",
-    "2 tablespoons – Parsley (roughly chopped)",
-    "3 tablespoons – Extra-virgin olive oil (for finishing)"
+    "8 sheets Northern-Style Egg Yolk Pasta (12 × 7 inches, see sub-recipe; or use store-bought fresh pasta sheets)",
+    "1 cup + 3 tablespoons Besciamella (see sub-recipe)",
+    "4 cups Whole-milk mozzarella cheese (shredded)",
+    "1 cup Parmigiano-Reggiano cheese (finely grated)",
+    "4 cups Italian Sausage Bolognese (see sub-recipe)",
+    "2 cups 10-Minute San Marzano Tomato Sauce (see sub-recipe)",
+    "½ cup Robiolina cheese or whipped ricotta cheese",
+    "2 tablespoons Parsley (roughly chopped)",
+    "3 tablespoons Extra-virgin olive oil (for finishing)"
   ],
   "recipeInstructions": [
     {
-      "@type": "HowToStep",
-      "text": "Pour 4 quarts water into a large pot, add 1 cup kosher salt, and boil it over high heat. While it heats, fill a bowl with ice water for an ice bath and cover a sheet pan with parchment."
+      "@type": "HowToSection",
+      "name": "Lasagna Sheet",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Place all ingredients in a bowl and mix until it forms a ball.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s1-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Wrap in plastic wrap and rest for at least 30 minutes.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s1-2"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Use a lasagna roller to make the sheets.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s1-3"
+        }
+      ]
     },
     {
-      "@type": "HowToStep",
-      "text": "Boil one pasta sheet at a time for 15 seconds, chill it for 15 seconds in the ice bath, and dry it on the parchment. Stack the sheets with parchment between them."
+      "@type": "HowToSection",
+      "name": "Besciamella",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Melt the butter and add the shallots, garlic, thyme, bay leaf, peppercorns, and salt. Cook for 2 minutes, until the shallots turn see-through.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s2-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Stir in the flour and toast it for about 5 minutes, until golden. Add the milk, cook 5 minutes more so the sauce thickens, then strain it.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s2-2"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Cool it in the refrigerator. It keeps for 3 days there, or 3 months in the freezer.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s2-3"
+        }
+      ]
     },
     {
-      "@type": "HowToStep",
-      "text": "Turn one sheet so a short side is closest to you. Cover it evenly with ¼ cup besciamella, then 1 cup mozzarella and ¼ cup parmesan."
+      "@type": "HowToSection",
+      "name": "Italian Sausage Bolognese",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Finely chop the carrots, celery, onions, and garlic in a food processor and set them aside. Do the same with the pancetta.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s3-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Combine the sausage and veal, and work in the salt.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s3-2"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Brown the meat in the olive oil for 15 minutes, then take it out. Pour off the extra fat, but leave the browned bits in the pot.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s3-3"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Cook the pancetta for 8–10 minutes, until browned. Add the chopped vegetables and cook for 10–15 minutes, until they are soft and dark.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s3-4"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Stir in the tomato paste and let it caramelize for 5 minutes. Pour in the wine and let it reduce for 5 minutes.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s3-5"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Crush the tomatoes with your hands and add them to the pot with the milk, star anise, and browned meat. Simmer for 2 hours, stirring now and then.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s3-6"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Take out the star anise. Stir in the colatura, lemon juice, and sugar until the sauce comes back together. It keeps for up to 1 week in the refrigerator or 3 months in the freezer.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s3-7"
+        }
+      ]
     },
     {
-      "@type": "HowToStep",
-      "text": "Lay a second pasta sheet over it. Spread on 1 cup Bolognese, stopping 2 inches from the edges, and dab 2 tsp besciamella along the top edge as glue."
+      "@type": "HowToSection",
+      "name": "10-Minute San Marzano Tomato Sauce",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Pulse the tomatoes just enough to break them up. You want them chunky.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s4-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Heat the oil and cook the garlic with the salt for 2 minutes, until golden. Stir in the pepper flakes and tomatoes, bring the sauce to a boil, and take it off the heat.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s4-2"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Stir in the sugar and basil and leave for 5–30 minutes, then lift out the basil and garlic. The sauce keeps for up to 1 week in the refrigerator or 3 months in the freezer.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s4-3"
+        }
+      ]
     },
     {
-      "@type": "HowToStep",
-      "text": "Roll it into a log from the bottom edge up. Set it seam-side down in the refrigerator for 1–2 hours so it firms up."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Do this again until you have 4 rolls. If you're storing them, wrap them tightly in plastic wrap. They keep for 2 days in the refrigerator or 3 months in the freezer."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Heat the oven to 400°F (205°C). Cut each roll into 4 pinwheels, 1¾ inches thick."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Pour the tomato sauce into a 9×13-inch baking dish. Set the 16 pinwheels in it cut-side down, with the rows slightly offset."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Bake for 20–25 minutes, until golden. Spoon on the robiolina, bake for 2–3 minutes more, and finish with the parsley and olive oil."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Serve it right away. Leftovers last up to 4 days in the refrigerator."
+      "@type": "HowToSection",
+      "name": "Put it together",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Pour 4 quarts water into a large pot, add 1 cup kosher salt, and boil it over high heat. While it heats, fill a bowl with ice water for an ice bath and cover a sheet pan with parchment.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s5-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Boil one pasta sheet at a time for 15 seconds, chill it for 15 seconds in the ice bath, and dry it on the parchment. Stack the sheets with parchment between them.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s5-2"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Turn one sheet so a short side is closest to you. Cover it evenly with ¼ cup besciamella, then 1 cup mozzarella and ¼ cup parmesan.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s5-3"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Lay a second pasta sheet over it. Spread on 1 cup Bolognese, stopping 2 inches from the edges, and dab 2 tsp besciamella along the top edge as glue.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s5-4"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Roll it into a log from the bottom edge up. Set it seam-side down in the refrigerator for 1–2 hours so it firms up.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s5-5"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Do this again until you have 4 rolls. If you're storing them, wrap them tightly in plastic wrap. They keep for 2 days in the refrigerator or 3 months in the freezer.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s5-6"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Heat the oven to 400°F (205°C). Cut each roll into 4 pinwheels, 1¾ inches thick.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s5-7"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Pour the tomato sauce into a 9×13-inch baking dish. Set the 16 pinwheels in it cut-side down, with the rows slightly offset.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s5-8"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Bake for 20–25 minutes, until golden. Spoon on the robiolina, bake for 2–3 minutes more, and finish with the parsley and olive oil.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s5-9"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Serve it right away. Leftovers last up to 4 days in the refrigerator.",
+          "url": "https://tryyeschef.app/recipes/pinwheel-lasagna/#s5-10"
+        }
+      ]
     }
   ],
   "image": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/PinWheelLasagna.png",
-  "creditText": "adapted from: Don Angie - NYC",
   "isBasedOn": {
     "@type": "CreativeWork",
     "name": "Don Angie"
-  }
+  },
+  "creditText": "Adapted from: Don Angie - NYC. Inspiring chef: Angie Rito & Scott Tacinelli"
 }
 </script>
   <script src="/assets/js/appstore-track.js" defer></script>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+  <script src="/assets/pass/pass.js" defer></script>
 </head>
 <body>
-  <header>
-    <div class="header-left">
-      <a href="/" class="back-btn" aria-label="Back to home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      </a>
-      <span class="header-title">Pinwheel Lasagna</span>
-    </div>
-    <div class="header-right">
-      <button type="button" class="share-btn" aria-label="Share recipe" onclick="shareRecipe()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-      </button>
-      <a href="/" class="header-logo-link" aria-label="YesChef home">
-        <img src="/assets/Photos/YesChefLogo.png" alt="YesChef">
-      </a>
-    </div>
+<div id="page">
+  <header class="hd w">
+    <a href="/" aria-label="All recipes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a>
+    <a href="/" class="brand"><span class="logo"><img src="/assets/pass/logo.webp" alt="Yes Chef!" width="206" height="240"></span></a>
+    <button type="button" id="share" aria-label="Share recipe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v6h14v-6"/></svg></button>
+    <a class="get" data-placement="header" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">Get the app</a>
   </header>
- 
-  <article class="recipe-wrap pdf-gate" itemscope itemtype="https://schema.org/Recipe">
-    <meta itemprop="name" content="Pinwheel Lasagna">
-    <img class="recipe-hero-img" src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/PinWheelLasagna.png" alt="Pinwheel Lasagna" itemprop="image" loading="eager">
-    <div class="recipe-meta">Source: adapted from: Don Angie - NYC<br>Inspiring Chef: Angie Rito &amp; Scott Tacinelli</div>
-    <p class="recipe-description" itemprop="description">A rolled lasagna pinwheel filled with sausage bolognese, besciamella, mozzarella, and Parmigiano-Reggiano, baked in tomato sauce and finished with robiolina.</p>
-    <p class="recipe-headnote">Don Angie&#x27;s signature move was rolling lasagna into individual spirals instead of stacking it in a pan — every pinwheel gets its own crisp edge and even filling-to-pasta ratio, which a sheet-pan lasagna never quite manages. The robiolina finish is what separates it from a standard baked lasagna: a soft, tangy cheese brushed on at the very end so it stays fresh rather than baking into the sauce.</p>
-    <p class="recipe-yield" itemprop="recipeYield">16 pinwheels (serves 8-10)</p>
-    <hr class="divider">
-    <h2 class="section-heading">Ingredients:</h2><ul class="ing-list" itemprop="recipeIngredient"><li>Kosher salt (for the pasta water (see Note))</li>
-<li>8 sheets – Northern-Style Egg Yolk Pasta (12 × 7 inches, see sub-recipe; or use store-bought fresh pasta sheets)</li>
-<li>1 cup + 3 tablespoons – Besciamella (see sub-recipe)</li>
-<li>4 cups – Whole-milk mozzarella cheese (shredded)</li>
-<li>1 cup – Parmigiano-Reggiano cheese (finely grated)</li>
-<li>4 cups – Italian Sausage Bolognese (see sub-recipe)</li>
-<li>2 cups – 10-Minute San Marzano Tomato Sauce (see sub-recipe)</li>
-<li>½ cup – Robiolina cheese or whipped ricotta cheese</li>
-<li>2 tablespoons – Parsley (roughly chopped)</li>
-<li>3 tablespoons – Extra-virgin olive oil (for finishing)</li></ul>
-    <hr class="divider-double">
-    <hr class="divider"><h2 class="section-heading">Speciality Items:</h2><ul class="tools-list"><li><a href="https://www.amazon.com/dp/B01DBGQR1K?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Pasta Sheet Roller<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B0DNVQC8Q3?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Food Scale<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B0CQVL95YH?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Strainer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li></ul><p class="affiliate-disclosure">Yes Chef! may earn a commission from qualifying purchases made through links on this page.</p>
-    <div class="sommelier-block"><p>🍷Sommelier's Recommendation</p><div class="wine-item"><strong>Chianti Classico Riserva</strong><p>Sangiovese acidity slices through cheese layers.</p></div><div class="wine-item"><strong>Sassicaia Bolgheri</strong><p>Complex, structured, elevates a classic to elite level.</p></div></div>
 
-    <hr class="divider">
-    <h2 class="section-heading">Steps:</h2>
-    <ol class="steps-list" itemprop="recipeInstructions"><li>Pour 4 quarts water into a large pot, add 1 cup kosher salt, and boil it over high heat. While it heats, fill a bowl with ice water for an ice bath and cover a sheet pan with parchment.</li>
-<li>Boil one pasta sheet at a time for 15 seconds, chill it for 15 seconds in the ice bath, and dry it on the parchment. Stack the sheets with parchment between them.</li>
-<li>Turn one sheet so a short side is closest to you. Cover it evenly with ¼ cup besciamella, then 1 cup mozzarella and ¼ cup parmesan.</li>
-<li>Lay a second pasta sheet over it. Spread on 1 cup Bolognese, stopping 2 inches from the edges, and dab 2 tsp besciamella along the top edge as glue.</li>
-<li>Roll it into a log from the bottom edge up. Set it seam-side down in the refrigerator for 1–2 hours so it firms up.</li>
-<li>Do this again until you have 4 rolls. If you&#x27;re storing them, wrap them tightly in plastic wrap. They keep for 2 days in the refrigerator or 3 months in the freezer.</li>
-<li>Heat the oven to 400°F (205°C). Cut each roll into 4 pinwheels, 1¾ inches thick.</li>
-<li>Pour the tomato sauce into a 9×13-inch baking dish. Set the 16 pinwheels in it cut-side down, with the rows slightly offset.</li>
-<li>Bake for 20–25 minutes, until golden. Spoon on the robiolina, bake for 2–3 minutes more, and finish with the parsley and olive oil.</li>
-<li>Serve it right away. Leftovers last up to 4 days in the refrigerator.</li></ol>
-    <a class="app-cta" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener"><img class="app-cta-icon" src="/icons/applelogosmall.png" alt=""><span class="app-cta-text"><span class="app-cta-title">Print or save this recipe as a PDF</span><span class="app-cta-sub">Get the Yes Chef! app: PDF export, copy, and hands-free Cook Mode</span></span><span class="app-cta-arrow">&rsaquo;</span></a>
-    <hr class="divider">
+  <main>
+  <article class="recipe pdf-gate" data-recipe="Pinwheel Lasagna" data-free="3">
+    <div class="w rh"><div class="in">
+      <span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/PinWheelLasagna.png" alt="Pinwheel Lasagna" fetchpriority="high" decoding="async"></span>
+      <h1 class="bubble" style="--f:14.0">Pinwheel <br>Lasagna</h1>
+      <div class="tx">
+        <p class="when"><b>7.5 hr</b><span>start to finish, 5 parts</span></p>
+        <p class="d">A rolled lasagna pinwheel filled with sausage bolognese, besciamella, mozzarella, and Parmigiano-Reggiano, baked in tomato sauce and finished with robiolina.</p>
+        <p class="m">16 pinwheels (serves 8-10)</p>
+        <button type="button" class="start" data-cook="hero" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>Start Cook Mode<small>Cook the first ticket right here</small></span></button>
+      </div>
+    </div></div>
 
-    <div class="ad-block">
-      <div id="ad-widget">
-  <ins class="adsbygoogle"
-       style="display:block; width:100%; height:50px;"
-       data-ad-client="ca-pub-2497070669800198"
-       data-ad-slot="1654935049">
-  </ins>
-</div>
+    <div class="w">
+      <section class="stk"><h2>Five tickets to dinner</h2><details class="tick" data-part="1" data-tone="#fff4e0" style="--c:#fff4e0" open><summary><span class="no">1</span><span class="nm"><b>Lasagna Sheet</b><small>3 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><p class="makes">Yield: 8 sheets</p><ul class="ing-list"><li id="i1-1"><b>10 ounces</b> <span>All-purpose or &#x27;00&#x27; flour</span></li><li id="i1-2"><b>3</b> <span>Large Egg Yolk</span></li><li id="i1-3"><b>2</b> <span>Large Egg</span></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s1-1" data-use="1 2 3" data-timers=""><i>1</i><div><p class="t">Place all ingredients in a bowl and mix until it forms a ball.</p></div></li><li id="s1-2" data-use="" data-timers="1800:30 min"><i>2</i><div><p class="t">Wrap in plastic wrap and rest for at least <b>30 minutes</b>.</p></div></li><li id="s1-3" data-use="" data-timers=""><i>3</i><div><p class="t">Use a lasagna roller to make the sheets.</p></div></li></ol></div></div></details><details class="tick" data-part="2" data-tone="#fdddb9" style="--c:#fdddb9"><summary><span class="no">2</span><span class="nm"><b>Besciamella</b><small>3 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><p class="makes">Yield: 2½ cups</p><ul class="ing-list"><li id="i2-1"><b>½ cup (1 stick)</b> <span>Unsalted butter</span><small>, cubed</small></li><li id="i2-2"><b>1 head</b> <span>Garlic</span><small>, halved horizontally</small></li><li id="i2-3"><b>1/3 cup</b> <span>Shallots</span><small>, thinly sliced (about 1 medium)</small></li><li id="i2-4"><b>1</b> <span>Bay leaf</span></li><li id="i2-5"><b>1</b> <span>Thyme sprig</span></li><li id="i2-6"><b>¼ teaspoon</b> <span>Black peppercorns</span></li><li id="i2-7"><b>1 teaspoon</b> <span>Kosher salt</span></li><li id="i2-8"><b>½ cup</b> <span>All-purpose or &#x27;00&#x27; flour</span></li><li id="i2-9"><b>2 cups</b> <span>Cold whole milk</span></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s2-1" data-use="1 2 3 4 5 6 7" data-timers="120:2 min"><i>1</i><div><p class="t">Melt the butter and add the shallots, garlic, thyme, bay leaf, peppercorns, and salt. Cook for <b>2 minutes</b>, until the shallots turn see-through.</p></div></li><li id="s2-2" data-use="8 9" data-timers="300:5 min"><i>2</i><div><p class="t">Stir in the flour and toast it for about <b>5 minutes</b>, until golden. Add the milk, cook <b>5 minutes</b> more so the sauce thickens, then strain it.</p></div></li><li id="s2-3" data-use="" data-timers=""><i>3</i><div><p class="t">Cool it in the refrigerator. It keeps for 3 days there, or 3 months in the freezer.</p></div></li></ol></div></div></details><details class="tick" data-part="3" data-tone="#fac189" style="--c:#fac189"><summary><span class="no">3</span><span class="nm"><b>Italian Sausage Bolognese</b><small>7 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><ul class="ing-list"><li id="i3-1"><b>2</b> <span>Yellow onions</span><small>, coarsely chopped</small></li><li id="i3-2"><b>4</b> <span>Garlic cloves</span><small>, peeled</small></li><li id="i3-3"><b>5</b> <span>Celery ribs</span><small>, coarsely chopped</small></li><li id="i3-4"><b>2</b> <span>Carrots</span><small>, coarsely chopped</small></li><li id="i3-5"><b>4 ounces</b> <span>Pancetta</span><small>, cut into 1-inch cubes</small></li><li id="i3-6"><b>1 pound</b> <span>Sweet Italian sausage</span><small>, casings removed</small></li><li id="i3-7"><b>1 pound</b> <span>Ground veal</span><small>, Ground beef can be used as a substitute</small></li><li id="i3-8"><b>3 tablespoons</b> <span>Kosher salt</span></li><li id="i3-9"><b>2 tablespoons</b> <span>Extra-virgin olive oil</span></li><li id="i3-10"><b>½ cup</b> <span>Tomato paste</span></li><li id="i3-11"><b>1 cup</b> <span>White wine</span></li><li id="i3-12"><b>2 cans (28 oz each)</b> <span>Whole tomatoes (San Marzano DOP)</span></li><li id="i3-13"><b>2 cups</b> <span>Whole milk</span></li><li id="i3-14"><b>2 whole</b> <span>Star anise</span></li><li id="i3-15"><b>2 teaspoons</b> <span>Colatura or fish sauce</span><small>, Optional, but adds flavor.  Add more to taste</small></li><li id="i3-16"><b>1 tablespoon</b> <span>Sugar</span></li><li id="i3-17"><b>2 tablespoons</b> <span>Fresh lemon juice</span></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s3-1" data-use="1 2 3 4 5" data-timers=""><i>1</i><div><p class="t">Finely chop the carrots, celery, onions, and garlic in a food processor and set them aside. Do the same with the pancetta.</p></div></li><li id="s3-2" data-use="6 7 8" data-timers=""><i>2</i><div><p class="t">Combine the sausage and veal, and work in the salt.</p></div></li><li id="s3-3" data-use="9" data-timers="900:15 min"><i>3</i><div><p class="t">Brown the meat in the olive oil for <b>15 minutes</b>, then take it out. Pour off the extra fat, but leave the browned bits in the pot.</p></div></li><li id="s3-4" data-use="5" data-timers="480:8 min|600:10 min"><i>4</i><div><p class="t">Cook the pancetta for <b>8–10 minutes</b>, until browned. Add the chopped vegetables and cook for <b>10–15 minutes</b>, until they are soft and dark.</p></div></li><li id="s3-5" data-use="10 11 12" data-timers="300:5 min"><i>5</i><div><p class="t">Stir in the tomato paste and let it caramelize for <b>5 minutes</b>. Pour in the wine and let it reduce for <b>5 minutes</b>.</p></div></li><li id="s3-6" data-use="12 13 14" data-timers="7200:2 hr"><i>6</i><div><p class="t">Crush the tomatoes with your hands and add them to the pot with the milk, star anise, and browned meat. Simmer for <b>2 hours</b>, stirring now and then.</p></div></li><li id="s3-7" data-use="14 15 16 17" data-timers=""><i>7</i><div><p class="t">Take out the star anise. Stir in the colatura, lemon juice, and sugar until the sauce comes back together. It keeps for up to 1 week in the refrigerator or 3 months in the freezer.</p></div></li></ol></div></div></details><details class="tick" data-part="4" data-tone="#f8a256" style="--c:#f8a256"><summary><span class="no">4</span><span class="nm"><b>10-Minute San Marzano Tomato Sauce</b><small>3 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><ul class="ing-list"><li id="i4-1"><b>2 cans (28 oz each)</b> <span>Whole San Marzano tomatoes (DOP)</span></li><li id="i4-2"><b>½ cup</b> <span>Extra-virgin olive oil</span></li><li id="i4-3"><b>8</b> <span>Garlic cloves</span><small>, smashed</small></li><li id="i4-4"><b>1 tablespoon + 1 teaspoon</b> <span>Kosher salt</span></li><li id="i4-5"><b>¼ teaspoon</b> <span>Crushed red pepper flakes</span></li><li id="i4-6"><b>1 tablespoon</b> <span>Sugar</span></li><li id="i4-7"><b>2</b> <span>Basil sprigs</span></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s4-1" data-use="1" data-timers=""><i>1</i><div><p class="t">Pulse the tomatoes just enough to break them up. You want them chunky.</p></div></li><li id="s4-2" data-use="1 2 3 4 5" data-timers="120:2 min"><i>2</i><div><p class="t">Heat the oil and cook the garlic with the salt for <b>2 minutes</b>, until golden. Stir in the pepper flakes and tomatoes, bring the sauce to a boil, and take it off the heat.</p></div></li><li id="s4-3" data-use="3 6 7" data-timers="300:5 min"><i>3</i><div><p class="t">Stir in the sugar and basil and leave for <b>5–30 minutes</b>, then lift out the basil and garlic. The sauce keeps for up to 1 week in the refrigerator or 3 months in the freezer.</p></div></li></ol></div></div></details><details class="tick" data-part="5" data-tone="#f58220" style="--c:#f58220"><summary><span class="no">5</span><span class="nm"><b>Put it together</b><small>10 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><ul class="ing-list"><li id="i5-1"><span>Kosher salt</span><small>, for the pasta water (see Note)</small></li><li id="i5-2"><b>8 sheets</b> <span>Northern-Style Egg Yolk Pasta</span><small>, 12 × 7 inches, see sub-recipe; or use store-bought fresh pasta sheets</small></li><li id="i5-3"><b>1 cup + 3 tablespoons</b> <span>Besciamella</span><small>, see sub-recipe</small></li><li id="i5-4"><b>4 cups</b> <span>Whole-milk mozzarella cheese</span><small>, shredded</small></li><li id="i5-5"><b>1 cup</b> <span>Parmigiano-Reggiano cheese</span><small>, finely grated</small></li><li id="i5-6"><b>4 cups</b> <span>Italian Sausage Bolognese</span><small>, see sub-recipe</small></li><li id="i5-7"><b>2 cups</b> <span>10-Minute San Marzano Tomato Sauce</span><small>, see sub-recipe</small></li><li id="i5-8"><b>½ cup</b> <span>Robiolina cheese or whipped ricotta cheese</span></li><li id="i5-9"><b>2 tablespoons</b> <span>Parsley</span><small>, roughly chopped</small></li><li id="i5-10"><b>3 tablespoons</b> <span>Extra-virgin olive oil</span><small>, for finishing</small></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s5-1" data-use="1" data-timers=""><i>1</i><div><p class="t">Pour 4 quarts water into a large pot, add 1 cup kosher salt, and boil it over high heat. While it heats, fill a bowl with ice water for an ice bath and cover a sheet pan with parchment.</p></div></li><li id="s5-2" data-use="2" data-timers=""><i>2</i><div><p class="t">Boil one pasta sheet at a time for <b>15 seconds</b>, chill it for <b>15 seconds</b> in the ice bath, and dry it on the parchment. Stack the sheets with parchment between them.</p></div></li><li id="s5-3" data-use="3 4" data-timers=""><i>3</i><div><p class="t">Turn one sheet so a short side is closest to you. Cover it evenly with ¼ cup besciamella, then 1 cup mozzarella and ¼ cup parmesan.</p></div></li><li id="s5-4" data-use="2 3 6" data-timers=""><i>4</i><div><p class="t">Lay a second pasta sheet over it. Spread on 1 cup Bolognese, stopping 2 inches from the edges, and dab 2 tsp besciamella along the top edge as glue.</p></div></li><li id="s5-5" data-use="" data-timers="3600:1 hr"><i>5</i><div><p class="t">Roll it into a log from the bottom edge up. Set it seam-side down in the refrigerator for <b>1–2 hours</b> so it firms up.</p></div></li><li id="s5-6" data-use="" data-timers=""><i>6</i><div><p class="t">Do this again until you have 4 rolls. If you&#x27;re storing them, wrap them tightly in plastic wrap. They keep for 2 days in the refrigerator or 3 months in the freezer.</p></div></li><li id="s5-7" data-use="" data-timers=""><i>7</i><div><p class="t">Heat the oven to <b>400°F</b> (<b>205°C</b>). Cut each roll into 4 pinwheels, 1¾ inches thick.</p></div></li><li id="s5-8" data-use="7" data-timers=""><i>8</i><div><p class="t">Pour the tomato sauce into a 9×13-inch baking dish. Set the 16 pinwheels in it cut-side down, with the rows slightly offset.</p></div></li><li id="s5-9" data-use="7 8 9 10" data-timers="1200:20 min|120:2 min"><i>9</i><div><p class="t">Bake for <b>20–25 minutes</b>, until golden. Spoon on the robiolina, bake for <b>2–3 minutes</b> more, and finish with the parsley and olive oil.</p></div></li><li id="s5-10" data-use="" data-timers=""><i>10</i><div><p class="t">Serve it right away. Leftovers last up to 4 days in the refrigerator.</p></div></li></ol></div></div></details></section>
+      <section class="why"><h2>The part that matters</h2><p>Don Angie&#x27;s signature move was rolling lasagna into individual spirals instead of stacking it in a pan — every pinwheel gets its own crisp edge and even filling-to-pasta ratio, which a sheet-pan lasagna never quite manages. The robiolina finish is what separates it from a standard baked lasagna: a soft, tangy cheese brushed on at the very end so it stays fresh rather than baking into the sauce.</p></section>
+      <section class="gear"><h2>Gear</h2><p>“Shop” links can pay Yes Chef a commission, at no extra cost to you.</p><ul><li><span>Pasta Sheet Roller</span><a href="https://www.amazon.com/dp/B01DBGQR1K?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Pasta Sheet Roller" aria-label="Shop for Pasta Sheet Roller">Shop</a></li><li><span>Food Scale</span><a href="https://www.amazon.com/dp/B0DNVQC8Q3?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Food Scale" aria-label="Shop for Food Scale">Shop</a></li><li><span>Strainer</span><a href="https://www.amazon.com/dp/B0CQVL95YH?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Strainer" aria-label="Shop for Strainer">Shop</a></li></ul></section>
+      <section class="why"><h2>To drink</h2><p><b>Chianti Classico Riserva</b> Sangiovese acidity slices through cheese layers.</p><p><b>Sassicaia Bolgheri</b> Complex, structured, elevates a classic to elite level.</p></section>
+      <p class="credit">Adapted from: Don Angie - NYC. Inspiring chef: Angie Rito &amp; Scott Tacinelli.</p>
+      <a class="pdf" data-placement="pdf_cta" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">Print or save this recipe as a PDF, in the app</a>
 
-    </div>
+      <div class="ad-block">
+        <ins class="adsbygoogle" style="display:block;width:100%;height:50px" data-ad-client="ca-pub-2497070669800198" data-ad-slot="1654935049"></ins>
+      </div>
 
     <a class="house-ad" href="https://nuggget.app/" target="_blank" rel="noopener sponsored">
       <span class="house-ad-text">
@@ -320,121 +327,41 @@
       <span class="house-ad-by">Safe House Studio</span>
     </a>
 
-    <hr class="divider-double">
+      <section class="related" aria-label="Related recipes"><h2 class="section-heading">More Main Courses</h2><div class="related-grid"><a class="grid-card" href="/recipes/poached-salmon-with-cucumber-spheres-and-dill-air/" data-minutes="110"><span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/poachedsalmon_cucumberspheres_dillfoam.webp" alt="" loading="lazy" decoding="async"></span><span class="grid-card-body"><span class="grid-card-name">Poached Salmon with Cucumber Spheres and Dill Air</span><span class="grid-card-when"><b>2 hr</b> 4 parts</span><span class="grid-card-desc">A delicate modernist seafood dish featuring gently poached salmon, refreshing cucumber spheres, and aromatic dill air for a light yet complex presentation.</span></span></a><a class="grid-card" href="/recipes/post-oak-sovereign-beef-short-rib/" data-minutes="1170"><span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/post-oak-sovereign-beef-short-rib.png" alt="" loading="lazy" decoding="async"></span><span class="grid-card-body"><span class="grid-card-name">Post Oak Sovereign Beef Short Rib</span><span class="grid-card-when"><b>19.5 hr</b> 5 parts</span><span class="grid-card-desc">An elevated Texas barbecue masterpiece featuring post oak smoked beef short rib with black pepper bark, burnt onion molasses glaze, smoked tallow potato silk, ember-charred sweet peppers, and black pepper beef jus.</span></span></a><a class="grid-card" href="/recipes/quinoa-risotto-with-jerusalem-artichoke-and-black-garlic/" data-minutes="75"><span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/quinorissotto_artichoke_garlicpuree.png" alt="" loading="lazy" decoding="async"></span><span class="grid-card-body"><span class="grid-card-name">Quinoa Risotto with Jerusalem Artichoke and Black Garlic</span><span class="grid-card-when"><b>1 hr</b> 4 parts</span><span class="grid-card-desc">A refined plant-based risotto featuring nutty quinoa cooked to creamy perfection, paired with roasted Jerusalem artichokes and umami-rich black garlic purée.</span></span></a><a class="grid-card" href="/recipes/rib-eye-mushroom-puree-and-beef-tea/" data-minutes="445"><span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/rubeye_mushroompuree_beeftea.png" alt="" loading="lazy" decoding="async"></span><span class="grid-card-body"><span class="grid-card-name">Rib-eye, mushroom purée and beef tea</span><span class="grid-card-when"><b>7.5 hr</b> 4 parts</span><span class="grid-card-desc">Seared rib-eye and slow-cooked beef over silky mushroom purée, with golden bacon potato cakes on the side.</span></span></a></div><a class="related-all" href="/#cat-main">See all Main Courses &rsaquo;</a></section>
 
-    <div class="sub-recipe"><h3>Lasagna Sheet</h3><p>Yield: 8 sheets</p><h4>Ingredients:</h4><ul><li>10 ounces – All-purpose or &#x27;00&#x27; flour</li>
-<li>3 – Large Egg Yolk</li>
-<li>2 – Large Egg</li></ul><h4>Steps:</h4><ol><li>Place all ingredients in a bowl and mix until it forms a ball.</li>
-<li>Wrap in plastic wrap and rest for at least 30 minutes.</li>
-<li>Use a lasagna roller to make the sheets.</li></ol></div><div class="sub-recipe"><h3>Besciamella</h3><p>Yield: 2½ cups</p><h4>Ingredients:</h4><ul><li>½ cup (1 stick) – Unsalted butter (cubed)</li>
-<li>1 head – Garlic (halved horizontally)</li>
-<li>1/3 cup – Shallots (thinly sliced (about 1 medium))</li>
-<li>1 – Bay leaf</li>
-<li>1 – Thyme sprig</li>
-<li>¼ teaspoon – Black peppercorns</li>
-<li>1 teaspoon – Kosher salt</li>
-<li>½ cup – All-purpose or &#x27;00&#x27; flour</li>
-<li>2 cups – Cold whole milk</li></ul><h4>Steps:</h4><ol><li>Melt the butter and add the shallots, garlic, thyme, bay leaf, peppercorns, and salt. Cook for 2 minutes, until the shallots turn see-through.</li>
-<li>Stir in the flour and toast it for about 5 minutes, until golden. Add the milk, cook 5 minutes more so the sauce thickens, then strain it.</li>
-<li>Cool it in the refrigerator. It keeps for 3 days there, or 3 months in the freezer.</li></ol></div><div class="sub-recipe"><h3>Italian Sausage Bolognese</h3><h4>Ingredients:</h4><ul><li>2 – Yellow onions (coarsely chopped)</li>
-<li>4 – Garlic cloves (peeled)</li>
-<li>5 – Celery ribs (coarsely chopped)</li>
-<li>2 – Carrots (coarsely chopped)</li>
-<li>4 ounces – Pancetta (cut into 1-inch cubes)</li>
-<li>1 pound – Sweet Italian sausage (casings removed)</li>
-<li>1 pound – Ground veal (Ground beef can be used as a substitute)</li>
-<li>3 tablespoons – Kosher salt</li>
-<li>2 tablespoons – Extra-virgin olive oil</li>
-<li>½ cup – Tomato paste</li>
-<li>1 cup – White wine</li>
-<li>2 cans (28 oz each) – Whole tomatoes (San Marzano DOP)</li>
-<li>2 cups – Whole milk</li>
-<li>2 whole – Star anise</li>
-<li>2 teaspoons – Colatura or fish sauce (Optional, but adds flavor.  Add more to taste)</li>
-<li>1 tablespoon – Sugar</li>
-<li>2 tablespoons – Fresh lemon juice</li></ul><h4>Steps:</h4><ol><li>Finely chop the carrots, celery, onions, and garlic in a food processor and set them aside. Do the same with the pancetta.</li>
-<li>Combine the sausage and veal, and work in the salt.</li>
-<li>Brown the meat in the olive oil for 15 minutes, then take it out. Pour off the extra fat, but leave the browned bits in the pot.</li>
-<li>Cook the pancetta for 8–10 minutes, until browned. Add the chopped vegetables and cook for 10–15 minutes, until they are soft and dark.</li>
-<li>Stir in the tomato paste and let it caramelize for 5 minutes. Pour in the wine and let it reduce for 5 minutes.</li>
-<li>Crush the tomatoes with your hands and add them to the pot with the milk, star anise, and browned meat. Simmer for 2 hours, stirring now and then.</li>
-<li>Take out the star anise. Stir in the colatura, lemon juice, and sugar until the sauce comes back together. It keeps for up to 1 week in the refrigerator or 3 months in the freezer.</li></ol></div><div class="sub-recipe"><h3>10-Minute San Marzano Tomato Sauce</h3><h4>Ingredients:</h4><ul><li>2 cans (28 oz each) – Whole San Marzano tomatoes (DOP)</li>
-<li>½ cup – Extra-virgin olive oil</li>
-<li>8 – Garlic cloves (smashed)</li>
-<li>1 tablespoon + 1 teaspoon – Kosher salt</li>
-<li>¼ teaspoon – Crushed red pepper flakes</li>
-<li>1 tablespoon – Sugar</li>
-<li>2 – Basil sprigs</li></ul><h4>Steps:</h4><ol><li>Pulse the tomatoes just enough to break them up. You want them chunky.</li>
-<li>Heat the oil and cook the garlic with the salt for 2 minutes, until golden. Stir in the pepper flakes and tomatoes, bring the sauce to a boil, and take it off the heat.</li>
-<li>Stir in the sugar and basil and leave for 5–30 minutes, then lift out the basil and garlic. The sauce keeps for up to 1 week in the refrigerator or 3 months in the freezer.</li></ol></div>
-
-    <section class="related" aria-label="Related recipes"><h2 class="section-heading">More Main Courses</h2><div class="related-grid"><a class="grid-card" href="/recipes/poached-salmon-with-cucumber-spheres-and-dill-air/"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/poachedsalmon_cucumberspheres_dillfoam.webp" alt="Poached Salmon with Cucumber Spheres and Dill Air" loading="lazy" width="320" height="200"><span class="grid-card-body"><span class="grid-card-name">Poached Salmon with Cucumber Spheres and Dill Air</span><span class="grid-card-desc">A delicate modernist seafood dish featuring gently poached salmon, refreshing cucumber spheres, and aromatic dill air for a light yet complex presentation.</span></span></a><a class="grid-card" href="/recipes/post-oak-sovereign-beef-short-rib/"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/post-oak-sovereign-beef-short-rib.png" alt="Post Oak Sovereign Beef Short Rib" loading="lazy" width="320" height="200"><span class="grid-card-body"><span class="grid-card-name">Post Oak Sovereign Beef Short Rib</span><span class="grid-card-desc">An elevated Texas barbecue masterpiece featuring post oak smoked beef short rib with black pepper bark, burnt onion molasses glaze, smoked tallow potato silk, ember-charred sweet peppers, and black pepper beef jus.</span></span></a><a class="grid-card" href="/recipes/quinoa-risotto-with-jerusalem-artichoke-and-black-garlic/"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/quinorissotto_artichoke_garlicpuree.png" alt="Quinoa Risotto with Jerusalem Artichoke and Black Garlic" loading="lazy" width="320" height="200"><span class="grid-card-body"><span class="grid-card-name">Quinoa Risotto with Jerusalem Artichoke and Black Garlic</span><span class="grid-card-desc">A refined plant-based risotto featuring nutty quinoa cooked to creamy perfection, paired with roasted Jerusalem artichokes and umami-rich black garlic purée.</span></span></a><a class="grid-card" href="/recipes/rib-eye-mushroom-puree-and-beef-tea/"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/rubeye_mushroompuree_beeftea.png" alt="Rib-eye, mushroom purée and beef tea" loading="lazy" width="320" height="200"><span class="grid-card-body"><span class="grid-card-name">Rib-eye, mushroom purée and beef tea</span><span class="grid-card-desc">Seared rib-eye and slow-cooked beef over silky mushroom purée, with golden bacon potato cakes on the side.</span></span></a></div><a class="related-all" href="/#cat-main">See all Main Courses &rsaquo;</a></section>
-
-    <details>
-      <summary>More Info</summary>
-      <p class="disclaimer-text">Disclaimer: The information and recipes provided within this application are intended for general informational and personal use only. Yes Chef makes no guarantees regarding accuracy, ingredient safety, or cooking outcomes. Users are responsible for checking allergen information, food safety temperatures, and proper handling of all ingredients. By using this app, you acknowledge that Yes Chef and its contributors are not liable for any adverse reactions, injuries, or results that may occur.</p>
-    </details>
-  </article>
- 
-  <footer>
-    <nav class="footer-nav">
-      <a href="https://instagram.com/yeschefbychris/" target="_blank" rel="noopener" class="footer-link">
-        <img src="/icons/instagram.png" alt="Instagram"><span>IG</span>
-      </a>
-      <a href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener" class="footer-link">
-        <img src="/icons/applelogosmall.png" alt="App Store"><span>App</span>
-      </a>
-    </nav>
-    <div class="footer-text-links">
-      <a href="/legal/privacy.html" class="footer-text-link">Privacy Policy</a>
-      <a href="/legal/terms.html" class="footer-text-link">Terms of Use</a>
-      <a href="/about.html" class="footer-text-link">About &amp; Contact</a>
+      <details class="more">
+        <summary>More info</summary>
+        <p>Disclaimer: The information and recipes provided within this application are intended for general informational and personal use only. Yes Chef makes no guarantees regarding accuracy, ingredient safety, or cooking outcomes. Users are responsible for checking allergen information, food safety temperatures, and proper handling of all ingredients. By using this app, you acknowledge that Yes Chef and its contributors are not liable for any adverse reactions, injuries, or results that may occur.</p>
+      </details>
+      <footer>
+        <a href="https://instagram.com/yeschefbychris/" target="_blank" rel="noopener">Instagram</a>
+        <a data-placement="footer" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">App Store</a>
+        <a href="/legal/privacy.html">Privacy policy</a>
+        <a href="/legal/terms.html">Terms of use</a>
+        <a href="/about.html">About and contact</a>
+      </footer>
     </div>
-  </footer>
- 
-  <!-- Initialize each ad unit individually -->
-  <script>
-    window.addEventListener("load", function () {
-      var ads = document.querySelectorAll(".adsbygoogle");
-      ads.forEach(function(ad) {
-        try {
-          (adsbygoogle = window.adsbygoogle || []).push({});
-        } catch (e) {
-          console.warn("AdSense push failed:", e);
-        }
-      });
-    });
-  </script>
+  </article>
+  </main>
+  <div class="low" id="low" hidden><button type="button" class="start" data-cook="sticky" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>Start Cook Mode<small>Cook the first ticket right here</small></span></button></div>
+</div>
 
-  <!-- Share button -->
-  <script>
-    function showToast(msg) {
-      var toast = document.getElementById('site-toast');
-      if (!toast) {
-        toast = document.createElement('div');
-        toast.id = 'site-toast';
-        toast.className = 'toast';
-        document.body.appendChild(toast);
-      }
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(toast._hideTimer);
-      toast._hideTimer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
-    }
-
-    function shareRecipe() {
-      var url = window.location.href;
-      var title = document.querySelector('.header-title').textContent.trim();
-
-      if (navigator.share) {
-        navigator.share({ title: title, text: title, url: url }).catch(function () {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(function () {
-          showToast('Link copied!');
-        }).catch(function () {});
-      }
-    }
-  </script>
- 
+<!-- Cook Mode. pass.js fills in the step; the hand-over to the app is here so its link gets tagged like the others. -->
+<div class="ck" id="ck" role="dialog" aria-modal="true" aria-label="Cook Mode" hidden>
+  <div class="ctop"><button type="button" data-act="close" aria-label="Close Cook Mode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><b>Pinwheel Lasagna</b><button type="button" data-act="say" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4ZM17 9a4 4 0 0 1 0 6M19.500 6.500a8 8 0 0 1 0 11"/></svg><span>Read aloud</span></button></div>
+  <div class="seg" id="ck-seg" role="img"></div>
+  <div class="tray" id="ck-tray"></div>
+  <div class="main">
+    <div class="hang" id="ck-hang"><div class="under" id="ck-under"></div><div class="paper" id="ck-paper" tabindex="0"></div></div>
+    <div class="gate" id="ck-gate" hidden>
+      <h2 tabindex="-1">One ticket down, 4 to go.</h2>
+      <p>That’s Cook Mode. In the app it reads each step aloud, listens for “next” and keeps every timer.</p>
+      <a class="go" data-placement="cook_gate" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">Finish it in the app, first cook free</a>
+      <button type="button" data-act="close">Keep reading here</button>
+      <small>The recipes stay free. After your first cook, Cook Mode is a one-time unlock.</small>
+    </div>
+  </div>
+  <div class="ft" id="ck-ft"><button type="button" data-act="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" data-act="next">Next</button></div>
+</div>
 </body>
 </html>

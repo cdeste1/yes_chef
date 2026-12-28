@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f58220">
 
   <!-- PostHog analytics -->
   <script>
@@ -27,133 +28,14 @@
   <meta name="twitter:image" content="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/dirty_vege_burger_mushroom_demi.png">
   <link rel="icon" type="image/png" href="/assets/Photos/YesChefLogo-square.png">
   <link rel="apple-touch-icon" href="/assets/Photos/YesChefLogo-square.png">
+  <link rel="preload" as="image" href="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/dirty_vege_burger_mushroom_demi.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
- 
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/pass/pass.css">
+
   <!-- AdSense script — load once, in <head> -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2497070669800198" crossorigin="anonymous"></script>
- 
-  <style>
-    :root{--black:#000;--dark-card:#111;--dark-wine:#2b2b2b;--dark-wine-deep:#1a1a1a;--border:rgba(255,255,255,0.08);--orange:#F58220;--white:#fff;--white-dim:rgba(255,255,255,0.6);--radius:12px;--font-display:'Playfair Display',serif;--font-body:'DM Sans',sans-serif}
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    body{background:var(--black);color:var(--white);font-family:var(--font-body);font-weight:300;min-height:100vh;overflow-x:hidden}
-    header{position:sticky;top:0;z-index:1000;background:rgba(0,0,0,0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
-    .header-left{display:flex;align-items:center;gap:14px}
-    .back-btn{display:flex;align-items:center;background:none;border:none;cursor:pointer;color:var(--white);padding:4px;opacity:.8;transition:opacity .2s;text-decoration:none}
-    .back-btn:hover{opacity:1}
-    .back-btn svg{width:22px;height:22px}
-    .header-left{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
-    .header-title{font-size:16px;font-weight:500;line-height:1.2;white-space:normal;overflow:visible;max-width:none}
-    .header-right{display:flex;align-items:center;gap:14px;flex-shrink:0}
-    .share-btn{display:flex;align-items:center;background:none;border:none;cursor:pointer;color:var(--white);padding:4px;opacity:.8;transition:opacity .2s}
-    .share-btn:hover{opacity:1}
-    .share-btn svg{width:22px;height:22px}
-    .header-logo-link img{width:40px;height:40px;object-fit:contain;display:block}
-    .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(20,20,20,.95);color:var(--white);padding:10px 18px;border-radius:24px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:2000;border:1px solid var(--border)}
-    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-    .recipe-wrap{max-width:720px;margin:0 auto;padding:0 16px 160px}
-    .recipe-hero-img{width:100%;max-height:320px;object-fit:cover;border-radius:var(--radius);display:block;margin:20px 0 16px}
-    .recipe-meta{font-size:14px;font-style:italic;color:var(--white-dim);line-height:1.6;margin-bottom:12px}
-    .recipe-source{font-size:16px;font-style:italic;line-height:1.65;margin-bottom:10px}
-    .recipe-chef{font-size:16px;font-style:italic;line-height:1.65;margin-bottom:10px}
-    .recipe-description{font-size:16px;line-height:1.65;margin-bottom:10px}
-    .recipe-headnote{font-size:15px;line-height:1.7;color:var(--white-dim);margin-bottom:14px;font-family:var(--font-display);font-style:italic}
-    .divider{border:none;border-top:1px solid var(--border);margin:18px 0}
-    .recipe-yield{font-size:15px;margin-bottom:20px}
-    .divider{border:none;border-top:1px solid var(--border);margin:10px 0}
-    .section-heading{font-size:18px;font-weight:700;margin-bottom:10px}
-    .ing-list{list-style:none;margin-bottom:4px}
-    .ing-list li{font-size:15px;line-height:1.5;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
-    .ing-list li::before{content:'• ';color:var(--white-dim)}
-    .steps-list{list-style:none}
-    .steps-list li{font-size:15px;line-height:1.65;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;gap:12px}
-    .step-num{flex-shrink:0;color:var(--orange);font-weight:500;min-width:22px}
-    .divider-double{border:none;height:6px;margin:10px 0;background:repeating-linear-gradient(to bottom,var(--border),var(--border) 1px,transparent 1px,transparent 4px,var(--border) 4px,var(--border) 5px)}
-    .tools-list{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin-bottom:4px}
-    .tool-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:20px;font-size:14px;border:1px solid var(--border);color:var(--white)}
-    .tool-chip.has-link{background:rgba(245,130,32,0.12);border-color:rgba(245,130,32,0.6);color:var(--orange);font-weight:600;text-decoration:none}
-    .tool-chip svg{width:15px;height:15px;flex-shrink:0}
-    .affiliate-link{color:var(--orange);font-weight:500;text-decoration:underline;margin-left:8px}
-    .affiliate-disclosure{font-size:12px;font-style:italic;color:rgba(255,255,255,.3);text-align:center;margin:14px 0;line-height:1.4}
-    .sommelier-block{background:linear-gradient(135deg,var(--dark-wine),var(--dark-wine-deep));border-radius:var(--radius);padding:18px;margin:18px 0;box-shadow:0 3px 12px rgba(0,0,0,.6)}
-    .sommelier-header{display:flex;align-items:center;gap:8px;margin-bottom:14px}
-    .sommelier-title{font-size:17px;font-weight:700}
-    .wine-item{margin-bottom:10px}
-    .wine-name{font-size:15px;font-weight:600;margin-bottom:3px}
-    .wine-name::before{content:'• '}
-    .wine-notes{font-size:13px;color:rgba(255,255,255,.75);padding-left:14px;line-height:1.4}
-    .sub-recipe{margin-bottom:24px}
-    .sub-recipe-name{font-size:16px;font-weight:700;margin-bottom:4px}
-    .sub-recipe-yield{font-size:13px;font-style:italic;color:var(--white-dim);margin-bottom:8px}
-    .sub-label{font-size:14px;font-weight:600;color:var(--white-dim);margin:10px 0 4px}
-    details{margin-top:24px}
-    summary{font-size:14px;color:rgba(255,255,255,.4);cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;user-select:none}
-    summary::-webkit-details-marker{display:none}
-    summary::after{content:'›';font-size:16px;transition:transform .2s}
-    details[open] summary::after{transform:rotate(90deg)}
-    .disclaimer-text{font-size:12px;color:rgba(255,255,255,.35);line-height:1.5;margin-top:10px}
-    footer{position:fixed;bottom:0;left:0;right:0;z-index:900}
-    .footer-nav{background:rgba(20,20,20,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.1);box-shadow:0 -4px 15px rgba(0,0,0,.2);display:flex;justify-content:center;align-items:center;gap:40px;padding:10px 20px}
-    .footer-link{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:rgba(255,255,255,.7);font-size:10px;font-family:var(--font-body);transition:color .2s,transform .15s}
-    .footer-link:hover{color:var(--white);transform:translateY(-2px)}
-    .footer-link img{width:22px;height:22px;filter:invert(1);object-fit:contain}
-    .footer-text-links{background:rgba(10,10,10,.88);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.05);display:flex;justify-content:center;gap:24px;padding:7px 20px}
-    .footer-text-link{color:rgba(255,255,255,.3);font-size:10px;font-family:var(--font-body);text-decoration:none;transition:color .2s}
-    .footer-text-link:hover{color:rgba(255,255,255,.7)}
- 
-    /* ── AD BLOCK ── */
-    .ad-block{margin:20px 0;min-height:60px;display:flex;align-items:center;justify-content:center}
-    .adsbygoogle{display:block}
-
-    /* ── APP CTA (mid-page) ── */
-    .app-cta{display:flex;align-items:center;gap:14px;margin:22px 0;padding:16px;background:linear-gradient(135deg,var(--orange),#c9650f);border-radius:var(--radius);text-decoration:none;color:var(--white);box-shadow:0 4px 16px rgba(245,130,32,.28);transition:transform .15s}
-    .app-cta:hover{transform:translateY(-2px)}
-    .app-cta-icon{width:44px;height:44px;border-radius:10px;object-fit:contain;flex-shrink:0;background:rgba(255,255,255,.15)}
-    .app-cta-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-    .app-cta-title{font-size:15px;font-weight:700;line-height:1.3}
-    .app-cta-sub{font-size:12px;color:rgba(255,255,255,.85)}
-    .app-cta-arrow{font-size:20px;flex-shrink:0;opacity:.85}
-
-    /* ── HOUSE AD (Nuggget) ── */
-    .house-ad{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0;height:78px;padding:0 16px;background:#6fb3ec;border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s}
-    .house-ad:hover{transform:translateY(-1px)}
-    .house-ad-text{display:flex;flex-direction:column;gap:6px;min-width:0}
-    .house-ad-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:30px;line-height:1;letter-spacing:-1px;color:#fffbf5;transform:rotate(-3deg);transform-origin:left center;-webkit-text-stroke:5px #0b3552;paint-order:stroke fill;text-shadow:3px 3px 0 #e5484d,6px 6px 0 #0b3552}
-    .house-ad-sub{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;color:#0b3552;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .house-ad-by{position:absolute;left:16px;bottom:3px;font-size:8px;font-weight:700;color:#325a7b}
-    .house-ad-cta{position:relative;flex-shrink:0;width:104px;height:34px;margin-bottom:11px;align-self:flex-end}
-    .house-ad-btn{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:#f5a623;border:2px solid #0b3552;border-radius:9px;box-shadow:0 3px 0 #0b3552;font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;color:#0b3552}
-    .house-ad-pop{position:absolute;left:0;right:0;bottom:100%;height:44px;overflow:hidden;pointer-events:none}
-    .house-ad-pop img{position:absolute;top:44px;width:38px;height:38px;animation:ha-pop 4.8s ease-in-out infinite}
-    .house-ad-pop img:nth-child(1){left:2px}
-    .house-ad-pop img:nth-child(2){left:33px;animation-delay:1.6s}
-    .house-ad-pop img:nth-child(3){left:64px;animation-delay:3.2s}
-    @keyframes ha-pop{0%,34%,100%{transform:translateY(0)}17%{transform:translateY(-30px)}}
-    @media (prefers-reduced-motion:reduce){.house-ad-pop img{animation:none}.house-ad-pop img:nth-child(2){transform:translateY(-26px)}}
-    @media (max-width:420px){.house-ad-title{font-size:25px}.house-ad-cta{width:92px}.house-ad-pop img:nth-child(2){left:27px}.house-ad-pop img:nth-child(3){left:56px}}
- 
-    /* Light friction against casual copy-paste of the recipe body. Not a
-       security boundary (JSON-LD, view-source and screenshots still work) —
-       the app's paid Copy/PDF export is the supported way to take a recipe. */
-    .pdf-gate .ing-list,.pdf-gate .steps-list,.pdf-gate .sub-recipe{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-
-    /* ── RELATED RECIPES ── */
-    .related{margin:28px 0 8px}
-    .related-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
-    .related-all{display:inline-block;color:var(--orange);font-size:14px;font-weight:500;text-decoration:none}
-    .related-all:hover{text-decoration:underline}
-    .grid-card{display:flex;flex-direction:column;background:var(--dark-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:var(--white);transition:transform .2s,border-color .2s}
-    .grid-card:hover{transform:translateY(-3px);border-color:var(--orange)}
-    .grid-card img{width:100%;height:130px;object-fit:cover;display:block}
-    .grid-card-noimg{width:100%;height:130px;background:#1a1a1a}
-    .grid-card-body{display:flex;flex-direction:column;gap:4px;padding:10px}
-    .grid-card-name{font-size:14px;font-weight:500;line-height:1.3}
-    .grid-card-desc{font-size:12px;font-style:italic;color:var(--white-dim);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-    @media(min-width:600px){.related-grid{grid-template-columns:repeat(4,1fr)}}
-    @media(min-width:600px){.recipe-hero-img{max-height:400px}.header-title{max-width:360px}}
-    @media(min-width:900px){header{padding:12px 40px}.recipe-wrap{padding:0 24px 160px}}
-  </style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -162,8 +44,9 @@
   "description": "An elevated 'dirty' vegetable burger featuring a deeply roasted mushroom-quinoa patty with crisp crust, glossy dripping smoky mushroom demi-glace, fermented aioli, and refined toppings for indulgent yet refined street-food luxury.",
   "url": "https://tryyeschef.app/recipes/dirty-vege-burger-with-smoky-mushroom-demi-glace-and-fermented-aioli/",
   "author": {
-    "@type": "Person",
-    "name": "Daniel Humm"
+    "@type": "Organization",
+    "name": "Yes Chef!",
+    "url": "https://tryyeschef.app"
   },
   "publisher": {
     "@type": "Organization",
@@ -174,146 +57,162 @@
   "keywords": "vegetarian, vegan, burger, mushroom, umami, dirty",
   "recipeYield": "4 burgers",
   "recipeIngredient": [
-    "350g – Mixed mushrooms (shiitake, oyster, chestnut) (300g for patty + extra 50g for demi-glace, finely chopped)",
-    "1 large – Red onion (finely diced)",
-    "3 – Garlic cloves (2 minced for patty, 1 for demi-glace)",
-    "1 medium – Carrot (grated)",
-    "150g – Cooked quinoa",
-    "400g can – Black beans (drained and roughly mashed, reserve 2 tbsp liquid)",
-    "50g – Toasted walnuts (chopped)",
-    "2 tbsp – White miso paste",
-    "1 tbsp – Tomato paste",
-    "2 tbsp flax + 5 tbsp water – Flaxseed meal + water (binder)",
-    "1 tsp each paprika & cumin, ½ tsp coriander – Smoked paprika, cumin, coriander",
-    "as needed – Olive oil, sea salt, black pepper",
+    "Reserved roasting juices + extra 50g chopped mushrooms (from main roast)",
+    "1 Garlic clove (minced)",
+    "100ml Vegetable stock or water (as needed to deglaze)",
+    "1 tsp White miso paste",
+    "½ tsp Smoked paprika",
+    "base amount Vegan mayonnaise",
+    "Garlic (minced)",
+    "Kimchi brine or sauerkraut juice (for fermented tang)",
+    "350g Mixed mushrooms (shiitake, oyster, chestnut) (300g for patty + extra 50g for demi-glace, finely chopped)",
+    "1 large Red onion (finely diced)",
+    "3 Garlic cloves (2 minced for patty, 1 for demi-glace)",
+    "1 medium Carrot (grated)",
+    "150g Cooked quinoa",
+    "400g can Black beans (drained and roughly mashed, reserve 2 tbsp liquid)",
+    "50g Toasted walnuts (chopped)",
+    "2 tbsp White miso paste",
+    "1 tbsp Tomato paste",
+    "2 tbsp flax + 5 tbsp water Flaxseed meal + water (binder)",
+    "1 tsp each paprika & cumin, ½ tsp coriander Smoked paprika, cumin, coriander",
+    "as needed Olive oil, sea salt, black pepper",
     "Smoky Mushroom Demi-Glace (reduced roasting juices and extra mushrooms (see sub-recipe))",
     "Fermented garlic aioli (vegan mayo base + kimchi brine)",
-    "1 – Red onions for pickling (quick-pickled)",
-    "for crispy frying – Shallots",
+    "1 Red onions for pickling (quick-pickled)",
+    "for crispy frying Shallots",
     "Ripe avocado, heirloom tomato, microgreens, edible flower (for topping)",
-    "4 – Vegan brioche buns"
+    "4 Vegan brioche buns"
   ],
   "recipeInstructions": [
     {
-      "@type": "HowToStep",
-      "text": "Weigh all ingredients precisely using the digital kitchen scale."
+      "@type": "HowToSection",
+      "name": "Smoky Mushroom Demi-Glace",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "In the same roasting pan or a small saucepan, sauté the extra 50g mushrooms and remaining garlic with a splash of oil until deeply browned.",
+          "url": "https://tryyeschef.app/recipes/dirty-vege-burger-with-smoky-mushroom-demi-glace-and-fermented-aioli/#s1-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Deglaze with vegetable stock, add reserved roasting juices, miso, and smoked paprika. Simmer gently until reduced to a glossy, slightly sticky consistency (about 8–10 minutes).",
+          "url": "https://tryyeschef.app/recipes/dirty-vege-burger-with-smoky-mushroom-demi-glace-and-fermented-aioli/#s1-2"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Optional: finish with 10–15 seconds of cold smoke using the smoking gun for extra depth.",
+          "url": "https://tryyeschef.app/recipes/dirty-vege-burger-with-smoky-mushroom-demi-glace-and-fermented-aioli/#s1-3"
+        }
+      ]
     },
     {
-      "@type": "HowToStep",
-      "text": "Toss 300g mushrooms, onion, 2 garlic cloves, and carrot with olive oil, salt, pepper, and spices. Roast at 200°C (400°F) for 20–25 minutes until deeply caramelized. Reserve roasting juices."
+      "@type": "HowToSection",
+      "name": "Fermented Garlic Aioli",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Whisk ingredients together until smooth and balanced.",
+          "url": "https://tryyeschef.app/recipes/dirty-vege-burger-with-smoky-mushroom-demi-glace-and-fermented-aioli/#s2-1"
+        }
+      ]
     },
     {
-      "@type": "HowToStep",
-      "text": "Pulse the roasted vegetables with mashed beans, quinoa, walnuts, miso, tomato paste, and flax binder in a high-powered food processor until cohesive but textured. Chill 30 minutes."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Divide mixture into four equal portions (~180–200g each) by weight. Use the burger patty press to form uniform 2cm-thick patties."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Heat a cast-iron pan very hot with oil. Use the fish spatula to place and flip patties. Sear 4–5 minutes per side to develop a deep crust. Check internal temperature with the precision digital thermometer (target 70–75°C / 160–165°F)."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Use the mandoline slicer (1–2mm setting) for paper-thin red onions (quick-pickle in rice vinegar, sugar, salt) and shallots (fry until golden and crispy)."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Prepare the Smoky Mushroom Demi-Glace (see sub-recipe). Toast buns."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Assemble: spread fermented aioli on bottom bun, add seared patty, spoon smoky mushroom demi-glace generously so it drips artfully, layer avocado, tomato, pickled onions, crispy shallots, microgreens, and edible flower."
-    },
-    {
-      "@type": "HowToStep",
-      "text": "Plate on a pristine white dish with an artistic sauce smear and scattered microgreens."
+      "@type": "HowToSection",
+      "name": "Put it together",
+      "itemListElement": [
+        {
+          "@type": "HowToStep",
+          "text": "Weigh all ingredients precisely using the digital kitchen scale.",
+          "url": "https://tryyeschef.app/recipes/dirty-vege-burger-with-smoky-mushroom-demi-glace-and-fermented-aioli/#s3-1"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Toss 300g mushrooms, onion, 2 garlic cloves, and carrot with olive oil, salt, pepper, and spices. Roast at 200°C (400°F) for 20–25 minutes until deeply caramelized. Reserve roasting juices.",
+          "url": "https://tryyeschef.app/recipes/dirty-vege-burger-with-smoky-mushroom-demi-glace-and-fermented-aioli/#s3-2"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Pulse the roasted vegetables with mashed beans, quinoa, walnuts, miso, tomato paste, and flax binder in a high-powered food processor until cohesive but textured. Chill 30 minutes.",
+          "url": "https://tryyeschef.app/recipes/dirty-vege-burger-with-smoky-mushroom-demi-glace-and-fermented-aioli/#s3-3"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Divide mixture into four equal portions (~180–200g each) by weight. Use the burger patty press to form uniform 2cm-thick patties.",
+          "url": "https://tryyeschef.app/recipes/dirty-vege-burger-with-smoky-mushroom-demi-glace-and-fermented-aioli/#s3-4"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Heat a cast-iron pan very hot with oil. Use the fish spatula to place and flip patties. Sear 4–5 minutes per side to develop a deep crust. Check internal temperature with the precision digital thermometer (target 70–75°C / 160–165°F).",
+          "url": "https://tryyeschef.app/recipes/dirty-vege-burger-with-smoky-mushroom-demi-glace-and-fermented-aioli/#s3-5"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Use the mandoline slicer (1–2mm setting) for paper-thin red onions (quick-pickle in rice vinegar, sugar, salt) and shallots (fry until golden and crispy).",
+          "url": "https://tryyeschef.app/recipes/dirty-vege-burger-with-smoky-mushroom-demi-glace-and-fermented-aioli/#s3-6"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Prepare the Smoky Mushroom Demi-Glace (see sub-recipe). Toast buns.",
+          "url": "https://tryyeschef.app/recipes/dirty-vege-burger-with-smoky-mushroom-demi-glace-and-fermented-aioli/#s3-7"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Assemble: spread fermented aioli on bottom bun, add seared patty, spoon smoky mushroom demi-glace generously so it drips artfully, layer avocado, tomato, pickled onions, crispy shallots, microgreens, and edible flower.",
+          "url": "https://tryyeschef.app/recipes/dirty-vege-burger-with-smoky-mushroom-demi-glace-and-fermented-aioli/#s3-8"
+        },
+        {
+          "@type": "HowToStep",
+          "text": "Plate on a pristine white dish with an artistic sauce smear and scattered microgreens.",
+          "url": "https://tryyeschef.app/recipes/dirty-vege-burger-with-smoky-mushroom-demi-glace-and-fermented-aioli/#s3-9"
+        }
+      ]
     }
   ],
   "image": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/dirty_vege_burger_mushroom_demi.png",
-  "creditText": "Eleven Madison Park",
   "isBasedOn": {
     "@type": "CreativeWork",
     "name": "Eleven Madison Park"
-  }
+  },
+  "creditText": "Eleven Madison Park. Inspiring chef: Daniel Humm"
 }
 </script>
   <script src="/assets/js/appstore-track.js" defer></script>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+  <script src="/assets/pass/pass.js" defer></script>
 </head>
 <body>
-  <header>
-    <div class="header-left">
-      <a href="/" class="back-btn" aria-label="Back to home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      </a>
-      <span class="header-title">Dirty Vege-Burger with Smoky Mushroom Demi-Glace and Fermented Aioli</span>
-    </div>
-    <div class="header-right">
-      <button type="button" class="share-btn" aria-label="Share recipe" onclick="shareRecipe()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-      </button>
-      <a href="/" class="header-logo-link" aria-label="YesChef home">
-        <img src="/assets/Photos/YesChefLogo.png" alt="YesChef">
-      </a>
-    </div>
+<div id="page">
+  <header class="hd w">
+    <a href="/" aria-label="All recipes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a>
+    <a href="/" class="brand"><span class="logo"><img src="/assets/pass/logo.webp" alt="Yes Chef!" width="206" height="240"></span></a>
+    <button type="button" id="share" aria-label="Share recipe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v6h14v-6"/></svg></button>
+    <a class="get" data-placement="header" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">Get the app</a>
   </header>
- 
-  <article class="recipe-wrap pdf-gate" itemscope itemtype="https://schema.org/Recipe">
-    <meta itemprop="name" content="Dirty Vege-Burger with Smoky Mushroom Demi-Glace and Fermented Aioli">
-    <img class="recipe-hero-img" src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/dirty_vege_burger_mushroom_demi.png" alt="Dirty Vege-Burger with Smoky Mushroom Demi-Glace and Fermented Aioli" itemprop="image" loading="eager">
-    <div class="recipe-meta">Source: Eleven Madison Park<br>Inspiring Chef: Daniel Humm</div>
-    <p class="recipe-description" itemprop="description">An elevated &#x27;dirty&#x27; vegetable burger featuring a deeply roasted mushroom-quinoa patty with crisp crust, glossy dripping smoky mushroom demi-glace, fermented aioli, and refined toppings for indulgent yet refined street-food luxury.</p>
-    <p class="recipe-headnote">The patty leans on white miso and a flaxseed slurry instead of egg to bind it — miso for the savory backbone dairy and meat usually provide, flax for structure that still lets the mushroom-quinoa crumb stay tender rather than dense. Reducing the roasting juices from the same mushrooms used in the patty into a glossy demi-glace means the sauce and the burger taste like the same dish, not two things stacked together.</p>
-    <p class="recipe-yield" itemprop="recipeYield">4 burgers</p>
-    <hr class="divider">
-    <h2 class="section-heading">Ingredients:</h2><ul class="ing-list" itemprop="recipeIngredient"><li>350g – Mixed mushrooms (shiitake, oyster, chestnut) (300g for patty + extra 50g for demi-glace, finely chopped)</li>
-<li>1 large – Red onion (finely diced)</li>
-<li>3 – Garlic cloves (2 minced for patty, 1 for demi-glace)</li>
-<li>1 medium – Carrot (grated)</li>
-<li>150g – Cooked quinoa</li>
-<li>400g can – Black beans (drained and roughly mashed, reserve 2 tbsp liquid)</li>
-<li>50g – Toasted walnuts (chopped)</li>
-<li>2 tbsp – White miso paste</li>
-<li>1 tbsp – Tomato paste</li>
-<li>2 tbsp flax + 5 tbsp water – Flaxseed meal + water (binder)</li>
-<li>1 tsp each paprika &amp; cumin, ½ tsp coriander – Smoked paprika, cumin, coriander</li>
-<li>as needed – Olive oil, sea salt, black pepper</li>
-<li>Smoky Mushroom Demi-Glace (reduced roasting juices and extra mushrooms (see sub-recipe))</li>
-<li>Fermented garlic aioli (vegan mayo base + kimchi brine)</li>
-<li>1 – Red onions for pickling (quick-pickled)</li>
-<li>for crispy frying – Shallots</li>
-<li>Ripe avocado, heirloom tomato, microgreens, edible flower (for topping)</li>
-<li>4 – Vegan brioche buns</li></ul>
-    <hr class="divider-double">
-    <hr class="divider"><h2 class="section-heading">Speciality Items:</h2><ul class="tools-list"><li><a href="https://www.amazon.com/dp/B0H4MD5KL6?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">High-powered food processor<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B0C7162144?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Digital kitchen scale<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B0CQ2GTQ88?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Burger patty press<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B000YDO2MK?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Fish spatula<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://thermoworks.sjv.io/X4b2V4" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Precision digital thermometer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B01D2C09LW?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Mandoline Slicer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B09RQ34LMY?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Edible Flowers<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li><li><a href="https://www.amazon.com/dp/B072RCDQJS?tag=tryyeschef-20" class="tool-chip has-link" target="_blank" rel="noopener sponsored">Smoking gun<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a></li></ul><p class="affiliate-disclosure">Yes Chef! may earn a commission from qualifying purchases made through links on this page.</p>
-    <div class="sommelier-block"><p>🍷Sommelier's Recommendation</p><div class="wine-item"><strong>Pinot Noir (light red)</strong><p>Earthy notes complement mushroom umami and subtle smoke.</p></div><div class="wine-item"><strong>Chardonnay (unoaked or lightly oaked)</strong><p>Bright acidity cuts through the rich sauces and crispy elements.</p></div></div>
 
-    <hr class="divider">
-    <h2 class="section-heading">Steps:</h2>
-    <ol class="steps-list" itemprop="recipeInstructions"><li>Weigh all ingredients precisely using the digital kitchen scale.</li>
-<li>Toss 300g mushrooms, onion, 2 garlic cloves, and carrot with olive oil, salt, pepper, and spices. Roast at 200°C (400°F) for 20–25 minutes until deeply caramelized. Reserve roasting juices.</li>
-<li>Pulse the roasted vegetables with mashed beans, quinoa, walnuts, miso, tomato paste, and flax binder in a high-powered food processor until cohesive but textured. Chill 30 minutes.</li>
-<li>Divide mixture into four equal portions (~180–200g each) by weight. Use the burger patty press to form uniform 2cm-thick patties.</li>
-<li>Heat a cast-iron pan very hot with oil. Use the fish spatula to place and flip patties. Sear 4–5 minutes per side to develop a deep crust. Check internal temperature with the precision digital thermometer (target 70–75°C / 160–165°F).</li>
-<li>Use the mandoline slicer (1–2mm setting) for paper-thin red onions (quick-pickle in rice vinegar, sugar, salt) and shallots (fry until golden and crispy).</li>
-<li>Prepare the Smoky Mushroom Demi-Glace (see sub-recipe). Toast buns.</li>
-<li>Assemble: spread fermented aioli on bottom bun, add seared patty, spoon smoky mushroom demi-glace generously so it drips artfully, layer avocado, tomato, pickled onions, crispy shallots, microgreens, and edible flower.</li>
-<li>Plate on a pristine white dish with an artistic sauce smear and scattered microgreens.</li></ol>
-    <a class="app-cta" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener"><img class="app-cta-icon" src="/icons/applelogosmall.png" alt=""><span class="app-cta-text"><span class="app-cta-title">Print or save this recipe as a PDF</span><span class="app-cta-sub">Get the Yes Chef! app: PDF export, copy, and hands-free Cook Mode</span></span><span class="app-cta-arrow">&rsaquo;</span></a>
-    <hr class="divider">
+  <main>
+  <article class="recipe pdf-gate" data-recipe="Dirty Vege-Burger with Smoky Mushroom Demi-Glace and Fermented Aioli" data-free="3">
+    <div class="w rh"><div class="in">
+      <span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/dirty_vege_burger_mushroom_demi.png" alt="Dirty Vege-Burger with Smoky Mushroom Demi-Glace and Fermented Aioli" fetchpriority="high" decoding="async"></span>
+      <h1 class="bubble" style="--f:10.18">Dirty <br>Vege-Burger <span class="rest">with Smoky Mushroom Demi-Glace and Fermented Aioli</span></h1>
+      <div class="tx">
+        <p class="when"><b>2 hr</b><span>start to finish, 3 parts</span></p>
+        <p class="d">An elevated &#x27;dirty&#x27; vegetable burger featuring a deeply roasted mushroom-quinoa patty with crisp crust, glossy dripping smoky mushroom demi-glace, fermented aioli, and refined toppings for indulgent yet refined street-food luxury.</p>
+        <p class="m">4 burgers</p>
+        <button type="button" class="start" data-cook="hero" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>Start Cook Mode<small>Cook the first ticket right here</small></span></button>
+      </div>
+    </div></div>
 
-    <div class="ad-block">
-      <div id="ad-widget">
-  <ins class="adsbygoogle"
-       style="display:block; width:100%; height:50px;"
-       data-ad-client="ca-pub-2497070669800198"
-       data-ad-slot="1654935049">
-  </ins>
-</div>
+    <div class="w">
+      <section class="stk"><h2>Three tickets to dinner</h2><details class="tick" data-part="1" data-tone="#fff4e0" style="--c:#fff4e0" open><summary><span class="no">1</span><span class="nm"><b>Smoky Mushroom Demi-Glace</b><small>3 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><ul class="ing-list"><li id="i1-1"><span>Reserved roasting juices + extra 50g chopped mushrooms</span><small>, from main roast</small></li><li id="i1-2"><b>1</b> <span>Garlic clove</span><small>, minced</small></li><li id="i1-3"><b>100ml</b> <span>Vegetable stock or water</span><small>, as needed to deglaze</small></li><li id="i1-4"><b>1 tsp</b> <span>White miso paste</span></li><li id="i1-5"><b>½ tsp</b> <span>Smoked paprika</span></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s1-1" data-use="1 2" data-timers=""><i>1</i><div><p class="t">In the same roasting pan or a small saucepan, sauté the extra 50g mushrooms and remaining garlic with a splash of oil until deeply browned.</p></div></li><li id="s1-2" data-use="1 3 4 5" data-timers="480:8 min"><i>2</i><div><p class="t">Deglaze with vegetable stock, add reserved roasting juices, miso, and smoked paprika. Simmer gently until reduced to a glossy, slightly sticky consistency (about <b>8–10 minutes</b>).</p></div></li><li id="s1-3" data-use="" data-timers=""><i>3</i><div><p class="t">Optional: finish with <b>10–15 seconds</b> of cold smoke using the smoking gun for extra depth.</p></div></li></ol></div></div></details><details class="tick" data-part="2" data-tone="#fac189" style="--c:#fac189"><summary><span class="no">2</span><span class="nm"><b>Fermented Garlic Aioli</b><small>1 step</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><ul class="ing-list"><li id="i2-1"><b>base amount</b> <span>Vegan mayonnaise</span></li><li id="i2-2"><span>Garlic</span><small>, minced</small></li><li id="i2-3"><span>Kimchi brine or sauerkraut juice</span><small>, for fermented tang</small></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s2-1" data-use="" data-timers=""><i>1</i><div><p class="t">Whisk ingredients together until smooth and balanced.</p></div></li></ol></div></div></details><details class="tick" data-part="3" data-tone="#f58220" style="--c:#f58220"><summary><span class="no">3</span><span class="nm"><b>Put it together</b><small>9 steps</small></span><svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></summary><div class="open"><div><h3>You need</h3><ul class="ing-list"><li id="i3-1"><b>350g</b> <span>Mixed mushrooms (shiitake, oyster, chestnut)</span><small>, 300g for patty + extra 50g for demi-glace, finely chopped</small></li><li id="i3-2"><b>1 large</b> <span>Red onion</span><small>, finely diced</small></li><li id="i3-3"><b>3</b> <span>Garlic cloves</span><small>, 2 minced for patty, 1 for demi-glace</small></li><li id="i3-4"><b>1 medium</b> <span>Carrot</span><small>, grated</small></li><li id="i3-5"><b>150g</b> <span>Cooked quinoa</span></li><li id="i3-6"><b>400g can</b> <span>Black beans</span><small>, drained and roughly mashed, reserve 2 tbsp liquid</small></li><li id="i3-7"><b>50g</b> <span>Toasted walnuts</span><small>, chopped</small></li><li id="i3-8"><b>2 tbsp</b> <span>White miso paste</span></li><li id="i3-9"><b>1 tbsp</b> <span>Tomato paste</span></li><li id="i3-10"><b>2 tbsp flax + 5 tbsp water</b> <span>Flaxseed meal + water</span><small>, binder</small></li><li id="i3-11"><b>1 tsp each paprika &amp; cumin, ½ tsp coriander</b> <span>Smoked paprika, cumin, coriander</span></li><li id="i3-12"><b>as needed</b> <span>Olive oil, sea salt, black pepper</span></li><li id="i3-13"><span>Smoky Mushroom Demi-Glace</span><small>, reduced roasting juices and extra mushrooms (see sub-recipe)</small></li><li id="i3-14"><span>Fermented garlic aioli</span><small>, vegan mayo base + kimchi brine</small></li><li id="i3-15"><b>1</b> <span>Red onions for pickling</span><small>, quick-pickled</small></li><li id="i3-16"><b>for crispy frying</b> <span>Shallots</span></li><li id="i3-17"><span>Ripe avocado, heirloom tomato, microgreens, edible flower</span><small>, for topping</small></li><li id="i3-18"><b>4</b> <span>Vegan brioche buns</span></li></ul></div><div><h3>Do this</h3><ol class="steps-list"><li id="s3-1" data-use="1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18" data-timers=""><i>1</i><div><p class="t">Weigh all ingredients precisely using the digital kitchen scale.</p></div></li><li id="s3-2" data-use="1 2 3 4 12 13 14 15" data-timers="1200:20 min"><i>2</i><div><p class="t">Toss 300g mushrooms, onion, 2 garlic cloves, and carrot with olive oil, salt, pepper, and spices. Roast at <b>200°C</b> (<b>400°F</b>) for <b>20–25 minutes</b> until deeply caramelized. Reserve roasting juices.</p></div></li><li id="s3-3" data-use="5 6 7 8 9 17" data-timers="1800:30 min"><i>3</i><div><p class="t">Pulse the roasted vegetables with mashed beans, quinoa, walnuts, miso, tomato paste, and flax binder in a high-powered food processor until cohesive but textured. Chill <b>30 minutes</b>.</p></div></li><li id="s3-4" data-use="15" data-timers=""><i>4</i><div><p class="t">Divide mixture into four equal portions (~180–200g each) by weight. Use the burger patty press to form uniform 2cm-thick patties.</p></div></li><li id="s3-5" data-use="12" data-timers="240:4 min"><i>5</i><div><p class="t">Heat a cast-iron pan very hot with oil. Use the fish spatula to place and flip patties. Sear <b>4–5 minutes</b> per side to develop a deep crust. Check internal temperature with the precision digital thermometer (target <b>70–75°C</b> / <b>160–165°F</b>).</p></div></li><li id="s3-6" data-use="2 12 15 16" data-timers=""><i>6</i><div><p class="t">Use the mandoline slicer (1–2mm setting) for paper-thin red onions (quick-pickle in rice vinegar, sugar, salt) and shallots (fry until golden and crispy).</p></div></li><li id="s3-7" data-use="1 13 18" data-timers=""><i>7</i><div><p class="t">Prepare the Smoky Mushroom Demi-Glace (see sub-recipe). Toast buns.</p></div></li><li id="s3-8" data-use="1 2 12 13 14 15 16 17 18" data-timers=""><i>8</i><div><p class="t">Assemble: spread fermented aioli on bottom bun, add seared patty, spoon smoky mushroom demi-glace generously so it drips artfully, layer avocado, tomato, pickled onions, crispy shallots, microgreens, and edible flower.</p></div></li><li id="s3-9" data-use="17" data-timers=""><i>9</i><div><p class="t">Plate on a pristine white dish with an artistic sauce smear and scattered microgreens.</p></div></li></ol></div></div></details></section>
+      <section class="why"><h2>The part that matters</h2><p>The patty leans on white miso and a flaxseed slurry instead of egg to bind it — miso for the savory backbone dairy and meat usually provide, flax for structure that still lets the mushroom-quinoa crumb stay tender rather than dense. Reducing the roasting juices from the same mushrooms used in the patty into a glossy demi-glace means the sauce and the burger taste like the same dish, not two things stacked together.</p></section>
+      <section class="gear"><h2>Gear</h2><p>“Shop” links can pay Yes Chef a commission, at no extra cost to you.</p><ul><li><span>High-powered food processor</span><a href="https://www.amazon.com/dp/B0H4MD5KL6?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="High-powered food processor" aria-label="Shop for High-powered food processor">Shop</a></li><li><span>Digital kitchen scale</span><a href="https://www.amazon.com/dp/B0C7162144?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Digital kitchen scale" aria-label="Shop for Digital kitchen scale">Shop</a></li><li><span>Burger patty press</span><a href="https://www.amazon.com/dp/B0CQ2GTQ88?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Burger patty press" aria-label="Shop for Burger patty press">Shop</a></li><li><span>Fish spatula</span><a href="https://www.amazon.com/dp/B000YDO2MK?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Fish spatula" aria-label="Shop for Fish spatula">Shop</a></li><li><span>Precision digital thermometer</span><a href="https://thermoworks.sjv.io/X4b2V4" target="_blank" rel="noopener sponsored" data-gear="Precision digital thermometer" aria-label="Shop for Precision digital thermometer">Shop</a></li><li><span>Mandoline Slicer</span><a href="https://www.amazon.com/dp/B01D2C09LW?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Mandoline Slicer" aria-label="Shop for Mandoline Slicer">Shop</a></li><li><span>Edible Flowers</span><a href="https://www.amazon.com/dp/B09RQ34LMY?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Edible Flowers" aria-label="Shop for Edible Flowers">Shop</a></li><li><span>Smoking gun</span><a href="https://www.amazon.com/dp/B072RCDQJS?tag=tryyeschef-20" target="_blank" rel="noopener sponsored" data-gear="Smoking gun" aria-label="Shop for Smoking gun">Shop</a></li></ul></section>
+      <section class="why"><h2>To drink</h2><p><b>Pinot Noir (light red)</b> Earthy notes complement mushroom umami and subtle smoke.</p><p><b>Chardonnay (unoaked or lightly oaked)</b> Bright acidity cuts through the rich sauces and crispy elements.</p></section>
+      <p class="credit">Eleven Madison Park. Inspiring chef: Daniel Humm.</p>
+      <a class="pdf" data-placement="pdf_cta" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">Print or save this recipe as a PDF, in the app</a>
 
-    </div>
+      <div class="ad-block">
+        <ins class="adsbygoogle" style="display:block;width:100%;height:50px" data-ad-client="ca-pub-2497070669800198" data-ad-slot="1654935049"></ins>
+      </div>
 
     <a class="house-ad" href="https://nuggget.app/" target="_blank" rel="noopener sponsored">
       <span class="house-ad-text">
@@ -331,85 +230,41 @@
       <span class="house-ad-by">Safe House Studio</span>
     </a>
 
-    <hr class="divider-double">
+      <section class="related" aria-label="Related recipes"><h2 class="section-heading">More Main Courses</h2><div class="related-grid"><a class="grid-card" href="/recipes/caramelized-onion-sourdough-with-smoked-sea-salt/" data-minutes="810"><span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/Sourdough_CarmelizedOnions.webp" alt="" loading="lazy" decoding="async"></span><span class="grid-card-body"><span class="grid-card-name">Caramelized Onion Sourdough with Smoked Sea Salt</span><span class="grid-card-when"><b>13.5 hr</b> 3 parts</span><span class="grid-card-desc">A rustic sourdough enriched with deeply caramelized onions and finished with smoked salt.</span></span></a><a class="grid-card" href="/recipes/pretzel-bread-with-house-mustard/" data-minutes="550"><span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/Pretzel_Mustard.jpg" alt="" loading="lazy" decoding="async"></span><span class="grid-card-body"><span class="grid-card-name">Pretzel Bread with House Mustard</span><span class="grid-card-when"><b>9 hr</b> 2 parts</span><span class="grid-card-desc">Classic pretzel rolls served with a sharp, fermented house mustard.</span></span></a><a class="grid-card" href="/recipes/duck-carnitas-with-mole-negro-and-cocoa-nib-dust/" data-minutes="265"><span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/duckcarnitas_molenegro_cocoanibdust.webp" alt="" loading="lazy" decoding="async"></span><span class="grid-card-body"><span class="grid-card-name">Duck Carnitas with Mole Negro and Cocoa Nib Dust</span><span class="grid-card-when"><b>4.5 hr</b> 4 parts</span><span class="grid-card-desc">A refined twist on traditional carnitas — slow-cooked duck legs with a rich Oaxacan-style mole negro, finished with a dusting of cocoa nibs for bitterness and texture.</span></span></a><a class="grid-card" href="/recipes/duck-consomme-with-soba-and-shaved-truffle/" data-minutes="175"><span class="pic"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/DuckConsomme_Soba_ShavedTruffle.png" alt="" loading="lazy" decoding="async"></span><span class="grid-card-body"><span class="grid-card-name">Duck Consommé with Soba and Shaved Truffle</span><span class="grid-card-when"><b>3 hr</b> 4 parts</span><span class="grid-card-desc">A clear duck consommé served with soba noodles and garnished with freshly shaved black truffle. Slow-simmered for clarity and rich flavor.</span></span></a></div><a class="related-all" href="/#cat-main">See all Main Courses &rsaquo;</a></section>
 
-    <div class="sub-recipe"><h3>Smoky Mushroom Demi-Glace</h3><h4>Ingredients:</h4><ul><li>Reserved roasting juices + extra 50g chopped mushrooms (from main roast)</li>
-<li>1 – Garlic clove (minced)</li>
-<li>100ml – Vegetable stock or water (as needed to deglaze)</li>
-<li>1 tsp – White miso paste</li>
-<li>½ tsp – Smoked paprika</li></ul><h4>Steps:</h4><ol><li>In the same roasting pan or a small saucepan, sauté the extra 50g mushrooms and remaining garlic with a splash of oil until deeply browned.</li>
-<li>Deglaze with vegetable stock, add reserved roasting juices, miso, and smoked paprika. Simmer gently until reduced to a glossy, slightly sticky consistency (about 8–10 minutes).</li>
-<li>Optional: finish with 10–15 seconds of cold smoke using the smoking gun for extra depth.</li></ol></div><div class="sub-recipe"><h3>Fermented Garlic Aioli</h3><h4>Ingredients:</h4><ul><li>base amount – Vegan mayonnaise</li>
-<li>Garlic (minced)</li>
-<li>Kimchi brine or sauerkraut juice (for fermented tang)</li></ul><h4>Steps:</h4><ol><li>Whisk ingredients together until smooth and balanced.</li></ol></div>
-
-    <section class="related" aria-label="Related recipes"><h2 class="section-heading">More Main Courses</h2><div class="related-grid"><a class="grid-card" href="/recipes/caramelized-onion-sourdough-with-smoked-sea-salt/"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/Sourdough_CarmelizedOnions.webp" alt="Caramelized Onion Sourdough with Smoked Sea Salt" loading="lazy" width="320" height="200"><span class="grid-card-body"><span class="grid-card-name">Caramelized Onion Sourdough with Smoked Sea Salt</span><span class="grid-card-desc">A rustic sourdough enriched with deeply caramelized onions and finished with smoked salt.</span></span></a><a class="grid-card" href="/recipes/pretzel-bread-with-house-mustard/"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/Pretzel_Mustard.jpg" alt="Pretzel Bread with House Mustard" loading="lazy" width="320" height="200"><span class="grid-card-body"><span class="grid-card-name">Pretzel Bread with House Mustard</span><span class="grid-card-desc">Classic pretzel rolls served with a sharp, fermented house mustard.</span></span></a><a class="grid-card" href="/recipes/duck-carnitas-with-mole-negro-and-cocoa-nib-dust/"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/duckcarnitas_molenegro_cocoanibdust.webp" alt="Duck Carnitas with Mole Negro and Cocoa Nib Dust" loading="lazy" width="320" height="200"><span class="grid-card-body"><span class="grid-card-name">Duck Carnitas with Mole Negro and Cocoa Nib Dust</span><span class="grid-card-desc">A refined twist on traditional carnitas — slow-cooked duck legs with a rich Oaxacan-style mole negro, finished with a dusting of cocoa nibs for bitterness and texture.</span></span></a><a class="grid-card" href="/recipes/duck-consomme-with-soba-and-shaved-truffle/"><img src="https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/DuckConsomme_Soba_ShavedTruffle.png" alt="Duck Consommé with Soba and Shaved Truffle" loading="lazy" width="320" height="200"><span class="grid-card-body"><span class="grid-card-name">Duck Consommé with Soba and Shaved Truffle</span><span class="grid-card-desc">A clear duck consommé served with soba noodles and garnished with freshly shaved black truffle. Slow-simmered for clarity and rich flavor.</span></span></a></div><a class="related-all" href="/#cat-main">See all Main Courses &rsaquo;</a></section>
-
-    <details>
-      <summary>More Info</summary>
-      <p class="disclaimer-text">Disclaimer: The information and recipes provided within this application are intended for general informational and personal use only. Yes Chef makes no guarantees regarding accuracy, ingredient safety, or cooking outcomes. Users are responsible for checking allergen information, food safety temperatures, and proper handling of all ingredients. By using this app, you acknowledge that Yes Chef and its contributors are not liable for any adverse reactions, injuries, or results that may occur.</p>
-    </details>
-  </article>
- 
-  <footer>
-    <nav class="footer-nav">
-      <a href="https://instagram.com/yeschefbychris/" target="_blank" rel="noopener" class="footer-link">
-        <img src="/icons/instagram.png" alt="Instagram"><span>IG</span>
-      </a>
-      <a href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener" class="footer-link">
-        <img src="/icons/applelogosmall.png" alt="App Store"><span>App</span>
-      </a>
-    </nav>
-    <div class="footer-text-links">
-      <a href="/legal/privacy.html" class="footer-text-link">Privacy Policy</a>
-      <a href="/legal/terms.html" class="footer-text-link">Terms of Use</a>
-      <a href="/about.html" class="footer-text-link">About &amp; Contact</a>
+      <details class="more">
+        <summary>More info</summary>
+        <p>Disclaimer: The information and recipes provided within this application are intended for general informational and personal use only. Yes Chef makes no guarantees regarding accuracy, ingredient safety, or cooking outcomes. Users are responsible for checking allergen information, food safety temperatures, and proper handling of all ingredients. By using this app, you acknowledge that Yes Chef and its contributors are not liable for any adverse reactions, injuries, or results that may occur.</p>
+      </details>
+      <footer>
+        <a href="https://instagram.com/yeschefbychris/" target="_blank" rel="noopener">Instagram</a>
+        <a data-placement="footer" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">App Store</a>
+        <a href="/legal/privacy.html">Privacy policy</a>
+        <a href="/legal/terms.html">Terms of use</a>
+        <a href="/about.html">About and contact</a>
+      </footer>
     </div>
-  </footer>
- 
-  <!-- Initialize each ad unit individually -->
-  <script>
-    window.addEventListener("load", function () {
-      var ads = document.querySelectorAll(".adsbygoogle");
-      ads.forEach(function(ad) {
-        try {
-          (adsbygoogle = window.adsbygoogle || []).push({});
-        } catch (e) {
-          console.warn("AdSense push failed:", e);
-        }
-      });
-    });
-  </script>
+  </article>
+  </main>
+  <div class="low" id="low" hidden><button type="button" class="start" data-cook="sticky" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>Start Cook Mode<small>Cook the first ticket right here</small></span></button></div>
+</div>
 
-  <!-- Share button -->
-  <script>
-    function showToast(msg) {
-      var toast = document.getElementById('site-toast');
-      if (!toast) {
-        toast = document.createElement('div');
-        toast.id = 'site-toast';
-        toast.className = 'toast';
-        document.body.appendChild(toast);
-      }
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(toast._hideTimer);
-      toast._hideTimer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
-    }
-
-    function shareRecipe() {
-      var url = window.location.href;
-      var title = document.querySelector('.header-title').textContent.trim();
-
-      if (navigator.share) {
-        navigator.share({ title: title, text: title, url: url }).catch(function () {});
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(function () {
-          showToast('Link copied!');
-        }).catch(function () {});
-      }
-    }
-  </script>
- 
+<!-- Cook Mode. pass.js fills in the step; the hand-over to the app is here so its link gets tagged like the others. -->
+<div class="ck" id="ck" role="dialog" aria-modal="true" aria-label="Cook Mode" hidden>
+  <div class="ctop"><button type="button" data-act="close" aria-label="Close Cook Mode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><b>Dirty Vege-Burger with Smoky Mushroom Demi-Glace and Fermented Aioli</b><button type="button" data-act="say" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4ZM17 9a4 4 0 0 1 0 6M19.500 6.500a8 8 0 0 1 0 11"/></svg><span>Read aloud</span></button></div>
+  <div class="seg" id="ck-seg" role="img"></div>
+  <div class="tray" id="ck-tray"></div>
+  <div class="main">
+    <div class="hang" id="ck-hang"><div class="under" id="ck-under"></div><div class="paper" id="ck-paper" tabindex="0"></div></div>
+    <div class="gate" id="ck-gate" hidden>
+      <h2 tabindex="-1">One ticket down, 2 to go.</h2>
+      <p>That’s Cook Mode. In the app it reads each step aloud, listens for “next” and keeps every timer.</p>
+      <a class="go" data-placement="cook_gate" href="https://apps.apple.com/us/app/yes-chef-by-chris/id6759258837" target="_blank" rel="noopener">Finish it in the app, first cook free</a>
+      <button type="button" data-act="close">Keep reading here</button>
+      <small>The recipes stay free. After your first cook, Cook Mode is a one-time unlock.</small>
+    </div>
+  </div>
+  <div class="ft" id="ck-ft"><button type="button" data-act="back" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" data-act="next">Next</button></div>
+</div>
 </body>
 </html>

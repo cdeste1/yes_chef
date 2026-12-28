@@ -181,6 +181,12 @@
   function stick() { var r = hero.getBoundingClientRect(); low.hidden = r.bottom > 0 && r.bottom <= innerHeight; }
   addEventListener('scroll', stick, { passive: true }); addEventListener('resize', stick); stick();
 
+  // "Start Cook Mode" on the home page lands here with Cook Mode open
+  if (location.hash === '#cook') {
+    history.replaceState(null, '', location.pathname + location.search);
+    show('home');
+  }
+
   $('#share').onclick = function () {
     if (navigator.share) return navigator.share({ title: name, text: name, url: location.href }).catch(function () {});
     navigator.clipboard.writeText(location.href).then(function () {

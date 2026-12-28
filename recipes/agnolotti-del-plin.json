@@ -1,6 +1,6 @@
 {
   "name": "Agnolotti del Plin",
-  "description": "An iconic dish from Piemonte, the pasta is filled with veal, pork, spinach, Parmigiano Reggiano, and eggs, then served in a sage butter sauce.",
+  "description": "Tiny pinched pasta parcels from Piedmont, stuffed with veal, pork, spinach, and Parmigiano Reggiano, then tossed in sage butter.",
   "headnote": "Plin means pinch in Piedmontese dialect, and it's literally how these are formed — the dough gets pinched shut around the filling by hand instead of cut with a wheel, which is what gives each agnolotto its small, tightly-sealed shape. Finishing them in butter reduced with pasta water rather than plain melted butter is what turns the sauce silky instead of just greasy.",
   "category": "Main",
   "keywords": "pasta, italian, piemontese, agnolotti, filled pasta",
@@ -43,16 +43,16 @@
   ],
   "steps": [
     {
-      "instruction": "Bring a large pot of salted water to a boil. Cook the agnolotti for 3–4 minutes, or until they float to the surface."
+      "instruction": "Get a large pot of salted water boiling and cook the agnolotti for 3–4 minutes, or until they rise to the top."
     },
     {
-      "instruction": "Meanwhile, melt butter in a saucepan over medium heat. Add sage leaves and toast about 1 minute, then remove the leaves."
+      "instruction": "While they cook, melt the butter over medium heat in a saucepan. Let the sage leaves sizzle in it for about 1 minute, then lift them out."
     },
     {
-      "instruction": "Add 1 cup of pasta water to the butter, simmer for 2 minutes until reduced by half. Keep warm over low heat."
+      "instruction": "Pour 1 cup of the pasta water into the butter and simmer for 2 minutes, until half of it has cooked off. Turn the heat to low to keep it warm."
     },
     {
-      "instruction": "Drain the agnolotti and toss them in the butter sauce. Cook 1 minute more over medium heat until the sauce bubbles. Remove from heat, add grated cheese, and serve immediately with shaved truffle if using."
+      "instruction": "Drain the agnolotti, add them to the butter sauce, and cook over medium heat for 1 minute more, until the sauce bubbles. Take the pan off the heat and stir in the grated cheese. Serve right away, with truffle shaved over if you're using it."
     }
   ],
   "specialtools": [
@@ -116,16 +116,16 @@
       ],
       "steps": [
         {
-          "instruction": "Sift and mound the flour on a work surface. Make a well in the center and add the eggs."
+          "instruction": "Sift the flour onto a work surface and shape it into a mound. Hollow out the middle and put the eggs in it."
         },
         {
-          "instruction": "Using a fork, beat the eggs and gradually incorporate the flour from the inner rim of the well."
+          "instruction": "Beat the eggs with a fork, pulling in a little flour at a time from the inside edge of the hollow."
         },
         {
-          "instruction": "Knead the dough with your palms for about 15 minutes until cohesive and elastic, adding flour as needed."
+          "instruction": "Knead with the palms of your hands for about 15 minutes, until the dough holds together and springs back. Work in more flour if it sticks."
         },
         {
-          "instruction": "Wrap in plastic wrap and rest for 30 minutes at room temperature."
+          "instruction": "Cover the dough in plastic wrap and leave it at room temperature for 30 minutes."
         }
       ]
     },
@@ -186,19 +186,19 @@
       ],
       "steps": [
         {
-          "instruction": "Bring 6 quarts of water to a boil and add 2 tablespoons salt."
+          "instruction": "Get 6 quarts of water boiling in a large pot and stir in 2 tablespoons salt."
         },
         {
-          "instruction": "In a saucepan, melt butter over high heat. Add garlic and rosemary; cook until garlic is light golden brown, about 5 minutes."
+          "instruction": "Set a saucepan over high heat and melt the butter in it. Cook the garlic and rosemary for about 5 minutes, until the garlic is a light golden color."
         },
         {
-          "instruction": "Add veal and pork; brown on all sides, stirring occasionally for 8–10 minutes. Season with salt and pepper."
+          "instruction": "Add the veal and pork and cook for 8–10 minutes, stirring now and then, until browned all over. Add salt and pepper."
         },
         {
-          "instruction": "Cook spinach in boiling water for 1 minute, drain well, and add to meat."
+          "instruction": "Boil the spinach for 1 minute, drain it well, and stir it into the meat."
         },
         {
-          "instruction": "Stir in Parmigiano Reggiano, eggs, nutmeg, salt, and pepper. Mix until well combined."
+          "instruction": "Add the Parmigiano Reggiano, eggs, nutmeg, salt, and pepper, and mix until the filling looks even."
         }
       ]
     },
@@ -208,22 +208,22 @@
       "ingredients": [],
       "steps": [
         {
-          "instruction": "Cut the dough into 3 pieces. Roll each piece into a thin sheet about 1/8 inch thick."
+          "instruction": "Divide the dough into 3 pieces and roll each one into a thin sheet, about 1/8 inch thick."
         },
         {
-          "instruction": "Place spoonfuls of filling along the bottom half of the pasta sheet, spaced 1½ inches apart."
+          "instruction": "Spoon small mounds of filling along the lower half of a sheet, leaving 1½ inches between them."
         },
         {
-          "instruction": "Fold the top edge of pasta over the filling to form one large pocket. Press gently to seal, removing air pockets."
+          "instruction": "Bring the top half of the sheet down over the filling so you have one long pocket. Press it closed gently and ease out any trapped air."
         },
         {
-          "instruction": "Seal the sides and use your fingers to pinch between mounds of filling at 1-inch intervals to form individual agnolotti."
+          "instruction": "Close the two ends. Then pinch the pasta between the mounds, at 1-inch intervals, so each one becomes its own parcel."
         },
         {
-          "instruction": "Cut along the bottom edge of dough and separate individual agnolotti with a pastry wheel. Place on a cornmeal-dusted tray."
+          "instruction": "Trim the lower edge, then run a pastry wheel between the parcels to separate them. Set them on a tray dusted with cornmeal."
         },
         {
-          "instruction": "Repeat with remaining dough and filling. Let rest for 20–30 minutes before cooking."
+          "instruction": "Do the same with the rest of the dough and filling. Leave the agnolotti to rest for 20–30 minutes before you cook them."
         }
       ]
     }

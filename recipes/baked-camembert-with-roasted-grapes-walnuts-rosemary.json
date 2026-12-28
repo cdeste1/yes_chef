@@ -67,80 +67,80 @@
   "steps": [
     {
       "number": 1,
-      "instruction": "Preheat oven to 350°F (180°C)"
+      "instruction": "Heat the oven to 350°F (180°C)."
     },
     {
       "number": 2,
-      "instruction": "Place flour, half the pink peppercorns, and salt into a bowl."
+      "instruction": "Combine the flour, the salt, and half of the pink peppercorns in a bowl."
     },
     {
       "number": 3,
-      "instruction": "Add the oil and water and stir together until a dough forms"
+      "instruction": "Pour in the oil and water, and mix until it comes together as a dough."
     },
     {
       "number": 4,
-      "instruction": "Knead the dough until smooth.  Cover and rest for 10 minutes"
+      "instruction": "Knead until the dough feels smooth, then cover it and let it rest for 10 minutes."
     },
     {
       "number": 5,
-      "instruction": "Place the grapes on a tray and drizzle with vegetable oil."
+      "instruction": "Spread the grapes over a tray and coat them with a little vegetable oil."
     },
     {
       "number": 6,
-      "instruction": "Roast for 10 minutes or until skin splits and grapes are oozing."
+      "instruction": "Cook the grapes in the oven for 10 minutes, or until their skins burst and the juice runs."
     },
     {
       "number": 7,
-      "instruction": "Open the Camembert box and remove the paper wrapping from the cheese."
+      "instruction": "Take the Camembert out of its box and peel off the paper."
     },
     {
       "number": 8,
-      "instruction": "Place Camembert back into the box and place on an ovenproof tray "
+      "instruction": "Return the Camembert to the box and stand it on a tray that can go in the oven."
     },
     {
       "number": 9,
-      "instruction": "Cut diagonal slashes into the top of the cheese."
+      "instruction": "Score the top of the cheese with diagonal cuts."
     },
     {
       "number": 10,
-      "instruction": "Place the rosemary into the slashes and spring with walnuts."
+      "instruction": "Push the rosemary pieces into the cuts and scatter the walnuts over."
     },
     {
       "number": 11,
-      "instruction": "Drizzle with some vegetable oil."
+      "instruction": "Trickle a little vegetable oil over the top."
     },
     {
       "number": 12,
-      "instruction": "Roll out the dough so it is 2-3 mm (about 1 inch) thick"
+      "instruction": "Roll the dough out to 2-3 mm (about 1 inch) thick."
     },
     {
       "number": 13,
-      "instruction": "Score the dough into triangle shapes.",
-      "note": "the triangles do not need to be separated - it will automatically happen in the oven"
+      "instruction": "Mark triangles in the dough with a knife.",
+      "note": "No need to cut all the way through. They come apart by themselves as they bake."
     },
     {
       "number": 14,
-      "instruction": "Transfer to a flat baking tray and brush with olive oil"
+      "instruction": "Slide the dough onto a flat baking tray and brush olive oil over it."
     },
     {
       "number": 15,
-      "instruction": "Sprinkle with sea salt and remaining pink peppercorns"
+      "instruction": "Scatter the sea salt and the rest of the pink peppercorns on top."
     },
     {
       "number": 16,
-      "instruction": "Bake for 5-8 minutes"
+      "instruction": "Bake the crackers for 5-8 minutes."
     },
     {
       "number": 17,
-      "instruction": "Once the grapes and crackers are done, put the Camembert into the oven"
+      "instruction": "Take out the crackers and grapes, then slide the Camembert in."
     },
     {
       "number": 18,
-      "instruction": "Bake for 10-15 minutes"
+      "instruction": "Let it bake for 10-15 minutes."
     },
     {
       "number": 19,
-      "instruction": "Add the roasted graps on top and serve with crackers"
+      "instruction": "Spoon the roasted grapes over the cheese and bring it to the table with the crackers."
     }
   ]
 }

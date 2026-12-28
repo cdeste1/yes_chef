@@ -33,15 +33,15 @@
   "steps": [
     {
       "number": 1,
-      "instruction": "Add Campari and bitters to a champagne flute"
+      "instruction": "Pour the Campari and bitters into a champagne flute."
     },
     {
       "number": 2,
-      "instruction": "Top with Prosecco"
+      "instruction": "Fill the glass with Prosecco."
     },
     {
       "number": 3,
-      "instruction": "Stir lightly"
+      "instruction": "Give it a gentle stir."
     }
   ]
 }

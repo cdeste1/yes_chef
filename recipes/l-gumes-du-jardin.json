@@ -2,6 +2,7 @@
   "name": "Légumes du Jardin",
   "source": "adapted from Arpège (Paris)",
   "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/LegumesJardin_Spring.jpg",
+  "cutoutUrl": "https://tryyeschef.app/assets/dishes/legumes-du-jardin.webp",
   "chef": "Alain Passard",
   "yield": "Serves 2",
   "total_minutes": 105,

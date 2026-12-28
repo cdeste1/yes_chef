@@ -341,22 +341,42 @@ class DishImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dish = RecipeExtras.dish(recipe);
     final pixels = (size * MediaQuery.devicePixelRatioOf(context)).round();
-    if (dish != null) {
-      return Transform.scale(
-        scale: 1.1, // the files leave room around the dish for its shadow
-        child: Image.asset(
-          dish,
-          width: size,
-          height: size,
-          cacheWidth: math.min(640, pixels),
-          excludeFromSemantics: true,
-          errorBuilder: (_, _, _) => _plate(pixels),
-        ),
-      );
-    }
-    return _plate(pixels);
+    final url = recipe.cutoutUrl ?? '';
+    if (url.isEmpty) return _bundled(pixels);
+    return CachedNetworkImage(
+      imageUrl: url,
+      width: size,
+      height: size,
+      memCacheWidth: math.min(640, pixels),
+      fadeInDuration: Duration.zero,
+      fadeOutDuration: Duration.zero,
+      imageBuilder: (_, image) => _cutout(Image(
+        image: image,
+        width: size,
+        height: size,
+        excludeFromSemantics: true,
+      )),
+      placeholder: (_, _) => _bundled(pixels),
+      errorWidget: (_, _, _) => _bundled(pixels),
+    );
+  }
+
+  // The files leave room around the dish for its shadow
+  Widget _cutout(Widget image) => Transform.scale(scale: 1.1, child: image);
+
+  /// The cut-out that came with the app, else the photo as a round plate.
+  Widget _bundled(int pixels) {
+    final dish = RecipeExtras.dish(recipe);
+    if (dish == null) return _plate(pixels);
+    return _cutout(Image.asset(
+      dish,
+      width: size,
+      height: size,
+      cacheWidth: math.min(640, pixels),
+      excludeFromSemantics: true,
+      errorBuilder: (_, _, _) => _plate(pixels),
+    ));
   }
 
   Widget _plate(int pixels) {

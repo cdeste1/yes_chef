@@ -88,6 +88,11 @@ void _fakePlugins(WidgetTester tester) {
     if (channel.startsWith('flutter/')) {
       return messenger.delegate.send(channel, message);
     }
+    // Downloaded pictures are kept in the phone's folders
+    if (channel == 'plugins.flutter.io/path_provider') {
+      return Future.value(const StandardMethodCodec()
+          .encodeSuccessEnvelope(Directory.systemTemp.path));
+    }
     // The store needs real answers, so it gets none, as on a dead connection
     if (channel.startsWith('dev.flutter.pigeon.in_app_purchase')) {
       return Completer<ByteData?>().future;

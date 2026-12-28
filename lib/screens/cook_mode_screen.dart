@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
@@ -1130,7 +1131,10 @@ class _CookModeScreenState extends State<CookModeScreen> {
               child: Text(step.note, style: Pass.text(17))),
         if (!side) ...[
           const SizedBox(height: 14),
-          if (timer != null) _bigTimer(timer, width) else _timerButtons(entry),
+          if (timer != null)
+            _KeepInView(child: _bigTimer(timer, width))
+          else
+            _timerButtons(entry),
           if (entry.uses.isNotEmpty) ...[
             const SizedBox(height: 18),
             _ingredientList(entry.uses, 0),
@@ -1381,4 +1385,42 @@ class _SteelRail extends StatelessWidget {
           ),
         ),
       );
+}
+
+/// Scrolls a long step far enough to show all of its running timer, when the
+/// timer starts, when the step is turned back to, and when the screen changes
+/// shape. It leaves the cook's own scrolling alone otherwise.
+class _KeepInView extends StatefulWidget {
+  final Widget child;
+
+  const _KeepInView({required this.child});
+
+  @override
+  State<_KeepInView> createState() => _KeepInViewState();
+}
+
+class _KeepInViewState extends State<_KeepInView> {
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    MediaQuery.sizeOf(context); // called again when this changes
+    WidgetsBinding.instance.addPostFrameCallback((_) => _reveal());
+  }
+
+  // Only the ticket scrolls: moving the pages would change the step
+  void _reveal() {
+    if (!mounted) return;
+    final box = context.findRenderObject();
+    final position = Scrollable.maybeOf(context, axis: Axis.vertical)?.position;
+    if (box == null || position == null) return;
+    // The extra room clears the fade at the bottom of the ticket
+    final target =
+        RenderAbstractViewport.of(box).getOffsetToReveal(box, 1).offset + 24;
+    if (target > position.pixels) {
+      position.jumpTo(math.min(target, position.maxScrollExtent));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

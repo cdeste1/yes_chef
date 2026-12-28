@@ -85,6 +85,27 @@ void main() {
     expect(minutes({'total_minutes': 'soon'}), 40);
   });
 
+  test('the cut-out named in the recipe data wins over the bundled one', () {
+    RecipeExtras.load('{"minutes": {}, "dishes": ["toast"], "old_slugs": {}}');
+    Recipe toast(Map<String, dynamic> data) =>
+        Recipe.fromJson({'name': 'Toast', ...data});
+    Recipe jam(Map<String, dynamic> data) =>
+        Recipe.fromJson({'name': 'Jam', ...data});
+    const url = 'https://example.test/jam.webp';
+
+    expect(jam({'cutoutUrl': url}).cutoutUrl, url);
+    expect(RecipeExtras.hasCutout(jam({'cutoutUrl': url})), isTrue,
+        reason: 'a new recipe needs nothing bundled');
+    expect(RecipeExtras.hasCutout(jam({})), isFalse);
+    expect(RecipeExtras.dish(toast({})), 'assets/dishes/toast.webp',
+        reason: 'older recipe data names no cut-out');
+    expect(RecipeExtras.dish(toast({'cutoutUrl': url})), isNotNull,
+        reason: 'stands in while offline');
+    expect(RecipeExtras.hasCutout(toast({'cutoutUrl': ''})), isFalse,
+        reason: 'cleared in the portal');
+    expect(toast({'cutoutUrl': 5}).cutoutUrl, isNull);
+  });
+
   test('tickets run from cream to orange', () {
     expect(Pass.ticket(0, 4), Pass.paper);
     expect(Pass.ticket(3, 4), Pass.flame);

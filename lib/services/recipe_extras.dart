@@ -4,10 +4,10 @@ import '../models/recipe_model.dart';
 
 /// Two things bundled in assets/recipe_extras.json: how long each recipe takes
 /// from start to finish, and which recipes have their dish cut out of its photo
-/// in assets/dishes/. The time is only used when the recipe data has none:
-/// change a time in the portal, not here. Both are optional. A
-/// recipe without a time shows its number of steps, and one without a cut-out
-/// shows its photo as a round plate.
+/// in assets/dishes/. Both are only used when the recipe data doesn't say:
+/// change them in the portal, not here. Both are optional. A recipe without a
+/// time shows its number of steps, and one without a cut-out shows its photo
+/// as a round plate.
 class RecipeExtras {
   RecipeExtras._();
 
@@ -42,8 +42,15 @@ class RecipeExtras {
     return _minutes[_slug(r)];
   }
 
-  /// The cut-out's asset path, or null when there is none.
+  /// Whether there is a cut-out to show, from the recipe data or the app.
+  static bool hasCutout(Recipe r) =>
+      (r.cutoutUrl?.isNotEmpty ?? false) || dish(r) != null;
+
+  /// The bundled cut-out's asset path, or null when there is none. It stands in
+  /// while the recipe's own picture loads, or when the phone is offline.
   static String? dish(Recipe r) {
+    // Cleared in the portal
+    if (r.cutoutUrl == '') return null;
     final slug = _slug(r);
     return _dishes.contains(slug) ? 'assets/dishes/$slug.webp' : null;
   }

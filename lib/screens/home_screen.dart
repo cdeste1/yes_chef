@@ -252,7 +252,7 @@ class _RecipesTabState extends State<_RecipesTab> {
     _heroes = homePicks(
         all
             .where((r) =>
-                (RecipeExtras.dish(r) != null || r.imageUrl.isNotEmpty) &&
+                (RecipeExtras.hasCutout(r) || r.imageUrl.isNotEmpty) &&
                 r.hasCookableSteps)
             .toList(),
         math.Random());
@@ -282,8 +282,8 @@ class _RecipesTabState extends State<_RecipesTab> {
     final matches = widget.recipes.where(_filters[filter].test);
     // Dishes with a cut-out first; they are the ones that sell the page
     _shown = [
-      ...matches.where((r) => RecipeExtras.dish(r) != null),
-      ...matches.where((r) => RecipeExtras.dish(r) == null),
+      ...matches.where((r) => RecipeExtras.hasCutout(r)),
+      ...matches.where((r) => !RecipeExtras.hasCutout(r)),
     ];
   }
 

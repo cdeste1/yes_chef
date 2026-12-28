@@ -5,9 +5,11 @@
   "category": "Main",
   "keywords": "lobster, tortellini, bisque, lemon foam, seafood, pasta, fine dining, advanced",
   "yield": "Serves 4",
+  "total_minutes": 180,
   "source": "adpated from Mirazur",
   "chef": "Mauro Colagreco",
   "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/lobstertortelinni_bisquereduction_lemonfoam.png",
+  "cutoutUrl": "https://tryyeschef.app/assets/dishes/lobster-tortellini-with-bisque-reduction-and-lemon-foam.webp",
   "ingredients": [
     {
       "quantity": "",

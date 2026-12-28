@@ -5,6 +5,7 @@
   "category": "Main",
   "keywords": "spaghetti, garlic",
   "yield": "4",
+  "total_minutes": 25,
   "source": "chefitalianochannel",
   "chef": "Eduardo Pasinelli",
   "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/spaghetti-aglio-e-olio.png",
@@ -32,10 +33,10 @@
   ],
   "steps": [
     {
-      "instruction": "Peel the skin off the garlic and remove the germ from the middle of the clove."
+      "instruction": "Peel the garlic, split each clove, and pull out the germ in its center."
     },
     {
-      "instruction": "Boil the garlic in water for 1 minute.  Strain and let rest for 1 minute.  Repeat 4 times"
+      "instruction": "Boil the garlic in water for 1 minute. Drain it and leave it to sit for 1 minute. Repeat 4 times."
     },
     {
       "instruction": "Cook the spaghetti to al dente, reserving some pasta water."

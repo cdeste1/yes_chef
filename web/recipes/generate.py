@@ -439,13 +439,14 @@ print(f"\nDone — {generated} recipe pages generated.")
 # (/recipes/corn-creme-brulee/). GitHub Pages can't send server redirects, so
 # each old URL gets a small page with an instant meta refresh and a canonical
 # tag pointing at the new URL; search engines treat that as a permanent move.
+# Keep noindex off these pages: it tells Google to drop the old URL instead of
+# passing it on to the new one.
 REDIRECT_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>{title}</title>
 <link rel="canonical" href="{url}">
-<meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url={url}">
 <script>location.replace({url_js} + location.search + location.hash);</script>
 </head>

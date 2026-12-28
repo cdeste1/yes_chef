@@ -2,9 +2,11 @@
   "name": "Rib-eye, mushroom purée and beef tea",
   "source": "adapted from Great British Chefs",
   "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/rubeye_mushroompuree_beeftea.png",
+  "cutoutUrl": "https://tryyeschef.app/assets/dishes/rib-eye-mushroom-puree-and-beef-tea.webp",
   "chef": "Kevin Mangeolles",
   "yield": "6 plates",
-  "description": "An elegant course, pairing beef with mushroom purée and potatoes cooked with bacon.",
+  "total_minutes": 445,
+  "description": "Seared rib-eye and slow-cooked beef over silky mushroom purée, with golden bacon potato cakes on the side.",
   "headnote": "Beef tea is a clarified broth, not a reduced jus — the technique strips out fat and sediment so what's left is intensely beefy but completely clear, closer to a consommé than a sauce. It's quiet, precise cooking: nothing on the plate is heavier or muddier than it needs to be.",
   "category": "Main",
   "keywords": "steak, rib-eye, dinner",
@@ -88,86 +90,86 @@
   "steps": [
     {
       "number": 1,
-      "instruction": "Prepare the Beef Tea and Marcarie Potatoes",
-      "note": "see sub-recipe"
+      "instruction": "Make the Beef Tea and the Marcaire Potatoes.",
+      "note": "See the sub-recipes."
     },
     {
       "number": 2,
-      "instruction": "Prepare the Mushroom Purée",
-      "note": "see sub-recipe"
+      "instruction": "Make the Mushroom Purée.",
+      "note": "See the sub-recipe."
     },
     {
       "number": 3,
-      "instruction": "Blanch the baby carrots in boiling water for 3-5 minutes.  Remove and put on ice to stop the cooking process",
-      "note": "the carrots should be bright orange"
+      "instruction": "Boil the baby carrots for 3-5 minutes, then lift them out and put them on ice so they stop cooking.",
+      "note": "They should be bright orange."
     },
     {
       "number": 4,
-      "instruction": "Peel the skin off the carrots, add 3 1/2 ounces butter and 3 ounces water}"
+      "instruction": "Slip the skins off the carrots, then add 3 1/2 ounces butter and 3 ounces water."
     },
     {
       "number": 5,
-      "instruction": "Trim fat from the rib-eye."
+      "instruction": "Cut the fat off the rib-eye."
     },
     {
       "number": 6,
-      "instruction": "Trim the meat surrounding the rib-eye and set aside.",
-      "note": "The eye is surrounded by a thin fat layer"
+      "instruction": "Cut away the meat around the rib-eye and save it.",
+      "note": "A thin layer of fat shows you where the eye ends."
     },
     {
       "number": 7,
-      "instruction": "Roll the center of the rib-eye tightly in plastic wrap, cut into steaks, and refrigerate until needed."
+      "instruction": "Wrap the center of the rib-eye tightly in plastic wrap, slice it into steaks, and keep them in the refrigerator until you need them."
     },
     {
       "number": 8,
-      "instruction": "Place the meat trimmed from around the rib-eye, the garlic cloves, and thyme leaves into a vacuum bag and seal.",
-      "note": "make sure all the air is out of the bag"
+      "instruction": "Put the meat you cut away from the rib-eye in a vacuum bag with the garlic cloves and thyme leaves, then seal it.",
+      "note": "Get all the air out first."
     },
     {
       "number": 9,
-      "instruction": "Cook in a water bath at 181°F (83°C) for 4 hours."
+      "instruction": "Lower the bag into a water bath set to 181°F (83°C) for 4 hours."
     },
     {
       "number": 10,
-      "instruction": "Remote from the bath, scrape off garlic and thyme and cut the braised beef in half.  Store in the refrigerator."
+      "instruction": "Take the braised beef out of the bag, scrape the garlic and thyme off it, and cut it in half. Keep it in the refrigerator."
     },
     {
       "number": 11,
-      "instruction": "Season the rib-eye with salt and pepper."
+      "instruction": "Give the rib-eye a good seasoning of salt and pepper."
     },
     {
       "number": 12,
-      "instruction": "In a hot pan with olive oil, sear both side of the rib-eye",
-      "note": "about 2-3 minutes each side"
+      "instruction": "Get a pan hot with the olive oil, then brown the rib-eye on both sides.",
+      "note": "This takes about 2-3 minutes a side."
     },
     {
       "number": 13,
-      "instruction": "Cut the braised beef into 1 inch pieces and add into the pan with 1 ounce of butter ."
+      "instruction": "Slice the braised beef into 1 inch pieces and add them to the pan with 1 ounce of butter."
     },
     {
       "number": 14,
-      "instruction": "When cooked to your liking, remove from pan and rest"
+      "instruction": "Once it's done the way you like it, take it out of the pan and let it rest."
     },
     {
       "number": 15,
-      "instruction": "Peel the skin off the carrots and warm over low hear with 3 1/2 ounces butter and 3 ounces water"
+      "instruction": "Peel the carrots if they still have their skins, then warm them over low heat with 3 1/2 ounces butter and 3 ounces water."
     },
     {
       "number": 16,
-      "instruction": "Cut the Little Gem Lettuce",
-      "note": "4-5 2 inch leafs"
+      "instruction": "Cut up the Little Gem Lettuce.",
+      "note": "You want 4-5 leaves, about 2 inches each."
     },
     {
       "number": 17,
-      "instruction": "Plating Layer 1: Place the Mushroom Purée on the plate.  Place the braised beef pieces on the purée. "
+      "instruction": "Plating Layer 1: Spoon the Mushroom Purée onto the plate, then set the pieces of braised beef on it."
     },
     {
       "number": 18,
-      "instruction": "Plating Layer 2: Place the Marcaire Potatoes on the plate. Cut the rib-eye into long slices and place on the potatoes."
+      "instruction": "Plating Layer 2: Add the Marcaire Potatoes. Slice the rib-eye into long strips and lay them over the potatoes."
     },
     {
       "number": 19,
-      "instruction": "Plating Layer 3: Place the lettuce and carrots on the plate"
+      "instruction": "Plating Layer 3: Finish the plate with the lettuce and carrots."
     }
   ],
   "sub_recipes": [
@@ -203,20 +205,20 @@
       "steps": [
         {
           "number": 1,
-          "instruction": "Preheat oven to 300°F (150°C)"
+          "instruction": "Heat the oven to 300°F (150°C)."
         },
         {
           "number": 2,
-          "instruction": "Place all ingredients into a pan, cover in foil and cook for 1 hour."
+          "instruction": "Put all the ingredients in a pan, seal the top with foil, and cook for 1 hour."
         },
         {
           "number": 3,
-          "instruction": "Purée and pass through a fine sieve.",
-          "note": "an Immersion blender works great here"
+          "instruction": "Blend until smooth, then push the purée through a fine sieve.",
+          "note": "An immersion blender does this well."
         },
         {
           "number": 4,
-          "instruction": "Add the dash of milk and reheat on low-medium heat"
+          "instruction": "Stir in the dash of milk and warm it through on low-medium heat."
         }
       ]
     },
@@ -250,25 +252,25 @@
       "steps": [
         {
           "number": 1,
-          "instruction": "Preheat oven to 400°F (205°C)"
+          "instruction": "Heat the oven to 400°F (205°C)."
         },
         {
           "number": 2,
-          "instruction": "Bake the potatoes for about an hour, or until soft",
-          "note": "pierce with a fork to test"
+          "instruction": "Bake the potatoes until they're soft all the way through, about an hour.",
+          "note": "A fork should slide in easily."
         },
         {
           "number": 3,
-          "instruction": "Scoop the potato flesh and mix with the cooked bacon and spring onion."
+          "instruction": "Spoon the soft middle out of the potatoes and stir in the cooked bacon and spring onion."
         },
         {
           "number": 4,
-          "instruction": "Place the mixture into a 2 inch diameter, 1 inch high ring",
-          "note": "if rings are not available, you can mold by hand"
+          "instruction": "Pack the mixture into a ring 2 inches across and 1 inch high.",
+          "note": "No ring? Shape the cakes by hand."
         },
         {
           "number": 5,
-          "instruction": "When ready to serve, pan fry the mixture in butter and oil until golden on both sides"
+          "instruction": "Just before serving, fry the cakes in the butter and oil until both sides are golden."
         }
       ]
     },
@@ -304,16 +306,16 @@
       "steps": [
         {
           "number": 1,
-          "instruction": "Mix all ingredients in a pan and bring to a boil"
+          "instruction": "Put all the ingredients in a pan and bring them to a boil."
         },
         {
           "number": 2,
-          "instruction": "Lower to a simmer and cook for 1 1/2 hours"
+          "instruction": "Turn the heat down and simmer for 1 1/2 hours."
         },
         {
           "number": 3,
-          "instruction": "Pass through a muslin cloth and discard remnants",
-          "note": "cheese cloth also works"
+          "instruction": "Strain it through a muslin cloth and throw away what's left behind.",
+          "note": "Cheesecloth works too."
         }
       ]
     }

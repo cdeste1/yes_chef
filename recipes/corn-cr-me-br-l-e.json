@@ -2,8 +2,10 @@
   "name": "Corn Crème Brûlée",
   "source": "adapted from Quality Meats, NYC",
   "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/corncremebrulee.webp",
+  "cutoutUrl": "https://tryyeschef.app/assets/dishes/corn-creme-brulee.webp",
   "chef": " Craig Koketsu",
   "yield": "Serves 8",
+  "total_minutes": 345,
   "description": "A side twist on crème brûlée - with sweet corn that is the perfect side to a steak!.",
   "headnote": "Scraping the cobs after cutting off the kernels isn't a garnish step — that pulp carries most of the corn's actual sweetness and body, and straining it into the custard base is what makes this taste like concentrated corn rather than a vanilla custard with kernels stirred in. Treating it as a savory side instead of dessert means the sugar stays restrained enough to sit next to a steak.",
   "category": "Sides",
@@ -61,57 +63,57 @@
   "steps": [
     {
       "number": 1,
-      "instruction": "Set oven rack in the center of oven. Remove any other racks from oven. Place the crème brûlée pan (or large casserole dish) on rack and fill 1 inch deep with warm water. Preheat oven to 325°F (165°C)."
+      "instruction": "Move one oven rack to the middle and take the others out. Set a crème brûlée pan (or large casserole dish) on it, pour in warm water to a depth of 1 inch, and heat the oven to 325°F (165°C)."
     },
     {
       "number": 2,
-      "instruction": "Cut corn kernels from cobs using a sharp knife. Divide corn kernels in half."
+      "instruction": "Slice the kernels off the corn cobs with a sharp knife and split them into two equal piles."
     },
     {
       "number": 3,
-      "instruction": "Using the back of the knife, scrape cobs to extract any remaining pulp. Discard cobs."
+      "instruction": "Run the back of the knife down each bare cob to push out the pulp left behind. Keep the pulp and throw the cobs away."
     },
     {
       "number": 4,
-      "instruction": "Place pulp, half of the corn kernels, half & half, 2 tablespoons of sugar, salt, and white pepper in a metal bowl. Blend until corn is completely dissolved."
+      "instruction": "Put the pulp, one pile of the corn kernels, the half & half, 2 tablespoons of the sugar, the salt, and the white pepper in a metal bowl. Blend until the corn has broken down completely."
     },
     {
       "number": 5,
-      "instruction": "Strain corn mixture through a fine mesh strainer into a mixing bowl, using the back of a spoon to press out any remaining solids."
+      "instruction": "Set a fine mesh strainer over a mixing bowl and pour the corn mixture through. Push on the solids with the back of a spoon so you get all the liquid."
     },
     {
       "number": 6,
-      "instruction": "Mix heavy cream into strained corn mixture. Taste for seasoning and adjust with more sugar, salt, and/or white pepper.",
-      "note": "Mixture should be sweet, but not excessive."
+      "instruction": "Stir the heavy cream into the strained base, then taste it. Add more sugar, salt, and/or white pepper if it needs it.",
+      "note": "Aim for gently sweet, not dessert sweet."
     },
     {
       "number": 7,
-      "instruction": "Whisk egg yolks into corn mixture to fully incorporate.",
-      "note": "Be careful not to make lots of bubbles."
+      "instruction": "Add the beaten egg yolks and whisk until no streaks are left.",
+      "note": "Go gently. Fast whisking makes bubbles."
     },
     {
       "number": 8,
-      "instruction": "Divide other half of corn kernels equally into eight 4-ounce ramekins, and fill ramekins almost to top with corn mixture."
+      "instruction": "Share the second pile of corn kernels evenly among eight 4-ounce ramekins, then pour in the custard until each one is nearly full."
     },
     {
       "number": 9,
-      "instruction": "Carefully place ramekins into water bath in oven. Bake until custards are just set, start checking about 25-30 minutes into the bake."
+      "instruction": "Lower the ramekins into the water bath in the oven, taking care not to splash. Bake until the custards have only just set, with a first look at about 25-30 minutes."
     },
     {
       "number": 10,
-      "instruction": "Carefully remove the entire water bath from the oven and let cool to room temperature."
+      "instruction": "Lift the whole water bath out of the oven with care, and leave the ramekins in it until everything is at room temperature."
     },
     {
       "number": 11,
-      "instruction": "Remove from the water bath and refrigerate for about 4 hours."
+      "instruction": "Take the ramekins out of the water and chill them in the refrigerator for about 4 hours."
     },
     {
       "number": 12,
-      "instruction": "Before serving, place ramekins back in the water bath in the 325 degree oven. Let warm for 10 minutes."
+      "instruction": "When you're nearly ready to eat, return the ramekins to the water bath and warm them in a 325 degree oven for 10 minutes."
     },
     {
       "number": 13,
-      "instruction": "Remove from oven and lightly sprinkle with 2 tablespoons of sugar. Quickly pass over sugar with a blowtorch or burn with a brûlée iron. Serve immediately."
+      "instruction": "Take them out and dust the tops lightly with 2 tablespoons of sugar. Melt and brown it with a quick pass of a blowtorch or a hot brûlée iron, and bring them straight to the table."
     }
   ]
 }

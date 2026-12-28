@@ -4,6 +4,7 @@
   "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/duckcarnitas_molenegro_cocoanibdust.webp",
   "chef": " Enrique Olvera",
   "yield": "Serves 4",
+  "total_minutes": 265,
   "description": "A refined twist on traditional carnitas — slow-cooked duck legs with a rich Oaxacan-style mole negro, finished with a dusting of cocoa nibs for bitterness and texture.",
   "headnote": "Mole negro gets its color and bitterness from actually burning some of its chiles and seeds before grinding them, not from cocoa alone — chocolate is a supporting note here, not the headline, despite how the dish reads on paper. Finishing with raw cocoa nibs rather than more chocolate adds a crunchy, bitter counterpoint that a smooth mole can't provide on its own.",
   "category": "Main",
@@ -119,7 +120,7 @@
         },
         {
           "number": 3,
-          "instruction": "Add duck legs and cook gently over low heat or in oven at 140°C (285°F) for 2–3 hours until and internal temperature of 63°C (145°F)."
+          "instruction": "Add duck legs and cook gently over low heat or in oven at 140°C (285°F) for 2–3 hours until they reach an internal temperature of 79°C (175°F)."
         },
         {
           "number": 4,

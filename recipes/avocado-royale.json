@@ -5,9 +5,11 @@
   "category": "Brunch",
   "keywords": "avocado, crab, quail egg, brunch, fine dining",
   "yield": "2 plates",
+  "total_minutes": 80,
   "source": "",
   "chef": "",
   "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/avocado_royale.png",
+  "cutoutUrl": "https://tryyeschef.app/assets/dishes/avocado-royale.webp",
   "ingredients": [
     {
       "quantity": "2 large",

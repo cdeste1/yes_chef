@@ -2,8 +2,10 @@
   "name": "Ballotine of Chicken with Black Truffle and Jus Gras",
   "source": "adapted from Maison Bocuse",
   "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/BallotineBresse_Truffle_JusGras.jpg",
+  "cutoutUrl": "https://tryyeschef.app/assets/dishes/ballotine-of-chicken-with-black-truffle-and-jus-gras.webp",
   "chef": " Paul Bocuse",
   "yield": "Serves 4",
+  "total_minutes": 190,
   "description": "A luxurious Bresse chicken ballotine infused with black truffle, served with a rich jus gras made from roasted chicken bones, vegetables, and truffle. Elegant, earthy, and perfect for special occasions.",
   "headnote": "A ballotine is just a boned, rolled, and tied bird, but that shape is the whole point: it slices into clean, truffle-flecked medallions that a bone-in roast chicken never could. Building the jus gras from the same bird's bones rather than a separate stock means the sauce tastes like a concentrated version of the meat it's poured over, not a generic gravy.",
   "category": "Main",
@@ -92,7 +94,7 @@
         },
         {
           "number": 5,
-          "instruction": "Cook: either poach in a water bath at 160°F (70°C) for 30–40 min, or roast in oven at 350°C (180°C) for 35–45 min until internal temp reaches 150°F."
+          "instruction": "Cook: either poach in a water bath at 180°F (82°C) or roast in the oven at 350°F (180°C), until a thermometer in the center reads 165°F (74°C). Allow about 75–90 min for a whole chicken, or 35–45 min for chicken breasts."
         },
         {
           "number": 6,

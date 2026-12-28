@@ -5,9 +5,11 @@
   "category": "Main",
   "keywords": "pasta, lasagna, dinner, italian",
   "yield": "16 pinwheels (serves 8-10)",
+  "total_minutes": 450,
   "source": "adapted from: Don Angie - NYC",
   "chef": "Angie Rito & Scott Tacinelli",
   "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/PinWheelLasagna.png",
+  "cutoutUrl": "https://tryyeschef.app/assets/dishes/pinwheel-lasagna.webp",
   "ingredients": [
     {
       "quantity": "",
@@ -62,34 +64,34 @@
   ],
   "steps": [
     {
-      "instruction": "In a large pot, bring 4 quarts water and 1 cup kosher salt to a boil over high heat. Meanwhile, set up an ice bath and line a sheet pan with parchment."
+      "instruction": "Pour 4 quarts water into a large pot, add 1 cup kosher salt, and boil it over high heat. While it heats, fill a bowl with ice water for an ice bath and cover a sheet pan with parchment."
     },
     {
-      "instruction": "Blanch each pasta sheet for 15 seconds, chill in the ice bath for 15 seconds, then dry on parchment. Layer sheets separated by parchment."
+      "instruction": "Boil one pasta sheet at a time for 15 seconds, chill it for 15 seconds in the ice bath, and dry it on the parchment. Stack the sheets with parchment between them."
     },
     {
-      "instruction": "Lay one sheet out with the short side facing you. Spread ¼ cup besciamella, sprinkle 1 cup mozzarella and ¼ cup parmesan evenly."
+      "instruction": "Turn one sheet so a short side is closest to you. Cover it evenly with ¼ cup besciamella, then 1 cup mozzarella and ¼ cup parmesan."
     },
     {
-      "instruction": "Add another pasta sheet on top. Spread 1 cup Bolognese evenly, leaving 2-inch border. Add 2 tsp besciamella on top edge to seal."
+      "instruction": "Lay a second pasta sheet over it. Spread on 1 cup Bolognese, stopping 2 inches from the edges, and dab 2 tsp besciamella along the top edge as glue."
     },
     {
-      "instruction": "Roll up from bottom into a log. Chill seam-side down for 1–2 hours to firm."
+      "instruction": "Roll it into a log from the bottom edge up. Set it seam-side down in the refrigerator for 1–2 hours so it firms up."
     },
     {
-      "instruction": "Repeat to form 4 rolls total. Wrap tightly in plastic wrap if storing (2 days refrigerated or 3 months frozen)."
+      "instruction": "Do this again until you have 4 rolls. If you're storing them, wrap them tightly in plastic wrap. They keep for 2 days in the refrigerator or 3 months in the freezer."
     },
     {
-      "instruction": "Preheat oven to 400°F (205°C). Slice each roll into 4 pinwheels (1¾ inches thick)."
+      "instruction": "Heat the oven to 400°F (205°C). Cut each roll into 4 pinwheels, 1¾ inches thick."
     },
     {
-      "instruction": "Spread tomato sauce in 9×13-inch baking dish. Arrange 16 pinwheels cut-side down, slightly staggered."
+      "instruction": "Pour the tomato sauce into a 9×13-inch baking dish. Set the 16 pinwheels in it cut-side down, with the rows slightly offset."
     },
     {
-      "instruction": "Bake 20–25 minutes until golden. Add dollops of robiolina, bake 2–3 minutes more. Top with parsley and olive oil."
+      "instruction": "Bake for 20–25 minutes, until golden. Spoon on the robiolina, bake for 2–3 minutes more, and finish with the parsley and olive oil."
     },
     {
-      "instruction": "Serve immediately. Refrigerate leftovers up to 4 days."
+      "instruction": "Serve it right away. Leftovers last up to 4 days in the refrigerator."
     }
   ],
   "specialtools": [
@@ -203,13 +205,13 @@
       ],
       "steps": [
         {
-          "instruction": "Melt butter; add garlic, shallots, bay leaf, thyme, peppercorns, and salt. Cook 2 minutes until shallots are translucent."
+          "instruction": "Melt the butter and add the shallots, garlic, thyme, bay leaf, peppercorns, and salt. Cook for 2 minutes, until the shallots turn see-through."
         },
         {
-          "instruction": "Add flour, cook until golden, about 5 minutes. Stir in milk and cook 5 minutes until thickened. Strain."
+          "instruction": "Stir in the flour and toast it for about 5 minutes, until golden. Add the milk, cook 5 minutes more so the sauce thickens, then strain it."
         },
         {
-          "instruction": "Refrigerate until cool. Keeps 3 days refrigerated or 3 months frozen."
+          "instruction": "Cool it in the refrigerator. It keeps for 3 days there, or 3 months in the freezer."
         }
       ]
     },
@@ -305,25 +307,25 @@
       ],
       "steps": [
         {
-          "instruction": "Process onions, garlic, celery, and carrots until finely chopped; set aside. Process pancetta until finely chopped."
+          "instruction": "Finely chop the carrots, celery, onions, and garlic in a food processor and set them aside. Do the same with the pancetta."
         },
         {
-          "instruction": "Mix sausage and veal with salt."
+          "instruction": "Combine the sausage and veal, and work in the salt."
         },
         {
-          "instruction": "Brown meat in olive oil 15 minutes. Remove and set aside. Drain excess fat but keep browned bits."
+          "instruction": "Brown the meat in the olive oil for 15 minutes, then take it out. Pour off the extra fat, but leave the browned bits in the pot."
         },
         {
-          "instruction": "Cook pancetta until browned, 8–10 minutes. Add vegetables; cook 10–15 minutes until soft and darkened."
+          "instruction": "Cook the pancetta for 8–10 minutes, until browned. Add the chopped vegetables and cook for 10–15 minutes, until they are soft and dark."
         },
         {
-          "instruction": "Add tomato paste; cook 5 minutes until caramelized. Stir in wine; reduce 5 minutes."
+          "instruction": "Stir in the tomato paste and let it caramelize for 5 minutes. Pour in the wine and let it reduce for 5 minutes."
         },
         {
-          "instruction": "Crush tomatoes by hand. Return meat to pot with milk, star anise, and tomatoes. Simmer 2 hours, stirring occasionally."
+          "instruction": "Crush the tomatoes with your hands and add them to the pot with the milk, star anise, and browned meat. Simmer for 2 hours, stirring now and then."
         },
         {
-          "instruction": "Remove star anise. Stir in colatura, sugar, and lemon juice to re-emulsify. Store up to 1 week refrigerated or 3 months frozen."
+          "instruction": "Take out the star anise. Stir in the colatura, lemon juice, and sugar until the sauce comes back together. It keeps for up to 1 week in the refrigerator or 3 months in the freezer."
         }
       ]
     },
@@ -369,13 +371,13 @@
       ],
       "steps": [
         {
-          "instruction": "Pulse tomatoes until broken but chunky."
+          "instruction": "Pulse the tomatoes just enough to break them up. You want them chunky."
         },
         {
-          "instruction": "Heat oil; add garlic and salt. Cook until golden, 2 minutes. Add pepper flakes and tomatoes. Bring to boil and remove from heat."
+          "instruction": "Heat the oil and cook the garlic with the salt for 2 minutes, until golden. Stir in the pepper flakes and tomatoes, bring the sauce to a boil, and take it off the heat."
         },
         {
-          "instruction": "Add sugar and basil. Steep 5–30 minutes, then remove garlic and basil. Store up to 1 week refrigerated or 3 months frozen."
+          "instruction": "Stir in the sugar and basil and leave for 5–30 minutes, then lift out the basil and garlic. The sauce keeps for up to 1 week in the refrigerator or 3 months in the freezer."
         }
       ]
     }

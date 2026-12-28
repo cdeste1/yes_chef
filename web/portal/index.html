@@ -360,14 +360,6 @@
             </div>
           </div>
           <div class="field-row single">
-            <div class="field">
-              <label>Cut-out picture (dish with no background)</label>
-              <input type="url" id="f-cutoutUrl" placeholder="Filled in when you pick a file">
-              <input type="file" accept="image/png,image/webp" onchange="uploadCutout(this, 'f')" style="margin-top:6px">
-              <div id="f-cutout-hint" style="font-size:11px;color:var(--muted);margin-top:6px">A square PNG or WebP with a transparent background. Left empty, the app shows the recipe photo. If you change the photo, change or clear this too.</div>
-            </div>
-          </div>
-          <div class="field-row single">
             <div class="field"><label>Keywords (comma separated)</label><input type="text" id="f-keywords" placeholder="e.g. french, beef, pastry, fine dining"></div>
           </div>
         </div>
@@ -508,14 +500,6 @@
                   <input type="number" id="e-time-min" min="0" step="1" inputmode="numeric" aria-label="Minutes" placeholder="0" style="width:90px" oninput="showTimeHint('e')"> min
                 </div>
                 <div id="e-time-hint" style="font-size:11px;color:var(--muted);margin-top:6px"></div>
-              </div>
-            </div>
-            <div class="field-row single">
-              <div class="field">
-                <label>Cut-out picture (dish with no background)</label>
-                <input type="url" id="e-cutoutUrl" placeholder="Filled in when you pick a file">
-                <input type="file" accept="image/png,image/webp" onchange="uploadCutout(this, 'e')" style="margin-top:6px">
-                <div id="e-cutout-hint" style="font-size:11px;color:var(--muted);margin-top:6px">A square PNG or WebP with a transparent background. Left empty, the app shows the recipe photo. If you change the photo, change or clear this too.</div>
               </div>
             </div>
             <div class="field-row single">
@@ -782,23 +766,6 @@ async function uploadImage(imageFile, slug) {
   return data.url;
 }
 
-// The new name each time means phones never keep showing an old picture
-async function uploadCutout(input, x) {
-  const file = input.files[0];
-  if (!file) return;
-  const hint = document.getElementById(`${x}-cutout-hint`);
-  const name = document.getElementById(x === 'e' ? 'e-name' : 'f-name').value.trim();
-  hint.textContent = 'Uploading...';
-  try {
-    const url = await uploadImage(file, `${toSlug(name) || 'recipe'}-cutout-${Date.now()}`);
-    document.getElementById(`${x}-cutoutUrl`).value = url;
-    hint.textContent = x === 'e' ? 'Uploaded. Press Save to use it.' : 'Uploaded.';
-  } catch (e) {
-    hint.textContent = `Upload failed: ${e.message}`;
-  }
-  input.value = '';
-}
-
 // ══════════════════════════════════════════════════════════
 // SHARED SUBMIT LOGIC
 // ══════════════════════════════════════════════════════════
@@ -960,7 +927,6 @@ function buildRecipeJSON() {
     name: val('f-name'), description: val('f-desc'), headnote: val('f-headnote'), category: val('f-category'),
     keywords: val('f-keywords'), yield: val('f-yield'), ...(total_minutes ? { total_minutes } : {}), source: val('f-source'),
     chef: val('f-chef'), imageUrl: val('f-image-url'),
-    ...(val('f-cutoutUrl') ? { cutoutUrl: val('f-cutoutUrl') } : {}),
     ingredients, steps, specialtools, winePairings, sub_recipes,
   };
 }
@@ -1186,7 +1152,6 @@ async function loadRecipeForEdit(recipe) {
   document.getElementById('e-chef').value      = recipe.chef || '';
   document.getElementById('e-keywords').value  = recipe.keywords || '';
   document.getElementById('e-imageurl').value  = recipe.imageUrl || '';
-  document.getElementById('e-cutoutUrl').value = recipe.cutoutUrl || '';
   fillTime('e', recipe.total_minutes);
 
   // Ingredients
@@ -1265,7 +1230,7 @@ function buildEditRecipeJSON() {
   return {
     name: eVal('e-name'), description: eVal('e-desc'), headnote: eVal('e-headnote'), category: eVal('e-category'),
     keywords: eVal('e-keywords'), yield: eVal('e-yield'), total_minutes: readTime('e'), source: eVal('e-source'),
-    chef: eVal('e-chef'), imageUrl: eVal('e-imageurl'), cutoutUrl: eVal('e-cutoutUrl'),
+    chef: eVal('e-chef'), imageUrl: eVal('e-imageurl'),
     ingredients, steps, specialtools, winePairings, sub_recipes,
   };
 }

@@ -331,88 +331,64 @@ class TimeLine extends StatelessWidget {
   }
 }
 
-/// The dish without its background. Recipes that have no cut-out yet show
-/// their photo as a round plate.
+/// The recipe's photo in a black bubble shaped like the Yes Chef logo, the
+/// same as on the website. [size] is its width.
 class DishImage extends StatelessWidget {
   final Recipe recipe;
   final double size;
 
   const DishImage({super.key, required this.recipe, required this.size});
 
+  static double heightFor(double size) => size * 1.064;
+
+  // The bubble's corners: flatter on the left, rounder on the right
+  static BorderRadius _corners(double w, double h) => BorderRadius.only(
+        topLeft: Radius.elliptical(w * .255, h * .24),
+        topRight: Radius.elliptical(w * .383, h * .36),
+        bottomRight: Radius.elliptical(w * .383, h * .36),
+        bottomLeft: Radius.elliptical(w * .255, h * .24),
+      );
+
   @override
   Widget build(BuildContext context) {
+    final height = heightFor(size);
+    final photoWidth = size * .936, photoHeight = height * .94;
     final pixels = (size * MediaQuery.devicePixelRatioOf(context)).round();
-    final url = recipe.cutoutUrl ?? '';
-    if (url.isEmpty) return _bundled(pixels);
-    return CachedNetworkImage(
-      imageUrl: url,
-      width: size,
-      height: size,
-      memCacheWidth: math.min(640, pixels),
-      fadeInDuration: Duration.zero,
-      fadeOutDuration: Duration.zero,
-      imageBuilder: (_, image) => _cutout(Image(
-        image: image,
-        width: size,
-        height: size,
-        excludeFromSemantics: true,
-      )),
-      placeholder: (_, _) => _bundled(pixels),
-      errorWidget: (_, _, _) => _bundled(pixels),
-    );
-  }
-
-  // The files leave room around the dish for its shadow
-  Widget _cutout(Widget image) => Transform.scale(scale: 1.1, child: image);
-
-  /// The cut-out that came with the app, else the photo as a round plate.
-  Widget _bundled(int pixels) {
-    final dish = RecipeExtras.dish(recipe);
-    if (dish == null) return _plate(pixels);
-    return _cutout(Image.asset(
-      dish,
-      width: size,
-      height: size,
-      cacheWidth: math.min(640, pixels),
-      excludeFromSemantics: true,
-      errorBuilder: (_, _, _) => _plate(pixels),
-    ));
-  }
-
-  Widget _plate(int pixels) {
     const blank = ColoredBox(
       color: Color(0xFFFFD3A1),
       child: Center(child: Icon(Icons.restaurant, color: Pass.ink)),
     );
-    return SizedBox.square(
-      dimension: size,
-      child: Center(
-        child: Container(
-          width: size * .9,
-          height: size * .9,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            boxShadow: [
-              BoxShadow(
-                color: const Color(0x664A1C00),
-                blurRadius: size * .08,
-                offset: Offset(0, size * .05),
+    return Container(
+      width: size,
+      height: height,
+      padding: EdgeInsets.symmetric(
+          horizontal: size * .032, vertical: height * .03),
+      decoration: BoxDecoration(
+        color: Pass.ink,
+        borderRadius: _corners(size, height),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0x554A1C00),
+            blurRadius: size * .08,
+            offset: Offset(0, size * .045),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: _corners(photoWidth, photoHeight),
+        child: recipe.imageUrl.isEmpty
+            ? blank
+            : CachedNetworkImage(
+                imageUrl: recipe.imageUrl,
+                width: photoWidth,
+                height: photoHeight,
+                fit: BoxFit.cover,
+                // Photos are wider than the bubble, so decode by height too
+                memCacheHeight: math.min(1200, (pixels * 1.1).round()),
+                placeholder: (_, _) =>
+                    const ColoredBox(color: Color(0xFFFFD3A1)),
+                errorWidget: (_, _, _) => blank,
               ),
-            ],
-          ),
-          child: ClipOval(
-            child: recipe.imageUrl.isEmpty
-                ? blank
-                : CachedNetworkImage(
-                    imageUrl: recipe.imageUrl,
-                    fit: BoxFit.cover,
-                    memCacheWidth: math.min(1200, (pixels * 1.4).round()),
-                    placeholder: (_, _) =>
-                        const ColoredBox(color: Color(0xFFFFD3A1)),
-                    errorWidget: (_, _, _) => blank,
-                  ),
-          ),
-        ),
       ),
     );
   }
@@ -546,7 +522,7 @@ class RecipeRow extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(4, 8, 14, 8),
             child: Row(
               children: [
-                DishImage(recipe: recipe, size: 100),
+                DishImage(recipe: recipe, size: 84),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(

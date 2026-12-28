@@ -21,10 +21,6 @@ class Recipe {
   /// changed in the portal without a new build. 0 means "show no time", and
   /// null means the data doesn't say. Read it through RecipeExtras.minutes.
   final int? totalMinutes;
-  /// The dish with no background, from "cutoutUrl" in the recipe data, so it
-  /// can be changed in the portal without a new build. Empty means "show the
-  /// photo", and null means the data doesn't say.
-  final String? cutoutUrl;
 
   Recipe({
     required this.name,
@@ -43,13 +39,11 @@ class Recipe {
     this.webSlug = '',
     this.headnote = '',
     this.totalMinutes,
-    this.cutoutUrl,
   });
 
   factory Recipe.fromJson(Map<String, dynamic> json) {
     // Anything but a number is ignored, so one bad entry can't stop the list
     final minutes = json['total_minutes'];
-    final cutout = json['cutoutUrl'];
     return Recipe(
       name: json['name'] ?? '',
       source: json['source'] ?? '',
@@ -77,7 +71,6 @@ class Recipe {
       webSlug: json['slug'] ?? '',
       headnote: json['headnote'] ?? '',
       totalMinutes: minutes is num ? minutes.round() : null,
-      cutoutUrl: cutout is String ? cutout.trim() : null,
     );
   }
 

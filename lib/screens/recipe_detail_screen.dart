@@ -237,19 +237,14 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
 
   Widget _narrowHero(double width) {
     final unit = math.min(width, 640.0) / 100;
-    final dish = math.min(width * .92, 460.0);
+    final dish = math.min(width * .76, 400.0);
     return Stack(
-      clipBehavior: Clip.none,
       children: [
-        Positioned(
-          top: -46,
-          right: -44,
-          child: Transform.rotate(
-              angle: -4 * math.pi / 180,
-              child: DishImage(recipe: recipe, size: dish)),
-        ),
+        Positioned(top: 4, right: 14, child: DishImage(recipe: recipe, size: dish)),
         Padding(
-          padding: EdgeInsets.fromLTRB(14, dish - 146, 20, 22),
+          // The name bubble laps over the photo's foot
+          padding:
+              EdgeInsets.fromLTRB(14, DishImage.heightFor(dish) - 42, 20, 22),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -266,9 +261,9 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
   }
 
   Widget _wideHero(double width) {
-    final dish = math.min(width * (isOnItsSide(context) ? .42 : .5), 600.0);
+    final dish = math.min(width * (isOnItsSide(context) ? .34 : .42), 470.0);
     // Keeps the longest name beside the dish
-    final unit = math.min(6.4, (width - 40 - dish) / 80);
+    final unit = math.min(6.4, (width - 56 - dish) / 80);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       child: Row(
@@ -288,9 +283,8 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
               ],
             ),
           ),
-          Transform.rotate(
-              angle: -4 * math.pi / 180,
-              child: DishImage(recipe: recipe, size: dish)),
+          const SizedBox(width: 16),
+          DishImage(recipe: recipe, size: dish),
         ],
       ),
     );

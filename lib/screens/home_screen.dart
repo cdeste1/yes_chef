@@ -252,8 +252,7 @@ class _RecipesTabState extends State<_RecipesTab> {
     _heroes = homePicks(
         all
             .where((r) =>
-                (RecipeExtras.hasCutout(r) || r.imageUrl.isNotEmpty) &&
-                r.hasCookableSteps)
+                r.imageUrl.isNotEmpty && r.hasCookableSteps)
             .toList(),
         math.Random());
     _counts = [for (final f in _filters) all.where(f.test).length];
@@ -280,11 +279,7 @@ class _RecipesTabState extends State<_RecipesTab> {
       return;
     }
     final matches = widget.recipes.where(_filters[filter].test);
-    // Dishes with a cut-out first; they are the ones that sell the page
-    _shown = [
-      ...matches.where((r) => RecipeExtras.hasCutout(r)),
-      ...matches.where((r) => !RecipeExtras.hasCutout(r)),
-    ];
+    _shown = matches.toList();
   }
 
   @override
@@ -349,7 +344,8 @@ class _RecipesTabState extends State<_RecipesTab> {
   Widget _heroPages(double side, double width, bool wide) {
     const factor = 11.4;
     var unit = math.min(width, 820.0) / 100;
-    var dish = (width * .62).clamp(236.0, 460.0).toDouble();
+    // The photo bubble's width; on a phone it leaves the corner to the logo
+    var dish = (width * .68).clamp(236.0, 440.0).toDouble();
     double tallestName() => _heroes.fold<double>(
         0, (h, r) => math.max(h, NameBubble.heightFor(r.name, unit, factor)));
     final onItsSide = isOnItsSide(context);
@@ -362,13 +358,27 @@ class _RecipesTabState extends State<_RecipesTab> {
               edges.top -
               math.max(14.0, edges.bottom) -
               144);
-      dish = math.min(width * .42, room);
+      dish = math.min(width * .42, room / DishImage.heightFor(1));
       unit = math.min(unit, (width - 2 * side - dish) / 80);
       unit *= math.min(1.0, (room - 110) / tallestName());
     }
     final tallest = tallestName();
-    final height =
-        wide ? math.max(dish, tallest + 120) : tallest + dish - 80 + 122;
+    if (!wide) {
+      // On a short screen the photo gives way, so the name and the Cook
+      // button stay above the tab bar
+      final edges = MediaQuery.paddingOf(context);
+      final room = MediaQuery.sizeOf(context).height -
+          edges.top -
+          math.max(14.0, edges.bottom) -
+          tallest -
+          200;
+      dish = math.min(dish, math.max(160.0, room / DishImage.heightFor(1)));
+    }
+    final photo = DishImage.heightFor(dish);
+    // On a phone the name bubble laps 46 over the photo's foot
+    final height = wide
+        ? math.max(photo + 24, tallest + 120)
+        : tallest + photo - 46 + 122;
     return Column(
       children: [
         SizedBox(
@@ -402,11 +412,9 @@ class _RecipesTabState extends State<_RecipesTab> {
                 child: Stack(
                   children: [
                     Positioned(
-                      right: wide ? side : -46,
-                      bottom: wide ? (height - dish) / 2 : 122 + bubble - 80,
-                      child: Transform.rotate(
-                          angle: -5 * math.pi / 180,
-                          child: DishImage(recipe: r, size: dish)),
+                      right: wide ? side : 14,
+                      bottom: wide ? (height - photo) / 2 : 122 + bubble - 46,
+                      child: DishImage(recipe: r, size: dish),
                     ),
                     Positioned(
                       left: side - 6,

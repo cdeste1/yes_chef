@@ -280,16 +280,6 @@ void main() {
     }
   });
 
-  test('every cut-out dish has its picture', () {
-    final data = jsonDecode(File('assets/recipe_extras.json').readAsStringSync())
-        as Map<String, dynamic>;
-    final pictures = {
-      for (final f in Directory('assets/dishes').listSync())
-        f.uri.pathSegments.last.replaceAll('.webp', '')
-    };
-    expect((data['dishes'] as List).toSet(), pictures);
-  });
-
   testWidgets('tickets start closed, unless there is only one',
       (tester) async {
     _fakePlugins(tester);

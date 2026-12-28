@@ -2,6 +2,7 @@
   "name": "Negroni Caviar",
   "source": "adapted from The Connaught Bar",
   "yield": "Serves 2",
+  "total_minutes": 55,
   "chef": " Giorgio Bargiani",
   "imageUrl": "https://pub-3ae50d56fa834654954be23601470560.r2.dev/assets/Photos/Recipes/negronicaviarorangegel.webp",
   "description": "A molecular take on the classic Negroni: Campari–gin caviar served over a chilled orange gel.",

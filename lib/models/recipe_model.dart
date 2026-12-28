@@ -17,6 +17,10 @@ class Recipe {
   /// Website URL slug from recipes.json (accents turned into plain letters,
   /// e.g. "corn-creme-brulee"). Empty for older recipes.json files.
   final String webSlug;
+  /// Start to finish, from "total_minutes" in the recipe data, so it can be
+  /// changed in the portal without a new build. 0 means "show no time", and
+  /// null means the data doesn't say. Read it through RecipeExtras.minutes.
+  final int? totalMinutes;
 
   Recipe({
     required this.name,
@@ -34,9 +38,12 @@ class Recipe {
     required this.subRecipes,
     this.webSlug = '',
     this.headnote = '',
+    this.totalMinutes,
   });
 
   factory Recipe.fromJson(Map<String, dynamic> json) {
+    // Anything but a number is ignored, so one bad entry can't stop the list
+    final minutes = json['total_minutes'];
     return Recipe(
       name: json['name'] ?? '',
       source: json['source'] ?? '',
@@ -63,6 +70,7 @@ class Recipe {
           .toList(),
       webSlug: json['slug'] ?? '',
       headnote: json['headnote'] ?? '',
+      totalMinutes: minutes is num ? minutes.round() : null,
     );
   }
 

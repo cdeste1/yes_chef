@@ -73,6 +73,18 @@ void main() {
     expect(gearOf(lasagna), contains('pasta roller'));
   });
 
+  test('the time in the recipe data wins over the bundled one', () {
+    RecipeExtras.load(
+        '{"minutes": {"toast": 40}, "dishes": [], "old_slugs": {}}');
+    int? minutes(Map<String, dynamic> data) =>
+        RecipeExtras.minutes(Recipe.fromJson({'name': 'Toast', ...data}));
+    expect(minutes({'total_minutes': 25}), 25);
+    expect(minutes({}), 40, reason: 'older recipe data has no time');
+    expect(minutes({'total_minutes': null}), 40);
+    expect(minutes({'total_minutes': 0}), isNull, reason: 'cleared in the portal');
+    expect(minutes({'total_minutes': 'soon'}), 40);
+  });
+
   test('tickets run from cream to orange', () {
     expect(Pass.ticket(0, 4), Pass.paper);
     expect(Pass.ticket(3, 4), Pass.flame);

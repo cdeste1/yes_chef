@@ -201,7 +201,10 @@ def schema_tag(r: dict, slug: str, parts: list, extra: dict) -> str:
 
 
 def render(r: dict, slug: str, seo_title: str, seo_description: str, related_html: str, pdf_gate_class: str) -> str:
-    extra = CONFIG['recipes'][slug]
+    extra = dict(CONFIG['recipes'][slug])
+    # The time set in the portal wins over the one in pass.json; 0 shows none
+    if r.get('total_minutes') is not None:
+        extra['minutes'] = r['total_minutes']
     parts = parts_of(r)
     count, total = len(parts), sum(len(p['steps']) for p in parts)
     head, tail = split_name(r.get('name', ''))

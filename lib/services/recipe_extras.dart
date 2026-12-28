@@ -2,9 +2,10 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import '../models/recipe_model.dart';
 
-/// Two things the recipe files don't hold, bundled in assets/recipe_extras.json:
-/// how long each recipe takes from start to finish, and which recipes have
-/// their dish cut out of its photo in assets/dishes/. Both are optional. A
+/// Two things bundled in assets/recipe_extras.json: how long each recipe takes
+/// from start to finish, and which recipes have their dish cut out of its photo
+/// in assets/dishes/. The time is only used when the recipe data has none:
+/// change a time in the portal, not here. Both are optional. A
 /// recipe without a time shows its number of steps, and one without a cut-out
 /// shows its photo as a round plate.
 class RecipeExtras {
@@ -33,7 +34,13 @@ class RecipeExtras {
 
   static String _slug(Recipe r) => _oldSlugs[r.urlSlug] ?? r.urlSlug;
 
-  static int? minutes(Recipe r) => _minutes[_slug(r)];
+  /// Minutes from start to finish, or null to show the number of steps. The
+  /// recipe's own time wins, and a time of 0 there means "show none".
+  static int? minutes(Recipe r) {
+    final own = r.totalMinutes;
+    if (own != null) return own > 0 ? own : null;
+    return _minutes[_slug(r)];
+  }
 
   /// The cut-out's asset path, or null when there is none.
   static String? dish(Recipe r) {

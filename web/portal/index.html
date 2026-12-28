@@ -350,6 +350,16 @@
             <div class="field"><label>Inspiring Chef</label><input type="text" id="f-chef" placeholder="e.g. Thomas Keller"></div>
           </div>
           <div class="field-row single">
+            <div class="field">
+              <label>Total Time (start to finish)</label>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <input type="number" id="f-time-hr" min="0" step="1" inputmode="numeric" aria-label="Hours" placeholder="0" style="width:90px" oninput="showTimeHint('f')"> hr
+                <input type="number" id="f-time-min" min="0" step="1" inputmode="numeric" aria-label="Minutes" placeholder="0" style="width:90px" oninput="showTimeHint('f')"> min
+              </div>
+              <div id="f-time-hint" style="font-size:11px;color:var(--muted);margin-top:6px"></div>
+            </div>
+          </div>
+          <div class="field-row single">
             <div class="field"><label>Keywords (comma separated)</label><input type="text" id="f-keywords" placeholder="e.g. french, beef, pastry, fine dining"></div>
           </div>
         </div>
@@ -483,6 +493,16 @@
               <div class="field"><label>Inspiring Chef</label><input type="text" id="e-chef"></div>
             </div>
             <div class="field-row single">
+              <div class="field">
+                <label>Total Time (start to finish)</label>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <input type="number" id="e-time-hr" min="0" step="1" inputmode="numeric" aria-label="Hours" placeholder="0" style="width:90px" oninput="showTimeHint('e')"> hr
+                  <input type="number" id="e-time-min" min="0" step="1" inputmode="numeric" aria-label="Minutes" placeholder="0" style="width:90px" oninput="showTimeHint('e')"> min
+                </div>
+                <div id="e-time-hint" style="font-size:11px;color:var(--muted);margin-top:6px"></div>
+              </div>
+            </div>
+            <div class="field-row single">
               <div class="field"><label>Keywords</label><input type="text" id="e-keywords"></div>
             </div>
             <div class="field-row single">
@@ -542,7 +562,7 @@
         </div>
         <div id="edit-success" style="display:none;background:var(--surface);border:1px solid #a8d5b8;border-left:4px solid var(--success);border-radius:var(--radius);padding:20px 24px;margin-top:24px;">
           <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--success);margin-bottom:6px;">✓ Changes saved!</h3>
-          <p style="color:var(--muted);font-size:12px;line-height:1.6;">The recipe has been updated directly on main. The site will rebuild automatically in a minute or two.</p>
+          <p style="color:var(--muted);font-size:12px;line-height:1.6;">The recipe has been updated directly on main. The site rebuilds in a minute or two. The app picks the change up the next time it is opened, and shows it the time after that.</p>
         </div>
       </div>
     </div>
@@ -627,6 +647,7 @@ function downloadTemplate() {
     category: "Main",
     keywords: "",
     yield: "",
+    total_minutes: 90,
     source: "",
     chef: "",
     imageUrl: "",
@@ -833,6 +854,37 @@ async function submitUploadMode() {
 // ══════════════════════════════════════════════════════════
 function val(id) { return (document.getElementById(id)?.value || '').trim(); }
 
+// ── Total time ─────────────────────────────────────────────
+// Saved in the recipe as total_minutes. 0 means "show no time": the app then
+// shows the number of steps instead.
+function readTime(x) {
+  return Number(val(`${x}-time-hr`) || 0) * 60 + Number(val(`${x}-time-min`) || 0);
+}
+function fillTime(x, minutes) {
+  const hr = Math.floor((minutes || 0) / 60), min = (minutes || 0) % 60;
+  document.getElementById(`${x}-time-hr`).value  = hr || '';
+  document.getElementById(`${x}-time-min`).value = min || '';
+  showTimeHint(x);
+}
+function timeError(x) {
+  const bad = ['hr', 'min'].some(u => {
+    const el = document.getElementById(`${x}-time-${u}`);
+    return el.validity.badInput || !/^\d*$/.test(el.value.trim());
+  });
+  return bad ? 'Total time needs whole numbers, such as 1 hr 30 min.' : '';
+}
+// The same rounding as prettyTime() in the app (lib/services/recipe_text.dart)
+function prettyTime(minutes) {
+  if (minutes >= 1440) { const d = Math.round(minutes / 1440 * 2) / 2; return `${d} ${d === 1 ? 'day' : 'days'}`; }
+  if (minutes < 60) return `${Math.max(5, Math.round(minutes / 5) * 5)} min`;
+  return `${Math.round(minutes / 30) / 2} hr`;
+}
+function showTimeHint(x) {
+  const minutes = readTime(x);
+  document.getElementById(`${x}-time-hint`).textContent = timeError(x)
+    || (minutes ? `The app shows: ${prettyTime(minutes)}` : 'Left empty, the app shows the number of steps instead.');
+}
+
 function buildRecipeJSON() {
   const ingredients = [];
   document.querySelectorAll('#ingredients-list .list-item').forEach(item => {
@@ -870,9 +922,10 @@ function buildRecipeJSON() {
     const subSteps = (tas[1]?.value || '').split('\n').map(l => l.trim() ? { instruction: l.trim() } : null).filter(Boolean);
     sub_recipes.push({ name: subName, yield: inputs[1]?.value.trim() || '', ingredients: subIngs, steps: subSteps });
   });
+  const total_minutes = readTime('f');
   return {
     name: val('f-name'), description: val('f-desc'), headnote: val('f-headnote'), category: val('f-category'),
-    keywords: val('f-keywords'), yield: val('f-yield'), source: val('f-source'),
+    keywords: val('f-keywords'), yield: val('f-yield'), ...(total_minutes ? { total_minutes } : {}), source: val('f-source'),
     chef: val('f-chef'), imageUrl: val('f-image-url'),
     ingredients, steps, specialtools, winePairings, sub_recipes,
   };
@@ -885,13 +938,14 @@ async function submitFormMode() {
   if (!recipe.description)             { setStatus('Description is required.', 'error', 'f'); return; }
   if (recipe.ingredients.length === 0) { setStatus('At least one ingredient is required.', 'error', 'f'); return; }
   if (recipe.steps.length === 0)       { setStatus('At least one step is required.', 'error', 'f'); return; }
+  if (timeError('f'))                  { setStatus(timeError('f'), 'error', 'f'); return; }
   await submitToGitHub(recipe, imageFileForm, 'f', 'pr-link-f', 'pr-success-f', 'submit-btn-f');
 }
 
 // ══════════════════════════════════════════════════════════
 // DYNAMIC FORM BUILDERS
 // ══════════════════════════════════════════════════════════
-function initForm() { addIngredient(); addIngredient(); addStep(); addStep(); }
+function initForm() { showTimeHint('f'); addIngredient(); addIngredient(); addStep(); addStep(); }
 
 let ingCount = 0;
 function addIngredient() {
@@ -1033,8 +1087,38 @@ function filterRecipeList() {
   }));
 }
 
+// What the form held right after a recipe was loaded, to tell what was changed
+let editingAsLoaded = null;
+
+// Keep everything that wasn't touched exactly as it is in the recipe file. The
+// form doesn't show step numbers and step tips, so rebuilding a whole recipe
+// from the form would drop them. "now" is the form, "before" is the form as it
+// was loaded, and "file" is the recipe file it was loaded from.
+function keepUntouched(now, before, file) {
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  if (same(now, before)) return file;
+  if (Array.isArray(now)) {
+    if (!Array.isArray(before) || !Array.isArray(file) || before.length !== file.length) return now;
+    if (now.length === before.length) return now.map((item, i) => keepUntouched(item, before[i], file[i]));
+    const list = now.map(item => {
+      const i = before.findIndex(b => same(b, item));
+      return i === -1 ? item : file[i];
+    });
+    // An item was added or removed, so numbered steps are counted again
+    return list.some(s => 'number' in s) ? list.map((s, i) => ({ ...s, number: i + 1 })) : list;
+  }
+  if (now && before && file && typeof now === 'object') {
+    const out = { ...file };
+    for (const key of Object.keys(now)) {
+      const value = keepUntouched(now[key], before[key], file[key]);
+      if (value !== undefined) out[key] = value;
+    }
+    return out;
+  }
+  return now;
+}
+
 async function loadRecipeForEdit(recipe) {
-  editingRecipe = recipe;
   editingSlug   = toSlug(recipe.name);
   const ghBase  = `/repos/${CONFIG.githubOwner}/${CONFIG.githubRepo}`;
 
@@ -1042,6 +1126,10 @@ async function loadRecipeForEdit(recipe) {
   try {
     const fileData = await gh(`${ghBase}/contents/recipes/${editingSlug}.json`);
     editingFileSHA = fileData.sha;
+    // Edit the recipe file itself. The published copy has some links hidden or
+    // swapped, and saving it would write those over the real ones.
+    const file = JSON.parse(decodeURIComponent(escape(atob(fileData.content.replace(/\s/g, '')))));
+    recipe = editingRecipe = file.recipe || file;
   } catch(e) {
     setStatus(`Could not open "${recipe.name}" (recipes/${editingSlug}.json): ${e.message}`, 'error', 'el');
     return;
@@ -1064,6 +1152,7 @@ async function loadRecipeForEdit(recipe) {
   document.getElementById('e-chef').value      = recipe.chef || '';
   document.getElementById('e-keywords').value  = recipe.keywords || '';
   document.getElementById('e-imageurl').value  = recipe.imageUrl || '';
+  fillTime('e', recipe.total_minutes);
 
   // Ingredients
   document.getElementById('e-ingredients-list').innerHTML = '';
@@ -1093,6 +1182,7 @@ async function loadRecipeForEdit(recipe) {
     const steps = (s.steps || []).map(st => st.instruction || '').join('\n');
     addEditSub(s.name || '', s.yield || '', ings, steps);
   });
+  editingAsLoaded = buildEditRecipeJSON();
 
   document.getElementById('edit-form-section').scrollIntoView({ behavior: 'smooth' });
 }
@@ -1103,7 +1193,7 @@ function clearEditForm() {
   document.getElementById('recipe-search').value = '';
   renderRecipeList(allRecipes);
   document.getElementById('recipe-list').style.display = 'block';
-  editingRecipe = null; editingSlug = null; editingFileSHA = null;
+  editingRecipe = null; editingSlug = null; editingFileSHA = null; editingAsLoaded = null;
 }
 
 function buildEditRecipeJSON() {
@@ -1139,7 +1229,7 @@ function buildEditRecipeJSON() {
   });
   return {
     name: eVal('e-name'), description: eVal('e-desc'), headnote: eVal('e-headnote'), category: eVal('e-category'),
-    keywords: eVal('e-keywords'), yield: eVal('e-yield'), source: eVal('e-source'),
+    keywords: eVal('e-keywords'), yield: eVal('e-yield'), total_minutes: readTime('e'), source: eVal('e-source'),
     chef: eVal('e-chef'), imageUrl: eVal('e-imageurl'),
     ingredients, steps, specialtools, winePairings, sub_recipes,
   };
@@ -1147,7 +1237,8 @@ function buildEditRecipeJSON() {
 
 async function saveEdit() {
   if (!editingSlug || !editingFileSHA) { setStatus('No recipe loaded.', 'error', 'e'); return; }
-  const recipe = buildEditRecipeJSON();
+  if (timeError('e')) { setStatus(timeError('e'), 'error', 'e'); return; }
+  const recipe = keepUntouched(buildEditRecipeJSON(), editingAsLoaded, editingRecipe);
   if (!recipe.name) { setStatus('Recipe name is required.', 'error', 'e'); return; }
 
   const btn = document.getElementById('submit-btn-e');
@@ -1162,12 +1253,16 @@ async function saveEdit() {
     const content  = JSON.stringify(recipe, null, 2) + '\n';
     const encoded  = btoa(unescape(encodeURIComponent(content)));
 
-    await gh(`${ghBase}/contents/${filename}`, 'PUT', {
+    const saved = await gh(`${ghBase}/contents/${filename}`, 'PUT', {
       message: `recipe: edit ${recipe.name}`,
       content: encoded,
       sha:     editingFileSHA,
       branch:  'main',
     });
+    // So that a second save without reloading works
+    editingFileSHA  = saved.content.sha;
+    editingRecipe   = recipe;
+    editingAsLoaded = buildEditRecipeJSON();
 
     setStatus('', '', 'e');
     document.getElementById('edit-success').style.display = 'block';

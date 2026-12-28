@@ -1,0 +1,268 @@
+"""
+The 'on the pass' recipe page (option 5), used by generate.py for the recipes
+listed in pass.json. Every other recipe keeps recipe-template.html.
+
+The whole recipe is in the HTML, so search engines and people without
+JavaScript get all of it. /assets/pass/pass.js adds Cook Mode on top by reading
+the same steps from the page, so there is no second copy of the text.
+
+Preview locally without switching it on:  PASS_PREVIEW=1 python3 generate.py
+"""
+import html, itertools, json, os, re, unicodedata
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SITE_URL = 'https://tryyeschef.app'
+
+with open(os.path.join(HERE, 'pass.json'), encoding='utf-8') as f:
+    CONFIG = json.load(f)
+ENABLED = CONFIG.get('enabled') is True or os.environ.get('PASS_PREVIEW') == '1'
+
+# Someone cooking a one-part recipe on the site gets this many steps of Cook
+# Mode before the hand-over to the app. With several parts they get the first.
+FREE_STEPS = 4
+
+
+def uses_pass_page(slug: str) -> bool:
+    return ENABLED and slug in CONFIG['recipes']
+
+
+def h(text) -> str:
+    return html.escape(str(text or ''))
+
+
+# ── Words ────────────────────────────────────────────────────────────────────
+def tidy(text: str) -> str:
+    """Small typos in the recipe files: 'steak!.' and '1 1/2cup'."""
+    text = re.sub(r'!\.(?=\s|$)', '!', (text or '').strip())
+    return re.sub(r'(\d)(cups?|tablespoons?|teaspoons?)\b', r'\1 \2', text)
+
+
+def pretty_time(minutes: float) -> str:
+    if minutes >= 1440:
+        days = round(minutes / 1440 * 2) / 2
+        return '1 day' if days == 1 else f'{days:g} days'
+    if minutes < 60:
+        return f'{max(5, round(minutes / 5) * 5)} min'
+    return f'{round(minutes / 30) / 2:g} hr'
+
+
+def even_lines(name: str):
+    """Break the name into even lines. Returns the lines and a font factor
+    that makes the longest one fit the bubble."""
+    words = name.split()
+    want = 1 if len(name) <= 9 else 2 if len(name) <= 26 else 3
+    best = None
+    for n in range(min(want, len(words))):
+        for cuts in itertools.combinations(range(1, len(words)), n):
+            edges = (0, *cuts, len(words))
+            lines = [' '.join(words[a:b]) for a, b in zip(edges, edges[1:])]
+            key = (max(map(len, lines)), len(lines))
+            if best is None or key < best[0]:
+                best = (key, lines)
+    return best[1], round(min(14.6, 112 / best[0][0]), 2)
+
+
+def split_name(name: str):
+    """'Lobster Tacos with Saffron Tortilla' -> the dish, and the rest."""
+    m = re.match(r'^(.{8,}?)( with |, | – )(.+)$', name)
+    if not m or len(name) <= 30:
+        return name, ''
+    return m.group(1), ('with ' if m.group(2) == ' with ' else '') + m.group(3)
+
+
+# ── Timers and per-step ingredients ──────────────────────────────────────────
+DURATION = re.compile(
+    r'(about |another )?(\d+(?:\.\d+)?)(?:\s*(?:-|–|to)\s*(\d+(?:\.\d+)?))?[\s-]*'
+    r'(seconds?|secs?|minutes?|mins?|hours?|hrs?)\b', re.I)
+TEMPERATURE = re.compile(r'\d{2,3}(?:\s*[-–]\s*\d{2,3})?\s?°\s?[FC]')
+
+
+def timers_in(text: str):
+    """[(seconds, '25 min')] for each time a step names. For a range the timer
+    is the lower end, which is when to start checking."""
+    found = {}
+    for m in DURATION.finditer(text):
+        unit = m.group(4)[0].lower()
+        seconds = round(float(m.group(2)) * {'s': 1, 'm': 60, 'h': 3600}[unit])
+        if seconds >= 20:
+            found.setdefault(seconds, f"{m.group(2)} {({'s': 'sec', 'm': 'min', 'h': 'hr'})[unit]}")
+    return list(found.items())
+
+
+def bold_times(text: str) -> str:
+    out = DURATION.sub(lambda m: f"{m.group(1) or ''}<b>{m.group(0)[len(m.group(1) or ''):]}</b>", h(text))
+    return TEMPERATURE.sub(lambda m: f'<b>{m.group(0)}</b>', out)
+
+
+STOP = set('fresh large small whole ground kosher unsalted salted extra virgin fine finely dried heavy black '
+           'white yellow color ears granulated divided optional good quality powder sheet sheets leaves plus '
+           'more with from into neutral pure high'.split())
+
+
+def _norm(text: str) -> str:
+    text = ''.join(c for c in unicodedata.normalize('NFKD', text.lower()) if not unicodedata.combining(c))
+    text = text.replace('tomato paste', 'tomatopaste')
+    text = re.sub(r'half (?:&|and) half', 'halfandhalf', text)
+    # 'corn mixture' is something you already made, not the corn
+    text = re.sub(r'\w+ mixture', '', text)
+    return re.sub(r'\b(?:second|first|other)? ?half\b', '', text)
+
+
+def used_in(ingredients: list, step: str):
+    """Indexes of the ingredients a step names."""
+    if re.search(r'\ball (?:the )?ingredients\b', step, re.I):
+        return list(range(len(ingredients)))
+    text = ' ' + _norm(step) + ' '
+    hits = []
+    for i, ing in enumerate(ingredients):
+        words = [w for w in re.split(r'[^a-z]+', _norm(ing.get('item', ''))) if len(w) > 2 and w not in STOP]
+        if any(' ' + re.sub(r'(es|s)$', '', w) in text for w in words):
+            hits.append(i)
+    return hits
+
+
+# ── Pieces of the page ───────────────────────────────────────────────────────
+def ticket_color(i: int, count: int) -> str:
+    """Tickets warm from cream to Yes Chef orange, part by part."""
+    share = 0 if count < 2 else (i / (count - 1)) ** 1.15
+    cream, orange = (255, 244, 224), (245, 130, 32)
+    return '#%02x%02x%02x' % tuple(round(c + (o - c) * share) for c, o in zip(cream, orange))
+
+
+def parts_of(r: dict):
+    """Parts in cooking order: the sub-recipes, then the dish itself."""
+    parts = [{'name': s.get('name', ''), 'ingredients': s.get('ingredients', []),
+              'steps': s.get('steps', s.get('instructions', []))} for s in r.get('sub_recipes', [])]
+    parts.append({'name': 'Put it together' if parts else 'Method', 'ingredients': r.get('ingredients', []),
+                  'steps': r.get('steps', r.get('instructions', []))})
+    return [p for p in parts if p['steps'] or p['ingredients']]
+
+
+ARROW = ('<svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+         'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>')
+
+
+def ticket_html(p: dict, i: int, count: int) -> str:
+    ings = []
+    for j, g in enumerate(p['ingredients']):
+        qty, note = tidy(g.get('quantity', '')), tidy(g.get('note', ''))
+        ings.append(f'<li id="i{i + 1}-{j + 1}">' + (f'<b>{h(qty)}</b> ' if qty else '')
+                    + f'<span>{h(g.get("item", "").strip())}</span>' + (f'<small>, {h(note)}</small>' if note else '') + '</li>')
+    steps = []
+    for j, s in enumerate(p['steps']):
+        text, note = s.get('instruction', '').strip(), (s.get('note') or '').strip()
+        timers = '|'.join(f'{sec}:{label}' for sec, label in timers_in(text))
+        use = ' '.join(str(k + 1) for k in used_in(p['ingredients'], text))
+        steps.append(f'<li id="s{i + 1}-{j + 1}" data-use="{use}" data-timers="{h(timers)}"><i>{j + 1}</i><div>'
+                     f'<p class="t">{bold_times(text)}</p>' + (f'<p class="n">{h(note)}</p>' if note else '') + '</div></li>')
+    need = f'<div><h3>You need</h3><ul class="ing-list">{"".join(ings)}</ul></div>' if ings else ''
+    return (f'<details class="tick" data-part="{i + 1}" data-tone="{ticket_color(i, count)}" style="--c:{ticket_color(i, count)}"'
+            f'{" open" if i == 0 else ""}><summary><span class="no">{i + 1}</span><span class="nm"><b>{h(p["name"])}</b>'
+            f'<small>{len(steps)} steps</small></span>{ARROW}</summary><div class="open">{need}'
+            f'<div><h3>Do this</h3><ol class="steps-list">{"".join(steps)}</ol></div></div></details>')
+
+
+NUMBERS = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten']
+GOALS = {'Cocktail': 'to your drink', 'Dessert': 'to dessert', 'Brunch': 'to brunch', 'Bread': 'to the table'}
+
+
+def schema_tag(r: dict, slug: str, parts: list, extra: dict) -> str:
+    """Recipe data for Google. The recipe is Yes Chef's own version, so Yes Chef
+    is the author; the restaurant and chef it draws on are credited as such."""
+    url = f'{SITE_URL}/recipes/{slug}/'
+    source, chef = r.get('source', '').strip(), r.get('chef', '').strip()
+    sections = []
+    for i, p in enumerate(parts):
+        steps = [{'@type': 'HowToStep', 'text': s.get('instruction', '').strip(), 'url': f'{url}#s{i + 1}-{j + 1}'}
+                 for j, s in enumerate(p['steps'])]
+        sections.append({'@type': 'HowToSection', 'name': p['name'], 'itemListElement': steps})
+    data = {
+        '@context': 'https://schema.org', '@type': 'Recipe',
+        'name': r.get('name', ''), 'description': tidy(r.get('description', '')), 'url': url,
+        'author': {'@type': 'Organization', 'name': 'Yes Chef!', 'url': SITE_URL},
+        'publisher': {'@type': 'Organization', 'name': 'Yes Chef!', 'url': SITE_URL},
+        'recipeCategory': r.get('category', ''), 'keywords': r.get('keywords', ''),
+        'recipeYield': r.get('yield', ''),
+        'recipeIngredient': [' '.join(filter(None, [tidy(g.get('quantity', '')), g.get('item', '').strip(),
+                                                    f"({tidy(g['note'])})" if g.get('note') else '']))
+                             for p in parts for g in p['ingredients']],
+        'recipeInstructions': sections if len(sections) > 1 else sections[0]['itemListElement'],
+    }
+    if r.get('imageUrl'):
+        data['image'] = r['imageUrl']
+    if extra.get('minutes') and extra.get('minutes_checked'):
+        data['totalTime'] = f"PT{int(extra['minutes'])}M"
+    credit = '. '.join(filter(None, [source[:1].upper() + source[1:], f'Inspiring chef: {chef}' if chef else '']))
+    if credit:
+        data['creditText'] = credit
+    # '</' must not appear inside a script tag
+    return ('<script type="application/ld+json">\n'
+            + json.dumps(data, ensure_ascii=False, indent=2).replace('</', '<\\/') + '\n</script>')
+
+
+def render(r: dict, slug: str, seo_title: str, seo_description: str, related_html: str, pdf_gate_class: str) -> str:
+    extra = dict(CONFIG['recipes'][slug])
+    # The time set in the portal wins over the one in pass.json; 0 shows none
+    if r.get('total_minutes') is not None:
+        extra['minutes'] = r['total_minutes']
+    parts = parts_of(r)
+    count, total = len(parts), sum(len(p['steps']) for p in parts)
+    head, tail = split_name(r.get('name', ''))
+    lines, factor = even_lines(head)
+    amount = f'{count} parts' if count > 1 else f'{total} steps'
+    if extra.get('minutes'):
+        when = f'<b>{pretty_time(extra["minutes"])}</b><span>start to finish, {amount}</span>'
+    else:
+        when = f'<b>{amount}</b>'
+    credit = []
+    if r.get('source', '').strip():
+        s = r['source'].strip()
+        credit.append(h(s[:1].upper() + s[1:]))
+    if r.get('chef', '').strip():
+        credit.append('Inspiring chef: ' + h(r['chef'].strip()))
+
+    tools = ''
+    if r.get('specialtools'):
+        rows, any_link = [], False
+        for t in r['specialtools']:
+            link = t.get('link', '').strip()
+            any_link = any_link or bool(link)
+            shop = (f'<a href="{h(link)}" target="_blank" rel="noopener sponsored" data-gear="{h(t.get("item", ""))}" '
+                    f'aria-label="Shop for {h(t.get("item", ""))}">Shop</a>') if link else ''
+            rows.append(f'<li><span>{h(t.get("item", ""))}</span>{shop}</li>')
+        note = '<p>“Shop” links can pay Yes Chef a commission, at no extra cost to you.</p>' if any_link else ''
+        tools = f'<section class="gear"><h2>Gear</h2>{note}<ul>{"".join(rows)}</ul></section>'
+
+    wine = ''
+    if r.get('winePairings'):
+        items = []
+        for w in r['winePairings']:
+            link = w.get('link', '').strip()
+            shop = f' <a href="{h(link)}" target="_blank" rel="noopener sponsored">Shop this wine</a>' if link else ''
+            items.append(f'<p><b>{h(w.get("name", ""))}</b> {h(w.get("notes", ""))}{shop}</p>')
+        wine = f'<section class="why"><h2>To drink</h2>{"".join(items)}</section>'
+
+    why = (f'<section class="why"><h2>The part that matters</h2><p>{h(r["headnote"])}</p></section>'
+           if r.get('headnote') else '')
+    cut = f'/assets/pass/{extra["cutout"]}'
+    values = {
+        'SEO_TITLE': h(seo_title), 'SEO_DESCRIPTION': h(seo_description), 'KEYWORDS': h(r.get('keywords', '')),
+        'NAME': h(r.get('name', '')), 'SLUG': slug, 'DESCRIPTION': h(tidy(r.get('description', ''))),
+        'IMAGE_URL': h(r.get('imageUrl', '')), 'SCHEMA_TAG': schema_tag(r, slug, parts, extra),
+        'CUT': cut, 'FACTOR': str(factor), 'NAME_LINES': ' <br>'.join(map(h, lines)),
+        'NAME_REST_HTML': f' <span class="rest">{h(tail)}</span>' if tail else '',
+        'WHEN_HTML': when, 'YIELD_HTML': f'<p class="m">{h(r["yield"])}</p>' if r.get('yield') else '',
+        'START_NOTE': 'Cook the first ticket right here' if count > 1 else 'Try the first steps right here',
+        'TICKETS_TITLE': f'{NUMBERS[count] if count < len(NUMBERS) else count} ticket{"s" if count > 1 else ""} '
+                         f'{GOALS.get(r.get("category"), "to dinner")}',
+        'TICKETS_HTML': ''.join(ticket_html(p, i, count) for i, p in enumerate(parts)),
+        'WHY_HTML': why, 'GEAR_HTML': tools, 'WINE_HTML': wine,
+        'CREDIT_HTML': f'<p class="credit">{". ".join(credit)}.</p>' if credit else '',
+        'RELATED_HTML': related_html, 'PDF_GATE_CLASS': pdf_gate_class,
+        'FREE_STEPS': str(len(parts[0]['steps']) if count > 1 else FREE_STEPS),
+        'GATE_TITLE': (f'One ticket down, {count - 1} to go.' if count > 1 else 'You’ve got the hang of it.'),
+    }
+    with open(os.path.join(HERE, 'recipe-template-pass.html'), encoding='utf-8') as f:
+        page = f.read()
+    # One pass, so recipe text can never be mistaken for a placeholder
+    return re.sub(r'\{\{([A-Z_]+)\}\}', lambda m: values[m.group(1)], page)

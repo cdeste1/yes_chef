@@ -1,0 +1,124 @@
+/* The 'on the pass' recipe page and its Cook Mode. Used only by recipe-template-pass.html. */
+:root{color-scheme:light;--ink:#17130f;--flame:#f58220;--soft:#5c4a3c;--disp:'Playfair Display',Georgia,serif;--body:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff6ec;color:var(--ink);font:400 16px/1.55 var(--body);overflow-x:clip}
+#page{background:linear-gradient(180deg,#f58220 0,#ff9c45 260px,#ffc48b 560px,#ffe5ca 860px,#fff6ec 1200px);min-height:100vh;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}ul,ol{list-style:none;padding:0}img,svg{display:block;max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.w{max-width:1120px;margin:0 auto;padding-inline:20px}
+h1,h2{font-family:var(--disp);font-weight:900;letter-spacing:-.02em;line-height:.98;text-wrap:balance}
+b,strong{font-weight:700}
+
+.hd{position:relative;z-index:3;display:flex;align-items:center;gap:8px;padding-block:12px}
+.hd a,.hd button{min-width:46px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none}
+.hd a:first-child{margin-left:-12px}.hd .brand{font:900 25px var(--disp);margin-right:auto;letter-spacing:-.01em}
+.hd .get{background:var(--ink);color:#fff;border-radius:24px;padding:0 20px;white-space:nowrap}.hd .brand{white-space:nowrap}
+@media(max-width:350px){.hd{gap:2px}.hd .brand{font-size:22px}.hd .get{padding:0 15px;font-size:15px}}
+
+/* The black bubble holds the recipe name, with the time under it */
+.rh{position:relative;padding-bottom:22px}
+.cut{width:min(92vw,460px);height:auto;aspect-ratio:1;margin:-54px -44px -100px auto;filter:drop-shadow(0 26px 20px #4a1c0070);transform:rotate(-4deg)}
+.bubble{position:relative;z-index:2;display:inline-block;background:var(--ink);color:#fff;border-radius:46px 104px 96px 46px;padding:.5em 1em .58em .52em;margin-left:-6px;font-size:calc(var(--f)*min(1vw,6.4px));line-height:1;white-space:nowrap;font-variant-numeric:lining-nums}
+.bubble .rest{display:block;font:500 17px/1.3 var(--body);letter-spacing:0;white-space:normal;margin-top:8px;max-width:30ch}
+.when{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;font-size:17px;font-weight:500;margin-top:16px}
+.when b{font-size:30px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.d{font-size:17px;line-height:1.45;margin-top:10px;max-width:54ch}.m{font-weight:700;margin-top:8px}
+.start{display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:44px;min-height:78px;padding:9px 30px 9px 10px;margin-top:20px;font-size:22px;line-height:1.3;font-weight:800;width:100%;max-width:440px;text-align:left}
+.start i{width:60px;height:60px;border-radius:50%;background:var(--flame);color:var(--ink);display:grid;place-items:center;flex:none}
+.start span{flex:1}@media(max-width:350px){.start{font-size:20px;padding-right:12px;gap:12px}.start small{font-size:14px!important}}
+.start small{display:block;font-size:15px;font-weight:500;color:#e9ddd2}.start:hover i{background:#ffb066}
+@media(min-width:900px){
+  .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr 1.15fr;align-items:center}
+  .cut{grid-area:1/2/3/3;width:min(48vw,620px);margin:-30px -50px 0 -60px}
+  .bubble{justify-self:start;align-self:end}.tx{grid-column:1;align-self:start}.d{max-width:40ch}
+}
+
+/* Paper tickets, one for each part of the dish */
+.stk{padding-top:30px}.stk h2{font-size:clamp(34px,9vw,52px);margin-bottom:22px}
+.tick{background:var(--c);padding:0 18px 34px;margin-top:-20px;--torn:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;-webkit-mask:var(--torn);mask:var(--torn)}
+.tick:first-of-type{margin-top:0}.tick:nth-of-type(odd){transform:rotate(-.5deg)}.tick:nth-of-type(even){transform:rotate(.6deg)}.tick[open]{transform:rotate(-.15deg)}
+.tick summary{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:86px;cursor:pointer;list-style:none}
+.tick summary::-webkit-details-marker{display:none}
+.tick .no{font:900 40px/1 var(--disp);font-variant-numeric:lining-nums}.tick .nm b{font-size:20px;line-height:1.15;font-weight:800;letter-spacing:-.015em;display:block}.tick .nm small{font-size:15px;font-weight:500}
+.arrow{transform:rotate(-90deg)}[open] .arrow{transform:rotate(90deg)}
+.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:6px 40px;border-top:2px solid var(--ink);padding:14px 0 10px}
+@media(max-width:760px){.open{grid-template-columns:minmax(0,1fr)}}
+.open h3{font-size:16px;margin-top:10px}
+.open li{padding:7px 0;border-bottom:1px solid #17130f26;line-height:1.4}.open li small{font-size:15px;color:var(--soft)}
+.steps-list li{display:grid;grid-template-columns:28px 1fr;padding:10px 0}.steps-list i{font-style:normal;font-weight:800}.steps-list .n{font-size:15px;color:var(--soft)}
+.steps-list b,.step b{white-space:nowrap}
+/* The same light friction against copying as the other recipe pages */
+.pdf-gate .ing-list,.pdf-gate .steps-list{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+.why{background:#fffc;border-radius:30px;padding:22px;margin-top:26px;max-width:760px}.why h2{font-size:24px;line-height:1.1;margin-bottom:8px}.why p+p{margin-top:8px}
+.gear{padding-top:34px;max-width:760px}.gear h2{font-size:34px;margin-bottom:12px}.gear p{font-size:15px;margin:-4px 0 12px}
+.gear li{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border-radius:22px;padding:6px 8px 6px 18px;min-height:58px;margin-bottom:8px;font-weight:600}
+.gear li a{background:var(--ink);color:#fff;border-radius:22px;padding:10px 20px;min-height:44px;font-size:15px;text-decoration:none}
+.credit{margin-top:26px;font-size:15px}
+.pdf{display:inline-flex;align-items:center;min-height:48px;font-weight:700;text-underline-offset:4px;margin-top:4px}
+.ad-block{margin:20px 0;min-height:60px}
+.related{margin:34px 0 8px}.related h2{font-size:30px;margin-bottom:14px}
+.related-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:8px}@media(min-width:700px){.related-grid{grid-template-columns:repeat(4,1fr)}}
+.grid-card{display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;text-decoration:none}.grid-card img{width:100%;height:130px;object-fit:cover}.grid-card-noimg{height:130px;background:#ffd3a1}
+.grid-card-body{padding:12px 14px 14px}.grid-card-name{display:block;font-weight:700;line-height:1.25}.grid-card-desc{font-size:14px;line-height:1.4;color:var(--soft);margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.related-all{display:inline-flex;align-items:center;min-height:48px;font-weight:700;text-underline-offset:4px}
+.more{margin-top:14px;font-size:14px;color:var(--soft)}.more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+footer{display:flex;flex-wrap:wrap;gap:0 22px;padding:14px 0 130px;font-size:15px}footer a{min-height:44px;display:inline-flex;align-items:center}
+.low{position:fixed;z-index:8;inset:auto 0 0;padding:26px 20px max(14px,env(safe-area-inset-bottom));background:linear-gradient(#fff6ec00,#fff6ec 46%);pointer-events:none}
+.low .start{pointer-events:auto;margin:0 auto;min-height:70px}.low .start i{width:52px;height:52px}
+.toast{position:fixed;z-index:60;bottom:110px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:24px;font-size:15px}
+
+/* ── Cook Mode: orange heat from above, the ticket hangs from a steel rail ── */
+.ck{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;color:#fff;background:linear-gradient(#f58220 0,#e8741a 76px,#7a3a12 180px,#2a1a10 420px,#14110f)}
+.ck button{min-height:44px}.ck :focus-visible{outline-color:#fff}.ck .paper :focus-visible{outline-color:var(--ink)}#ck-paper:focus,.gate h2:focus{outline:none}
+.ctop{display:flex;align-items:center;gap:6px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;color:var(--ink)}
+.ctop b{flex:1;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctop button{min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 8px;font-size:15px;font-weight:600}
+.ctop [aria-pressed=true]{background:var(--ink);color:#ff9a3d;border-radius:22px;padding:0 14px}
+.seg{display:flex;gap:4px;padding:0 14px}.seg i{height:7px;border-radius:4px;background:#17130f38;position:relative;overflow:hidden}.seg i::after{content:"";position:absolute;inset:0;width:var(--p,0%);background:var(--ink)}
+.tray{display:flex;gap:8px;overflow-x:auto;padding:10px 14px 0;scrollbar-width:none}.tray:empty{padding:0}
+.tm{flex:none;display:flex;align-items:center;gap:10px;background:var(--ink);border-radius:22px;padding:0 2px 0 16px;font-size:14px;box-shadow:0 0 0 1px #ffffff2b}.tm b{font-size:19px;font-variant-numeric:tabular-nums;color:#ff9a3d}.tm.up{background:#fff;color:var(--ink)}.tm.up b{color:var(--ink)}.tm button{width:44px;display:grid;place-items:center}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:980px;margin-inline:auto;padding:0 18px 6px}
+.hang{position:relative;flex:1;min-height:0;display:flex;margin-top:12px;filter:drop-shadow(0 14px 18px #0008)}
+.hang::before{content:"";position:absolute;z-index:3;inset:-5px -40px auto;height:14px;border-radius:7px;background:linear-gradient(#fdfaf6,#a79c92 45%,#6b615a)}
+.paper,.under{background:var(--c);--torn:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;-webkit-mask:var(--torn);mask:var(--torn)}
+.under{position:absolute;inset:8px -5px -11px 9px;transform:rotate(1.6deg);transform-origin:50% 0;filter:brightness(.86)}
+.paper{position:relative;z-index:1;flex:1;color:var(--ink);padding:30px 20px 24px;overflow-y:auto;display:flex;flex-direction:column}
+.wh{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:16px}.wh span:last-child{white-space:nowrap}
+.step{font-size:clamp(26px,var(--fs,7vw),46px);line-height:1.3;font-weight:600;letter-spacing:-.012em;margin:18px 0 10px;text-wrap:pretty}
+.tip{font-size:17px}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.sets button{min-height:58px;padding:0 22px;border-radius:30px;background:var(--ink);color:#ffb066;font-size:18px;font-weight:700}
+.pill{align-self:flex-start;display:flex;align-items:center;gap:6px;background:var(--ink);border-radius:20px 60px 60px 24px;padding:6px 10px 8px 22px;margin:12px 0 0 -30px}
+.pill b{font:800 clamp(66px,21vw,120px)/1 var(--body);letter-spacing:-.05em;color:#ff9a3d;font-variant-numeric:tabular-nums}.pill b.long{font-size:clamp(48px,15vw,96px)}.pill button{width:44px;color:#fff;display:grid;place-items:center}
+.use{margin-top:18px;border-top:2px solid var(--ink);padding-top:10px;font-size:17px}.use li{padding:3px 0}.use small{font-size:15px}
+.nx{margin-top:auto;padding-top:18px;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none}
+.part{margin:auto 0}.part p{font:900 clamp(44px,13vw,84px)/1 var(--disp);letter-spacing:-.02em;margin:10px 0 18px;text-wrap:balance}
+.gate{margin:auto;max-width:560px;padding:20px 0;overflow-y:auto}.gate h2{font-size:clamp(32px,8vw,48px);line-height:1.08}.gate p{margin:14px 0 20px;font-size:18px}
+.gate .go{display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:30px;background:var(--flame);color:var(--ink);font-weight:700;font-size:18px;text-align:center;text-decoration:none;padding:8px 18px}
+.gate button{width:100%;margin-top:8px;font-weight:600;text-decoration:underline;text-underline-offset:4px}.gate small{display:block;margin-top:12px;font-size:15px}
+.ft{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:14px 14px max(16px,env(safe-area-inset-bottom));width:100%;max-width:980px;margin-inline:auto}
+.ft button{border-radius:40px;min-height:76px;font-size:24px;font-weight:800;background:var(--flame);color:var(--ink)}.ft button:first-child{background:#ffffff24;color:#fff;display:grid;place-items:center}.ft button:disabled{opacity:.3;cursor:default}
+@media(max-height:640px){.ft button{min-height:58px}.ft{grid-template-columns:58px 1fr;padding-top:8px}}
+@media(prefers-reduced-motion:no-preference){.fade{animation:f .22s ease-out}@keyframes f{from{opacity:0;transform:translateY(6px)}}}
+
+/* ── House ad (Nuggget), as on the other recipe pages ── */
+.house-ad{--radius:22px}
+.house-ad{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0;height:78px;padding:0 16px;background:#6fb3ec;border-radius:var(--radius);overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s}
+.house-ad:hover{transform:translateY(-1px)}
+.house-ad-text{display:flex;flex-direction:column;gap:6px;min-width:0}
+.house-ad-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:30px;line-height:1;letter-spacing:-1px;color:#fffbf5;transform:rotate(-3deg);transform-origin:left center;-webkit-text-stroke:5px #0b3552;paint-order:stroke fill;text-shadow:3px 3px 0 #e5484d,6px 6px 0 #0b3552}
+.house-ad-sub{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;color:#0b3552;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.house-ad-by{position:absolute;left:16px;bottom:3px;font-size:8px;font-weight:700;color:#325a7b}
+.house-ad-cta{position:relative;flex-shrink:0;width:104px;height:34px;margin-bottom:11px;align-self:flex-end}
+.house-ad-btn{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:#f5a623;border:2px solid #0b3552;border-radius:9px;box-shadow:0 3px 0 #0b3552;font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;color:#0b3552}
+.house-ad-pop{position:absolute;left:0;right:0;bottom:100%;height:44px;overflow:hidden;pointer-events:none}
+.house-ad-pop img{position:absolute;top:44px;width:38px;height:38px;animation:ha-pop 4.8s ease-in-out infinite}
+.house-ad-pop img:nth-child(1){left:2px}
+.house-ad-pop img:nth-child(2){left:33px;animation-delay:1.6s}
+.house-ad-pop img:nth-child(3){left:64px;animation-delay:3.2s}
+@keyframes ha-pop{0%,34%,100%{transform:translateY(0)}17%{transform:translateY(-30px)}}
+@media (prefers-reduced-motion:reduce){.house-ad-pop img{animation:none}.house-ad-pop img:nth-child(2){transform:translateY(-26px)}}
+@media (max-width:420px){.house-ad-title{font-size:25px}.house-ad-cta{width:92px}.house-ad-pop img:nth-child(2){left:27px}.house-ad-pop img:nth-child(3){left:56px}}

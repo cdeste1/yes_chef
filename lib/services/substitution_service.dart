@@ -1,5 +1,8 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SubstitutionOption {
   final String name;
@@ -56,11 +59,18 @@ class SubstitutionEntry {
   }
 }
 
-/// Curated ingredient swaps loaded from assets/substitutions.json. Matching is
-/// deterministic keyword lookup — no network, no AI at runtime — so it's fast,
-/// works offline, and every suggestion has been reviewed by a person.
+/// Curated ingredient swaps. Matching is deterministic keyword lookup — no AI
+/// at runtime — so it's fast, works offline, and every suggestion has been
+/// reviewed by a person.
+///
+/// The list is assets/substitutions.json in the repo. The website publishes it,
+/// so it can change without a new build: the app uses the last copy it
+/// downloaded, or the one it came with, and fetches a newer one for next time.
 class SubstitutionService {
   SubstitutionService._();
+
+  static const _url = 'https://tryyeschef.app/assets/substitutions.json';
+  static const _cacheKey = 'cached_substitutions';
 
   static List<SubstitutionEntry> _entries = const [];
   static bool _loaded = false;
@@ -68,15 +78,53 @@ class SubstitutionService {
   /// Safe to call without awaiting; [lookup] returns null until loaded.
   static Future<void> init() async {
     if (_loaded) return;
+    SharedPreferences? prefs;
     try {
-      final raw = await rootBundle.loadString('assets/substitutions.json');
-      final data = json.decode(raw) as Map<String, dynamic>;
-      _entries = (data['substitutions'] as List)
+      prefs = await SharedPreferences.getInstance();
+    } catch (_) {}
+
+    var entries = parse(prefs?.getString(_cacheKey));
+    if (entries == null) {
+      try {
+        entries =
+            parse(await rootBundle.loadString('assets/substitutions.json'));
+      } catch (_) {
+        // Missing file just means no swap hints; never block the app.
+      }
+    }
+    if (entries != null) {
+      _entries = entries;
+      _loaded = true;
+    }
+    if (prefs != null) unawaited(refresh(prefs));
+  }
+
+  /// Saves the published list for the next launch, if it can be read.
+  static Future<void> refresh(SharedPreferences prefs,
+      {http.Client? client}) async {
+    try {
+      final get = client == null ? http.get : client.get;
+      final response =
+          await get(Uri.parse(_url)).timeout(const Duration(seconds: 10));
+      // The file holds accented names, so read it as UTF-8
+      final body = utf8.decode(response.bodyBytes);
+      if (response.statusCode == 200 && parse(body) != null) {
+        await prefs.setString(_cacheKey, body);
+      }
+    } catch (_) {}
+  }
+
+  /// Null when there is nothing usable, so a bad file never replaces a good one.
+  static List<SubstitutionEntry>? parse(String? body) {
+    if (body == null) return null;
+    try {
+      final data = json.decode(body) as Map<String, dynamic>;
+      final entries = (data['substitutions'] as List)
           .map((e) => SubstitutionEntry.fromJson(e as Map<String, dynamic>))
           .toList();
-      _loaded = true;
+      return entries.isEmpty ? null : entries;
     } catch (_) {
-      // Missing/bad file just means no swap hints; never block the app.
+      return null;
     }
   }
 
@@ -86,6 +134,9 @@ class SubstitutionService {
     'í': 'i', 'î': 'i', 'ï': 'i', 'ñ': 'n', 'ò': 'o', 'ó': 'o',
     'ô': 'o', 'ö': 'o', 'õ': 'o', 'ù': 'u', 'ú': 'u', 'û': 'u', 'ü': 'u',
   };
+
+  /// Lower case, with accented letters turned into plain ones.
+  static String plain(String s) => _normalize(s);
 
   static String _normalize(String s) {
     final lower = s.toLowerCase().replaceAll('(', ' ').replaceAll(')', ' ');

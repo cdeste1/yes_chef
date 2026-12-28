@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.37+36
+version: 1.0.38+40
 
 environment:
   sdk: ^3.9.2
@@ -50,7 +50,6 @@ dependencies:
   speech_to_text: ^7.4.0
   in_app_purchase: ^3.2.3
   posthog_flutter: ^5.4.1
-  crypto: ^3.0.6
   pdf: ^3.11.3
   in_app_review: ^2.0.12
   flutter_svg: ^2.0.10
@@ -81,7 +80,26 @@ flutter:
     - assets/substitutions.json
     - assets/Photos/
     - assets/dinos/
+    - assets/dishes/
+    - assets/recipe_extras.json
     - assets/fonts/
+
+  fonts:
+    - family: Playfair Display
+      fonts:
+        - asset: assets/fonts/PlayfairDisplay-Black.ttf
+          weight: 900
+    - family: DM Sans
+      fonts:
+        - asset: assets/fonts/DMSans-Regular.ttf
+        - asset: assets/fonts/DMSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/DMSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/DMSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/DMSans-ExtraBold.ttf
+          weight: 800
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

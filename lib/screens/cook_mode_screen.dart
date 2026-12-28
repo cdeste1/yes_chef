@@ -1,104 +1,89 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
-import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:wakelock_plus/wakelock_plus.dart';
 import '../models/recipe_model.dart';
+import '../services/analytics_service.dart';
+import '../services/recipe_text.dart';
 import '../services/timer_notification_service.dart';
+import '../services/voice_commands.dart';
+import '../services/voice_listener.dart';
 import '../services/voice_settings_service.dart';
+import '../widgets/pass_style.dart';
+import 'recipe_detail_screen.dart' show ingredientSpan, stepSpan;
 
-/// One step, tagged with which part of the recipe it came from — the main
-/// recipe or one of its sub-recipes — so Cook Mode can walk through all of
-/// them as a single continuous sequence instead of stopping at the end of
-/// the main recipe's steps.
+/// One page of Cook Mode: a step, or the "Part 2 of 3" page that opens a new
+/// part. Without those pages, going from the last step of a sauce straight into
+/// the next part looks like any other "next", and a cook who isn't reading
+/// every header can land there without noticing.
 class _CookStep {
-  final String recipeName;
-  final bool isSubRecipe;
-  // Null only for a transition entry (see below) — every instruction step
-  // has one.
+  final RecipePart part;
+  final int partIndex;
+
+  /// Null on the page that opens a part.
   final StepItem? step;
-  final int numberInRecipe;
-  final int countInRecipe;
-  // A full-screen "now starting X" interstitial inserted between recipe
-  // components, rather than an instruction to follow. Without this, going
-  // step-by-step from one sub-recipe straight into the next (or into the
-  // main recipe) looks identical to any other "next" — a cook following
-  // along without reading every header can land in a new component without
-  // noticing.
-  final bool isTransition;
-  final String? transitionTitle;
-  final String? transitionSubtitle;
+  final int number;
 
-  _CookStep({
-    required this.recipeName,
-    required this.isSubRecipe,
-    required this.step,
-    required this.numberInRecipe,
-    required this.countInRecipe,
-  })  : isTransition = false,
-        transitionTitle = null,
-        transitionSubtitle = null;
+  _CookStep.opening(this.part, this.partIndex)
+      : step = null,
+        number = 0;
+  _CookStep(this.part, this.partIndex, this.number)
+      : step = part.steps[number - 1];
 
-  _CookStep.transition({
-    required this.recipeName,
-    required this.transitionTitle,
-    this.transitionSubtitle,
-  })  : isSubRecipe = false,
-        step = null,
-        numberInRecipe = 0,
-        countInRecipe = 0,
-        isTransition = true;
+  bool get isOpening => step == null;
+
+  late final List<StepTimer> timers = step == null
+      ? const []
+      : [
+          if (step!.durationSeconds != null)
+            StepTimer(Duration(seconds: step!.durationSeconds!),
+                prettyTime((step!.durationSeconds! / 60).ceil())),
+          if (step!.durationSeconds == null) ...timersIn(step!.instruction),
+        ];
+  late final List<Ingredient> uses =
+      step == null ? part.ingredients : usedIn(part.ingredients, step!.instruction);
 }
 
-List<_CookStep> _flattenSteps(Recipe recipe) {
-  final flattened = <_CookStep>[];
-  // Sub-recipes are component prep (a sauce, a dough, a filling) that the
-  // main recipe's steps typically reference as already-finished ingredients
-  // ("Ladle the sauce into each bowl") — the main recipe is usually the
-  // final assembly/plating, so it has to come last, not first.
-  final subs = recipe.subRecipes;
-  for (var s = 0; s < subs.length; s++) {
-    final sub = subs[s];
-    flattened.add(_CookStep.transition(
-      recipeName: sub.name,
-      transitionTitle: 'Now making: ${sub.name}',
-      transitionSubtitle: s == 0
-          ? 'Component ${s + 1} of ${subs.length + 1}'
-          : 'Component ${s + 1} of ${subs.length + 1} — set the previous one aside',
-    ));
-    for (var i = 0; i < sub.steps.length; i++) {
-      flattened.add(_CookStep(
-        recipeName: sub.name,
-        isSubRecipe: true,
-        step: sub.steps[i],
-        numberInRecipe: i + 1,
-        countInRecipe: sub.steps.length,
-      ));
-    }
+List<_CookStep> _flattenSteps(List<RecipePart> parts) => [
+      for (var p = 0; p < parts.length; p++) ...[
+        if (parts.length > 1) _CookStep.opening(parts[p], p),
+        for (var n = 1; n <= parts[p].steps.length; n++)
+          _CookStep(parts[p], p, n),
+      ],
+    ];
+
+/// A running timer. Several can run at once: one for the bake, one for the
+/// sauce. Each belongs to the step it was started on.
+class _CookTimer {
+  final int id;
+  final int stepIndex;
+  final String label;
+  DateTime? endsAt;
+  Duration? paused;
+  bool rang = false;
+
+  _CookTimer(
+      {required this.id,
+      required this.stepIndex,
+      required this.label,
+      required Duration length})
+      : endsAt = DateTime.now().add(length);
+
+  Duration get remaining {
+    final p = paused;
+    if (p != null) return p;
+    final left = endsAt!.difference(DateTime.now());
+    return left.isNegative ? Duration.zero : left;
   }
-  if (subs.isNotEmpty) {
-    flattened.add(_CookStep.transition(
-      recipeName: recipe.name,
-      transitionTitle: 'Now making: ${recipe.name}',
-      transitionSubtitle:
-          'Component ${subs.length + 1} of ${subs.length + 1} — bring it all together',
-    ));
-  }
-  for (var i = 0; i < recipe.steps.length; i++) {
-    flattened.add(_CookStep(
-      recipeName: recipe.name,
-      isSubRecipe: false,
-      step: recipe.steps[i],
-      numberInRecipe: i + 1,
-      countInRecipe: recipe.steps.length,
-    ));
-  }
-  return flattened;
+
+  bool get done => paused == null && remaining == Duration.zero;
 }
 
-/// Full-screen, one-step-at-a-time cooking view covering the main recipe's
-/// steps followed by every sub-recipe's steps in turn. PageView is the
+/// Full-screen, one-step-at-a-time cooking view covering every part of the
+/// recipe in cooking order, each step on a ticket hanging from the rail. PageView is the
 /// single source of truth for "which step is current" — timer, TTS, and
 /// voice commands all hook into onPageChanged so every entry point (swipe,
 /// tap, voice) drives the same "arrived at step N" behavior instead of
@@ -106,75 +91,90 @@ List<_CookStep> _flattenSteps(Recipe recipe) {
 class CookModeScreen extends StatefulWidget {
   final Recipe recipe;
 
-  const CookModeScreen({super.key, required this.recipe});
+  /// Called once, when three steps are done (or the recipe is finished): the
+  /// point where someone is cooking and no longer just looking.
+  final VoidCallback? onUnderWay;
+
+  /// The page to open on, for someone picking up where they left off.
+  final int startAt;
+
+  /// Called with the page number each time it changes.
+  final ValueChanged<int>? onStep;
+
+  const CookModeScreen({
+    super.key,
+    required this.recipe,
+    this.onUnderWay,
+    this.startAt = 0,
+    this.onStep,
+  });
 
   @override
   State<CookModeScreen> createState() => _CookModeScreenState();
 }
 
 class _CookModeScreenState extends State<CookModeScreen> {
+  late final List<RecipePart> _parts;
   late final List<_CookStep> _steps;
   late final PageController _pageController;
+  final GlobalKey _pagesKey = GlobalKey();
   int _currentIndex = 0;
 
-  // Timer — a single global banner shown across all steps, deliberately
-  // decoupled from _currentIndex/the PageView (starting a timer and
-  // swiping to another step should not affect it).
-  static const int _timerNotificationId = 9001;
-  static const Color _successGreen = Color(0xFF7EC850);
-  static const Color _alertRed = Color(0xFFE54B4B);
+  static const int _underWayAfter = 3;
+  bool _underWay = false;
 
+  // Timers run on their own, whatever step is showing.
+  static const int _firstTimerId = 9001;
+  int _nextTimerId = _firstTimerId;
+  final List<_CookTimer> _timers = [];
   Timer? _uiTickTimer;
-  DateTime? _timerEndAt;
-  Duration? _pausedRemaining;
-  bool _timerJustFinished = false;
   bool _requestedNotificationPermission = false;
 
   // Text-to-speech — speaks each step on arrival; "repeat" re-speaks the
-  // current step. Kept separate from the mic (see phase 6) so the app
-  // never listens while it's talking.
+  // current step. The microphone is off while it talks, so the app never
+  // hears itself.
   final FlutterTts _tts = FlutterTts();
   bool _ttsEnabled = true;
   bool _isSpeaking = false;
   Timer? _speechDebounce;
+  // In case the phone never says that it has finished speaking. The
+  // microphone would stay off.
+  Timer? _speechTimeout;
 
-  // Voice commands — always-on while _continuousMode is true: the mic
-  // re-listens automatically after every session ends (silence, platform
-  // session-length cap, etc.) and after every TTS utterance finishes.
-  // _speech is lazily created on first use so the mic/speech-recognition
-  // permission prompt is contextual, not blind at launch. Never listens
-  // while _isSpeaking (the app shouldn't hear itself) — listening resumes
-  // once TTS's completion handler fires.
-  stt.SpeechToText? _speech;
-  bool _speechInitialized = false;
-  bool _isListening = false;
-  bool _continuousMode = true;
-  // Safety net: some platform/version combos silently fail to deliver any
-  // onResult/onStatus/onError callback after listen() is called, leaving
-  // _isListening stuck true forever with nothing actually listening. If
-  // this fires, nothing else ended the session in time — force a reset.
-  Timer? _listenWatchdog;
-  // Debounces committing a "timer X minutes" command: a few more words can
-  // still change the parsed duration ("...1" becoming "...1 hour 30
-  // minutes"), so a short pause-free window is given before acting on it —
-  // but unlike before, this no longer waits for the platform's finalResult,
-  // which often never arrives for short phrases and left the mic session
-  // open indefinitely. A session left open that way would keep accumulating
-  // the transcript, so a later "next"/"back" got appended to the still-open
-  // "timer" phrase and was swallowed by the timer branch instead of acting.
+  // Voice commands. The first listen asks for permission, so that prompt
+  // comes in Cook Mode and not at launch.
+  late final VoiceListener _voice = VoiceListener(
+    onHeard: _onHeard,
+    onChanged: () {
+      if (mounted) setState(() {});
+    },
+    onRefused: _sayVoiceIsOff,
+  );
+  // Waits for the rest of "timer for 1... hour 30 minutes".
   Timer? _timerCommandDebounce;
+  late final AppLifecycleListener _lifecycle;
 
   @override
   void initState() {
     super.initState();
-    _steps = _flattenSteps(widget.recipe);
-    _pageController = PageController();
+    _parts = partsOf(widget.recipe).where((p) => p.steps.isNotEmpty).toList();
+    _steps = _flattenSteps(_parts);
+    _currentIndex = widget.startAt.clamp(0, _steps.length - 1).toInt();
+    _pageController = PageController(initialPage: _currentIndex);
     WakelockPlus.enable();
     // Await init before the first speak() so the completion handler (which
     // is what kicks off continuous listening) is registered in time —
     // otherwise the very first utterance can finish before anything is
     // listening for its completion.
-    _initTts().then((_) {
+    _voice.hold(); // until the first step has been read out
+    // The phone takes the microphone away in the background
+    _lifecycle = AppLifecycleListener(
+      onHide: _voice.hold,
+      onShow: () {
+        if (!_isSpeaking) _voice.release();
+      },
+    );
+    _initTts().catchError((_) {}).then((_) {
       if (mounted) _speakCurrentStep();
     });
   }
@@ -195,21 +195,32 @@ class _CookModeScreenState extends State<CookModeScreen> {
       }
     }
 
-    _tts.setStartHandler(() {
-      if (mounted) setState(() => _isSpeaking = true);
-      // Yield the mic immediately if a listen session was still open (e.g.
-      // the user swiped to a new step mid-listen) so the app never hears
-      // its own narration.
-      if (_isListening) _endListenSession();
-    });
-    _tts.setCompletionHandler(() {
-      if (mounted) setState(() => _isSpeaking = false);
-      _maybeResumeListening();
-    });
-    _tts.setErrorHandler((msg) {
-      if (mounted) setState(() => _isSpeaking = false);
-      _maybeResumeListening();
-    });
+    _tts.setStartHandler(_beginSpeaking);
+    _tts.setCompletionHandler(_doneSpeaking);
+    // Muting or moving on in the middle of a step
+    _tts.setCancelHandler(_doneSpeaking);
+    _tts.setErrorHandler((_) => _doneSpeaking());
+  }
+
+  void _beginSpeaking() {
+    if (!mounted) return;
+    setState(() => _isSpeaking = true);
+    _voice.hold();
+    _limitSpeaking();
+  }
+
+  void _doneSpeaking() {
+    _speechTimeout?.cancel();
+    if (!mounted) return;
+    setState(() => _isSpeaking = false);
+    _voice.release();
+  }
+
+  void _limitSpeaking() {
+    _speechTimeout?.cancel();
+    _speechTimeout = Timer(
+        Duration(milliseconds: 5000 + 150 * _currentSpokenText.length),
+        _doneSpeaking);
   }
 
   /// Makes hyphenated number ranges ("10-15", "8–10") readable — TTS
@@ -223,28 +234,37 @@ class _CookModeScreenState extends State<CookModeScreen> {
 
   String get _currentSpokenText {
     final entry = _steps[_currentIndex];
-    return entry.isTransition ? entry.transitionTitle! : entry.step!.instruction;
+    if (entry.isOpening) {
+      return 'Part ${entry.partIndex + 1} of ${_parts.length}: ${entry.part.title}';
+    }
+    return entry.step!.instruction;
   }
 
   Future<void> _speakCurrentStep() async {
     if (!_ttsEnabled) {
-      _maybeResumeListening();
+      _doneSpeaking();
       return;
     }
     try {
+      _voice.hold();
       await _tts.stop();
+      if (!mounted) return;
+      _limitSpeaking();
       await _tts.speak(_ttsFriendly(_currentSpokenText));
     } catch (e) {
       // Some devices (mostly certain Android OEM builds) ship with no TTS
       // engine installed. Degrade silently rather than repeatedly throwing.
       if (mounted) setState(() => _ttsEnabled = false);
-      _maybeResumeListening();
+      _doneSpeaking();
     }
   }
 
   void _toggleMute() {
     setState(() => _ttsEnabled = !_ttsEnabled);
-    if (!_ttsEnabled) _tts.stop();
+    if (!_ttsEnabled) {
+      _tts.stop();
+      _doneSpeaking();
+    }
   }
 
   Future<void> _showVoicePicker() async {
@@ -395,227 +415,61 @@ class _CookModeScreenState extends State<CookModeScreen> {
     );
   }
 
-  // ── Voice commands ────────────────────────────────────────────────────
-  //
-  // Continuous mode works by re-listening after every session naturally
-  // ends — speech_to_text sessions are capped by the platform (~1 minute
-  // on-device on iOS), so "always on" is really "always restarting."
-  // _maybeResumeListening() is the single place that decides whether to
-  // kick off the next session, called from every place a session could
-  // have just ended: onStatus, onError, and TTS finishing/being skipped.
+  // ── Voice commands ─────────────────────────────────────────────────────────
 
-  void _maybeResumeListening() {
-    _listenWatchdog?.cancel();
-    if (!_continuousMode || _isSpeaking || _isListening || !mounted) return;
-    // Small delay before restarting — starting a new native listen session
-    // immediately after tearing down the last one can race on some
-    // platforms and silently fail without any callback ever firing.
-    Timer(const Duration(milliseconds: 400), () {
-      if (mounted) _startListening();
-    });
-  }
-
-  void _endListenSession() {
-    _listenWatchdog?.cancel();
-    _speech?.stop();
-    if (mounted) setState(() => _isListening = false);
-  }
-
-  Future<void> _startListening() async {
-    if (_isSpeaking || _isListening || !_continuousMode) return;
-
-    _speech ??= stt.SpeechToText();
-    if (!_speechInitialized) {
-      _speechInitialized = await _speech!.initialize(
-        onStatus: (status) {
-          if (!mounted) return;
-          if (status == 'notListening' || status == 'done') {
-            _listenWatchdog?.cancel();
-            setState(() => _isListening = false);
-            _maybeResumeListening();
-          }
-        },
-        onError: (error) {
-          if (!mounted) return;
-          _listenWatchdog?.cancel();
-          setState(() => _isListening = false);
-          _maybeResumeListening();
-        },
-      );
-    }
-
-    if (!_speechInitialized) {
-      if (!mounted) return;
-      setState(() => _continuousMode = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-              "Voice control is off. To enable it, allow Microphone and Speech "
-              "Recognition for Yes Chef in your phone's Settings. You can still "
-              "swipe or tap to move between steps."),
-          duration: Duration(seconds: 8),
-        ),
-      );
-      return;
-    }
-
-    setState(() => _isListening = true);
-    _listenWatchdog?.cancel();
-    _listenWatchdog = Timer(const Duration(seconds: 65), () {
-      if (mounted && _isListening) {
-        setState(() => _isListening = false);
-        _speech?.stop();
-        _maybeResumeListening();
-      }
-    });
-
-    try {
-      await _speech!.listen(
-        onResult: (result) {
-          final n = result.recognizedWords.toLowerCase().trim();
-          _timerCommandDebounce?.cancel();
-
-          // Short commands act the instant a partial result contains them
-          // — waiting for pauseFor-based finalization is the delay that
-          // made "next" feel unresponsive.
-          final isInstantCommand = n.contains('next') ||
-              n.contains('back') ||
-              n.contains('previous') ||
-              n.contains('repeat') ||
-              n.contains('again') ||
-              (n.contains('timer') &&
-                  (n.contains('cancel') || n.contains('stop') || n.contains('clear')));
-
-          if (isInstantCommand || result.finalResult) {
-            _endListenSession();
-            _handleVoiceCommand(result.recognizedWords);
-            _maybeResumeListening();
-            return;
-          }
-
-          // A timer-start phrase with a parseable duration ("timer for 5
-          // minutes") commits after a brief pause-free window instead of
-          // waiting for the platform's finalResult — which on many
-          // platforms never arrives for a short phrase, leaving the mic
-          // session open so later words (e.g. a later "next") get appended
-          // to this same transcript and re-enter the timer branch instead
-          // of acting. Still debounced, not instant, so "...1" committing
-          // to "1 minute" isn't locked in before "...1 hour 30 minutes"
-          // finishes arriving.
-          if (n.contains('timer') &&
-              _extractTimerDuration(n) != null &&
-              _extractTimerDuration(n)! > Duration.zero) {
-            _timerCommandDebounce = Timer(const Duration(milliseconds: 700), () {
-              if (!mounted) return;
-              _endListenSession();
-              _handleVoiceCommand(result.recognizedWords);
-              _maybeResumeListening();
-            });
-          }
-        },
-        listenOptions: stt.SpeechListenOptions(
-          // Stay comfortably under iOS's on-device session cap (~60s); the
-          // status callback restarts a fresh session right after this ends.
-          listenFor: const Duration(seconds: 55),
-          pauseFor: const Duration(seconds: 3),
-          cancelOnError: true,
-          partialResults: true,
-          // Tuned for short commands/phrases rather than dictation.
-          listenMode: stt.ListenMode.confirmation,
-        ),
-      );
-    } catch (e) {
-      _listenWatchdog?.cancel();
-      if (mounted) setState(() => _isListening = false);
-      _maybeResumeListening();
-    }
-  }
-
-  void _toggleContinuousListening() {
-    setState(() => _continuousMode = !_continuousMode);
-    if (_continuousMode) {
-      _maybeResumeListening();
+  void _onHeard(String all, String recent) {
+    _timerCommandDebounce?.cancel();
+    final command = readCommand(all,
+        recent: recent, stepHasTimer: _steps[_currentIndex].timers.isNotEmpty);
+    if (command == null) return;
+    if (command.wait == Duration.zero) {
+      _obey(command);
     } else {
-      _listenWatchdog?.cancel();
-      _speech?.stop();
-      setState(() => _isListening = false);
+      _timerCommandDebounce = Timer(command.wait, () => _obey(command));
     }
   }
 
-  static const Map<String, int> _spokenNumbers = {
-    'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5,
-    'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10,
-    'eleven': 11, 'twelve': 12, 'thirteen': 13, 'fourteen': 14,
-    'fifteen': 15, 'twenty': 20, 'thirty': 30, 'forty': 40,
-    'forty-five': 45, 'sixty': 60,
-  };
-
-  /// Extracts the first number in [text], as a digit ("5") or a common
-  /// spoken word ("five") — speech engines usually transcribe numbers as
-  /// digits already, but this is a cheap fallback for when they don't.
-  int? _extractNumber(String text) {
-    final digitMatch = RegExp(r'\d+').firstMatch(text);
-    if (digitMatch != null) return int.tryParse(digitMatch.group(0)!);
-    for (final entry in _spokenNumbers.entries) {
-      if (text.contains(entry.key)) return entry.value;
+  void _obey(VoiceCommand command) {
+    if (!mounted) return;
+    // Forget these words, or the next ones would set the command off again
+    _voice.restart();
+    switch (command.action) {
+      case VoiceAction.next:
+        _goNext();
+      case VoiceAction.back:
+        _goBack();
+      case VoiceAction.repeat:
+        _speakCurrentStep();
+      case VoiceAction.stopTimer:
+        _removeNearestTimer();
+      case VoiceAction.startTimer:
+        final length = command.length;
+        if (length != null) {
+          _startTimer(length);
+        } else {
+          // Just "start the timer": use the time this step names
+          final timers = _steps[_currentIndex].timers;
+          if (timers.isNotEmpty && _timerFor(_currentIndex) == null) {
+            _startTimer(timers.first.duration);
+          }
+        }
     }
-    return null;
   }
 
-  /// Parses a spoken timer duration, combining hours/minutes/seconds when
-  /// more than one is present ("1 hour 30 minutes", "1 1/2 hours" → 90 min).
-  /// Falls back to treating a bare number with no unit as minutes.
-  Duration? _extractTimerDuration(String text) {
-    var t = ' $text ';
-    // Normalize common fraction phrasing so the number regexes below catch it.
-    t = t.replaceAllMapped(RegExp(r'(\d+)\s+1\s*/\s*2\b'), (m) => '${m.group(1)}.5');
-    t = t.replaceAll(RegExp(r'\bone and a half\b'), '1.5');
-    t = t.replaceAllMapped(RegExp(r'\b(\d+) and a half\b'), (m) => '${m.group(1)}.5');
-    t = t.replaceAll(RegExp(r'\bhalf an? hour\b'), '0.5 hour');
-    t = t.replaceAll(RegExp(r'\ban hour\b'), '1 hour');
-
-    double? numBefore(RegExp unit) {
-      final m = unit.firstMatch(t);
-      return m == null ? null : double.tryParse(m.group(1)!);
-    }
-
-    final hours = numBefore(RegExp(r'(\d+(?:\.\d+)?)\s*(?:hours?|hrs?)\b'));
-    final minutes = numBefore(RegExp(r'(\d+(?:\.\d+)?)\s*(?:minutes?|mins?)\b'));
-    final seconds = numBefore(RegExp(r'(\d+(?:\.\d+)?)\s*(?:seconds?|secs?)\b'));
-
-    if (hours != null || minutes != null || seconds != null) {
-      final totalSeconds = (hours ?? 0) * 3600 + (minutes ?? 0) * 60 + (seconds ?? 0);
-      return Duration(seconds: totalSeconds.round());
-    }
-
-    final bare = _extractNumber(t);
-    return bare == null ? null : Duration(minutes: bare);
+  void _sayVoiceIsOff() {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text(
+            "Voice control is off. To enable it, allow Microphone and Speech "
+            "Recognition for Yes Chef in your phone's Settings. You can still "
+            "swipe or tap to move between steps."),
+        duration: Duration(seconds: 8),
+      ),
+    );
   }
 
-  void _handleVoiceCommand(String heard) {
-    final n = heard.toLowerCase().trim();
-    if (n.contains('timer')) {
-      if (n.contains('cancel') || n.contains('stop') || n.contains('clear')) {
-        _cancelTimer();
-        return;
-      }
-      final duration = _extractTimerDuration(n);
-      if (duration != null && duration > Duration.zero) {
-        _startTimer(duration);
-      }
-      return;
-    }
-    if (n.contains('next')) {
-      _goNext();
-    } else if (n.contains('back') || n.contains('previous')) {
-      _goBack();
-    } else if (n.contains('repeat') || n.contains('again')) {
-      _speakCurrentStep();
-    }
-    // Unmatched speech is ignored silently — with the mic always on, most
-    // recognized phrases will just be ambient kitchen conversation, and a
-    // toast for every one of those would be constant noise.
-  }
+  void _toggleVoice() => _voice.isOn ? _voice.turnOff() : _voice.turnOn();
 
   @override
   void dispose() {
@@ -624,24 +478,38 @@ class _CookModeScreenState extends State<CookModeScreen> {
     // and stays scheduled even if this screen goes away.
     _uiTickTimer?.cancel();
     _speechDebounce?.cancel();
-    _listenWatchdog?.cancel();
+    _speechTimeout?.cancel();
     _timerCommandDebounce?.cancel();
+    _lifecycle.dispose();
+    _voice.dispose();
     _tts.stop();
-    _speech?.stop();
     WakelockPlus.disable();
+    AnalyticsService.cookModeClosed(widget.recipe.name,
+        step: _currentIndex + 1, of: _steps.length);
     _pageController.dispose();
     super.dispose();
   }
 
   void _onPageChanged(int index) {
     setState(() => _currentIndex = index);
+    widget.onStep?.call(index);
+    if (_steps.take(index).where((s) => !s.isOpening).length >= _underWayAfter) {
+      _markUnderWay();
+    }
     // Debounced so a fast multi-swipe only speaks the step actually landed on.
     _speechDebounce?.cancel();
     _speechDebounce = Timer(const Duration(milliseconds: 250), _speakCurrentStep);
   }
 
+  void _markUnderWay() {
+    if (_underWay) return;
+    _underWay = true;
+    widget.onUnderWay?.call();
+  }
+
   void _goNext() {
     if (_currentIndex >= _steps.length - 1) {
+      _markUnderWay();
       // true = finished the recipe (vs. backing out early, which pops null).
       Navigator.pop(context, true);
       return;
@@ -662,10 +530,11 @@ class _CookModeScreenState extends State<CookModeScreen> {
 
   // ── Timer ──────────────────────────────────────────────────────────────
 
-  Duration? get _timerRemaining {
-    if (_timerEndAt == null) return null;
-    final remaining = _timerEndAt!.difference(DateTime.now());
-    return remaining.isNegative ? Duration.zero : remaining;
+  _CookTimer? _timerFor(int stepIndex) {
+    for (final t in _timers) {
+      if (t.stepIndex == stepIndex) return t;
+    }
+    return null;
   }
 
   String _formatDuration(Duration d) {
@@ -682,79 +551,104 @@ class _CookModeScreenState extends State<CookModeScreen> {
   }
 
   Future<void> _startTimer(Duration duration) async {
+    final stepIndex = _currentIndex;
+    final entry = _steps[stepIndex];
     if (!_requestedNotificationPermission) {
-      await TimerNotificationService.requestPermission();
       _requestedNotificationPermission = true;
+      await TimerNotificationService.requestPermission();
+      if (!mounted) return;
     }
-    await TimerNotificationService.cancel(_timerNotificationId);
+    // One timer to a step: starting another replaces it
+    final old = _timerFor(stepIndex);
+    if (old != null) await _removeTimer(old);
+    if (!mounted) return;
 
-    setState(() {
-      _timerEndAt = DateTime.now().add(duration);
-      _pausedRemaining = null;
-      _timerJustFinished = false;
-    });
-
-    await TimerNotificationService.scheduleTimerComplete(
-      id: _timerNotificationId,
-      stepLabel: '${_steps[_currentIndex].recipeName} — $_currentSpokenText',
-      remaining: duration,
+    final timer = _CookTimer(
+      id: _nextTimerId++,
+      stepIndex: stepIndex,
+      label: entry.isOpening ? entry.part.title : _shortLabel(entry),
+      length: duration,
     );
+    setState(() => _timers.add(timer));
+    _startTicking();
+    await _scheduleAlert(timer);
+  }
 
-    _uiTickTimer?.cancel();
+  /// What a timer is called while another step is showing.
+  String _shortLabel(_CookStep entry) => _parts.length > 1
+      ? entry.part.title
+      : 'Step ${entry.number}';
+
+  Future<void> _scheduleAlert(_CookTimer timer) {
+    final entry = _steps[timer.stepIndex];
+    return TimerNotificationService.scheduleTimerComplete(
+      id: timer.id,
+      stepLabel:
+          '${widget.recipe.name}: ${entry.step?.instruction ?? entry.part.title}',
+      remaining: timer.remaining,
+    );
+  }
+
+  void _startTicking() {
+    if (_uiTickTimer?.isActive ?? false) return;
     _uiTickTimer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted) return;
-      final remaining = _timerRemaining;
-      if (remaining == Duration.zero) {
-        _uiTickTimer?.cancel();
-        HapticFeedback.heavyImpact();
-        setState(() => _timerJustFinished = true);
-      } else {
-        setState(() {});
+      for (final t in _timers) {
+        if (t.done && !t.rang) {
+          t.rang = true;
+          HapticFeedback.heavyImpact();
+        }
       }
+      if (_timers.every((t) => t.done || t.paused != null)) {
+        _uiTickTimer?.cancel();
+      }
+      setState(() {});
     });
   }
 
-  void _pauseTimer() {
-    final remaining = _timerRemaining;
-    if (remaining == null) return;
-    _uiTickTimer?.cancel();
-    TimerNotificationService.cancel(_timerNotificationId);
-    setState(() {
-      _pausedRemaining = remaining;
-      _timerEndAt = null;
-    });
+  Future<void> _togglePause(_CookTimer timer) async {
+    if (timer.done) return;
+    final paused = timer.paused;
+    if (paused == null) {
+      setState(() {
+        timer.paused = timer.remaining;
+        timer.endsAt = null;
+      });
+      await TimerNotificationService.cancel(timer.id);
+    } else {
+      setState(() {
+        timer.endsAt = DateTime.now().add(paused);
+        timer.paused = null;
+      });
+      _startTicking();
+      await _scheduleAlert(timer);
+    }
   }
 
-  Future<void> _resumeTimer() async {
-    final paused = _pausedRemaining;
-    if (paused == null) return;
-    await _startTimer(paused);
+  Future<void> _removeTimer(_CookTimer timer) async {
+    setState(() => _timers.remove(timer));
+    await TimerNotificationService.cancel(timer.id);
   }
 
-  Future<void> _cancelTimer() async {
-    _uiTickTimer?.cancel();
-    await TimerNotificationService.cancel(_timerNotificationId);
-    if (!mounted) return;
-    setState(() {
-      _timerEndAt = null;
-      _pausedRemaining = null;
-      _timerJustFinished = false;
-    });
+  /// "Cancel the timer" means this step's, or else the newest one.
+  void _removeNearestTimer() {
+    final timer =
+        _timerFor(_currentIndex) ?? (_timers.isEmpty ? null : _timers.last);
+    if (timer != null) _removeTimer(timer);
   }
 
   Future<void> _showTimerPicker() async {
     const presets = [1, 3, 5, 10, 15, 20, 30];
-    // If the recipe data specifies a duration for this step, offer it as a
-    // suggestion — never auto-started, just a convenient chip.
-    final suggestedSeconds = _steps[_currentIndex].step?.durationSeconds;
     final customController = TextEditingController();
     await showModalBottomSheet(
       context: context,
       backgroundColor: const Color(0xFF1E1E1E),
+      isScrollControlled: true, // room for the keyboard with the phone on its side
+      useSafeArea: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (sheetContext) => Padding(
+      builder: (sheetContext) => SingleChildScrollView(
         padding: EdgeInsets.only(
           left: 20,
           right: 20,
@@ -775,15 +669,6 @@ class _CookModeScreenState extends State<CookModeScreen> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                if (suggestedSeconds != null)
-                  ActionChip(
-                    label: Text('Suggested: ${_formatDuration(Duration(seconds: suggestedSeconds))}'),
-                    backgroundColor: _successGreen.withValues(alpha: 0.2),
-                    onPressed: () {
-                      Navigator.pop(sheetContext);
-                      _startTimer(Duration(seconds: suggestedSeconds));
-                    },
-                  ),
                 ...presets.map((m) => ActionChip(
                       label: Text('$m min'),
                       onPressed: () {
@@ -821,116 +706,268 @@ class _CookModeScreenState extends State<CookModeScreen> {
     );
   }
 
-  Widget _timerControlRow({
-    required String label,
-    required Color color,
-    required VoidCallback onPrimary,
-    required IconData primaryIcon,
-    required VoidCallback onCancel,
-  }) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color),
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.timer, color: color),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(label,
-                style: TextStyle(
-                    color: color, fontWeight: FontWeight.bold, fontSize: 16)),
-          ),
-          IconButton(icon: Icon(primaryIcon, color: color), onPressed: onPrimary),
-          IconButton(
-            icon: const Icon(Icons.close, color: Colors.white54),
-            onPressed: onCancel,
-          ),
-        ],
-      ),
-    );
-  }
+  // ── Screen ─────────────────────────────────────────────────────────────────
 
-  Widget _buildTimerBanner() {
-    if (_timerJustFinished) {
-      return Container(
-        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-        padding: const EdgeInsets.all(12),
-        decoration:
-            BoxDecoration(color: _alertRed, borderRadius: BorderRadius.circular(12)),
-        child: Row(
-          children: [
-            const Expanded(
-              child: Text("Time's up!",
-                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-            ),
-            TextButton(
-              onPressed: _cancelTimer,
-              child: const Text('Dismiss', style: TextStyle(color: Colors.white)),
-            ),
-          ],
-        ),
-      );
-    }
-    if (_pausedRemaining != null) {
-      return _timerControlRow(
-        label: 'Paused — ${_formatDuration(_pausedRemaining!)}',
-        color: Colors.grey,
-        onPrimary: _resumeTimer,
-        primaryIcon: Icons.play_arrow,
-        onCancel: _cancelTimer,
-      );
-    }
-    final remaining = _timerRemaining;
-    if (remaining != null) {
-      return _timerControlRow(
-        label: _formatDuration(remaining),
-        color: _successGreen,
-        onPrimary: _pauseTimer,
-        primaryIcon: Icons.pause,
-        onCancel: _cancelTimer,
-      );
-    }
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-      child: OutlinedButton.icon(
-        icon: const Icon(Icons.timer_outlined),
-        label: const Text('Start Timer'),
-        onPressed: _showTimerPicker,
-      ),
-    );
-  }
+  @override
+  Widget build(BuildContext context) {
+    final entry = _steps[_currentIndex];
+    final isLast = _currentIndex == _steps.length - 1;
+    final size = MediaQuery.sizeOf(context);
+    // A phone on its side, or an unfolded iPhone Duo: the step fills the left,
+    // and everything you tap is on the right
+    final side = size.width > size.height && size.height < 700;
 
-  Widget _buildTransitionPage(_CookStep entry) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 32),
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.arrow_circle_down_outlined,
-                color: Color(0xFFF58220), size: 56),
-            const SizedBox(height: 20),
-            Text(
-              entry.transitionTitle!,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-                height: 1.3,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        backgroundColor: const Color(0xFF14110F),
+        // Only the timer sheet has a keyboard, and it makes its own room
+        resizeToAvoidBottomInset: false,
+        body: DecoratedBox(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              stops: [0, .14, .28, .58, 1],
+              colors: [
+                Pass.flame,
+                Color(0xFFE8741A),
+                Color(0xFF7A3A12),
+                Color(0xFF2A1A10),
+                Color(0xFF14110F),
+              ],
+            ),
+          ),
+          child: SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 980),
+                child: side
+                    ? _sideBySide(entry, isLast, size.width)
+                    : Column(
+                        children: [
+                          _topBar(),
+                          _progress(),
+                          _otherTimers(),
+                          const SizedBox(height: 12),
+                          Expanded(child: _pages(entry)),
+                          const SizedBox(height: 8),
+                          _voiceLine(entry),
+                          _buttons(entry, isLast),
+                        ],
+                      ),
               ),
             ),
-            if (entry.transitionSubtitle != null) ...[
-              const SizedBox(height: 12),
-              Text(
-                entry.transitionSubtitle!,
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.white70, fontSize: 16),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// The step on the left; its timer, its ingredients and the controls on the
+  /// right, so none of them has to be scrolled to.
+  Widget _sideBySide(_CookStep entry, bool isLast, double screenWidth) {
+    final width = (screenWidth * .33).clamp(244.0, 300.0).toDouble();
+    final busy = _timers.any((t) => t.stepIndex != _currentIndex);
+    // The controls have a fixed amount of room, so their type stops growing
+    // before the ticket's does
+    Widget steady(Widget child) =>
+        MediaQuery.withClampedTextScaling(maxScaleFactor: 1.2, child: child);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: Column(
+            children: [
+              steady(_otherTimers()),
+              SizedBox(height: busy ? 12 : 14),
+              Expanded(child: _pages(entry, side: true)),
+              const SizedBox(height: 10),
+            ],
+          ),
+        ),
+        SizedBox(
+          width: width,
+          child: Column(
+            children: [
+              steady(_topBar(side: true)),
+              _progress(),
+              const SizedBox(height: 10),
+              Expanded(child: _panel(entry, width - 14)),
+              steady(_voiceLine(entry, side: true)),
+              steady(_buttons(entry, isLast, side: true)),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// This step's timer, its ingredients and what comes next, on paper
+  /// that matches its ticket.
+  Widget _panel(_CookStep entry, double width) {
+    final timer = _timerFor(_currentIndex);
+    final items = entry.isOpening ? entry.part.ingredients : entry.uses;
+    final isLast = _currentIndex == _steps.length - 1;
+    if (entry.isOpening && items.isEmpty) return const SizedBox.expand();
+    return Padding(
+      padding: const EdgeInsets.only(right: 14),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(18),
+        child: ColoredBox(
+          color: Pass.ticket(entry.partIndex, _parts.length),
+          child: SizedBox.expand(
+            child: SingleChildScrollView(
+              key: ValueKey(_currentIndex), // each step starts at the top
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (!entry.isOpening) ...[
+                    if (timer != null)
+                      _bigTimer(timer, width, edge: 14)
+                    else
+                      _timerButtons(entry),
+                    if (items.isNotEmpty) const SizedBox(height: 12),
+                  ],
+                  if (items.isNotEmpty) _ingredientList(items, 0),
+                  if (!entry.isOpening && !isLast) ...[
+                    const SizedBox(height: 14),
+                    _nextUp(_steps[_currentIndex + 1]),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// The tickets, one page each, hanging from the rail.
+  Widget _pages(_CookStep entry, {bool side = false}) => Stack(
+        clipBehavior: Clip.none,
+        children: [
+          // The next part's ticket peeks out from behind
+          if (entry.partIndex < _parts.length - 1)
+            Positioned.fill(
+              left: 26,
+              right: 12,
+              top: 6,
+              bottom: -8,
+              child: Transform.rotate(
+                angle: .024,
+                alignment: Alignment.topCenter,
+                child: ClipPath(
+                  clipper: const TornEdge(),
+                  child: ColoredBox(
+                    color: Color.lerp(
+                        Pass.ticket(entry.partIndex + 1, _parts.length),
+                        Colors.black,
+                        .16)!,
+                  ),
+                ),
+              ),
+            ),
+          PageView.builder(
+            // Keeps the page when the screen turns, folds or unfolds
+            key: _pagesKey,
+            controller: _pageController,
+            onPageChanged: _onPageChanged,
+            itemCount: _steps.length,
+            itemBuilder: (context, index) => Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              child: ClipPath(
+                clipper: const TornEdge(),
+                child: ColoredBox(
+                  color: Pass.ticket(_steps[index].partIndex, _parts.length),
+                  child: _ticket(index, side),
+                ),
+              ),
+            ),
+          ),
+          const Positioned(top: -7, left: 0, right: 0, child: _SteelRail()),
+        ],
+      );
+
+  Widget _topBar({bool side = false}) => Padding(
+        padding: const EdgeInsets.fromLTRB(4, 2, 4, 4),
+        child: IconTheme(
+          data: const IconThemeData(color: Pass.ink),
+          child: Row(
+            children: [
+              IconButton(
+                icon: const Icon(Icons.close, color: Pass.ink),
+                tooltip: 'Close Cook Mode',
+                onPressed: () => Navigator.maybePop(context),
+              ),
+              Expanded(
+                child: side
+                    ? const SizedBox.shrink()
+                    : Text(
+                        splitName(widget.recipe.name).$1,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        semanticsLabel: widget.recipe.name,
+                        style: Pass.text(16, weight: FontWeight.w700),
+                      ),
+              ),
+              // A visible label, not just an icon behind a tooltip: tooltips
+              // only show on a long press, so almost nobody found this.
+              TextButton(
+                onPressed: _showVoicePicker,
+                style: TextButton.styleFrom(
+                  foregroundColor: Pass.ink,
+                  textStyle: Pass.text(15, weight: FontWeight.w700),
+                ),
+                child: const Text('Voice'),
+              ),
+              IconButton(
+                icon: Icon(
+                    _isSpeaking
+                        ? Icons.volume_up
+                        : (_ttsEnabled
+                            ? Icons.volume_up_outlined
+                            : Icons.volume_off),
+                    color: Pass.ink),
+                tooltip: _ttsEnabled ? 'Mute narration' : 'Unmute narration',
+                onPressed: _toggleMute,
+              ),
+              IconButton(
+                icon: const Icon(Icons.replay, color: Pass.ink),
+                tooltip: 'Repeat step',
+                onPressed: _speakCurrentStep,
+              ),
+            ],
+          ),
+        ),
+      );
+
+  /// One bar for each part, filling as its steps get done.
+  Widget _progress() {
+    return Semantics(
+      label: 'Step ${_currentIndex + 1} of ${_steps.length}',
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        child: Row(
+          children: [
+            for (var p = 0; p < _parts.length; p++) ...[
+              if (p > 0) const SizedBox(width: 4),
+              Expanded(
+                flex: _steps.where((s) => s.partIndex == p).length,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: LinearProgressIndicator(
+                    minHeight: 7,
+                    value: _steps
+                            .take(_currentIndex + 1)
+                            .where((s) => s.partIndex == p)
+                            .length /
+                        _steps.where((s) => s.partIndex == p).length,
+                    color: Pass.ink,
+                    backgroundColor: const Color(0x3817130F),
+                  ),
+                ),
               ),
             ],
           ],
@@ -939,161 +976,451 @@ class _CookModeScreenState extends State<CookModeScreen> {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final isLastStep = _currentIndex == _steps.length - 1;
-
-    return Scaffold(
-      backgroundColor: const Color(0xFF121212),
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF121212),
-        title: FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: Alignment.centerLeft,
-          child: Text(widget.recipe.name),
-        ),
-        actions: [
-          // A visible label, not just an icon behind a tooltip — tooltips
-          // only surface on long-press on mobile, so almost nobody ever
-          // discovered this was tappable to change the narration voice.
-          TextButton.icon(
-            onPressed: _showVoicePicker,
-            icon: const Icon(Icons.record_voice_over, size: 20),
-            label: const Text('Voice'),
-            style: TextButton.styleFrom(
-              foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-            ),
-          ),
-          IconButton(
-            icon: Icon(_isSpeaking
-                ? Icons.volume_up
-                : (_ttsEnabled ? Icons.volume_up_outlined : Icons.volume_off)),
-            tooltip: _ttsEnabled ? 'Mute narration' : 'Unmute narration',
-            onPressed: _toggleMute,
-          ),
-          IconButton(
-            icon: const Icon(Icons.replay),
-            tooltip: 'Repeat step',
-            onPressed: _speakCurrentStep,
-          ),
-        ],
-      ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            if (!_steps[_currentIndex].isTransition)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                child: Column(
-                  children: [
-                    // Only labeled for sub-recipe steps — for the main
-                    // recipe's own steps the AppBar title already covers it.
-                    if (_steps[_currentIndex].isSubRecipe)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 10),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 8),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF58220).withValues(alpha: 0.15),
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: const Color(0xFFF58220)),
-                          ),
+  /// Timers started on other steps. Tapping one goes back to its step.
+  Widget _otherTimers() {
+    final others = _timers.where((t) => t.stepIndex != _currentIndex).toList();
+    if (others.isEmpty) return const SizedBox.shrink();
+    return SizedBox(
+      height: 56,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.fromLTRB(14, 10, 14, 0),
+        children: [
+          for (final t in others)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Material(
+                color: t.done ? Colors.white : Pass.ink,
+                borderRadius: BorderRadius.circular(23),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(23),
+                  onTap: () => _pageController.jumpToPage(t.stepIndex),
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 16),
+                    child: Row(
+                      children: [
+                        Text(
+                          t.done ? 'Done' : _formatDuration(t.remaining),
+                          style: _digits(19,
+                              t.done ? Pass.ink : Pass.ember),
+                        ),
+                        const SizedBox(width: 8),
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 150),
                           child: Text(
-                            _steps[_currentIndex].recipeName,
-                            style: const TextStyle(
-                              color: Color(0xFFF58220),
-                              fontSize: 17,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            t.paused == null ? t.label : '${t.label}, paused',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Pass.text(14,
+                                weight: FontWeight.w500,
+                                color: t.done ? Pass.ink : Colors.white),
                           ),
                         ),
-                      ),
-                    Text(
-                      'Step ${_steps[_currentIndex].numberInRecipe} of ${_steps[_currentIndex].countInRecipe}',
-                      style: const TextStyle(
-                        color: Color(0xFFF58220),
-                        fontWeight: FontWeight.bold,
-                        fontSize: 14,
-                      ),
+                        IconButton(
+                          icon: Icon(Icons.close,
+                              size: 20,
+                              color: t.done ? Pass.ink : Colors.white),
+                          tooltip: 'Stop this timer',
+                          onPressed: () => _removeTimer(t),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
-            _buildTimerBanner(),
-            Expanded(
-              child: PageView.builder(
-                controller: _pageController,
-                onPageChanged: _onPageChanged,
-                itemCount: _steps.length,
-                itemBuilder: (context, index) => _steps[index].isTransition
-                    ? _buildTransitionPage(_steps[index])
-                    : Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 28),
-                        child: Center(
-                          child: Text(
-                            _steps[index].step!.instruction,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 24,
-                              height: 1.4,
-                            ),
-                          ),
-                        ),
-                      ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  static TextStyle _digits(double size, Color color) =>
+      Pass.text(size, weight: FontWeight.w800, color: color, height: 1)
+          .copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+
+  // ── A ticket ───────────────────────────────────────────────────────────────
+
+  /// The ticket scrolls when a step is long or the phone's text is large;
+  /// otherwise the line about the next step sits at its bottom.
+  Widget _ticket(int index, bool side) {
+    final entry = _steps[index];
+    return Padding(
+      // Words stop above the torn edge
+      padding: const EdgeInsets.only(bottom: 12),
+      child: LayoutBuilder(
+        builder: (context, constraints) => ShaderMask(
+          // and fade out when there is more to scroll to. At the end the fade
+          // falls on the empty space below the last line.
+          blendMode: BlendMode.dstIn,
+          shaderCallback: (bounds) => LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            stops: [math.max(0, 1 - 18 / bounds.height), 1],
+            colors: const [Colors.black, Colors.transparent],
+          ).createShader(bounds),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 28, 20, 18),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                  minHeight: math.max(0, constraints.maxHeight - 46)),
+              child: IntrinsicHeight(
+                child: entry.isOpening
+                    ? _openingPage(entry, constraints.maxWidth, side)
+                    : _stepPage(index, entry, constraints.maxWidth,
+                        side ? constraints.maxHeight - 46 : null),
               ),
             ),
-            Padding(
+          ),
+        ),
+      ),
+    );
+  }
 
-              padding: const EdgeInsets.all(20),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: _currentIndex == 0 ? null : _goBack,
-                      child: const Text('Back'),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Tooltip(
-                    message: !_continuousMode
-                        ? 'Voice control off — tap to turn on'
-                        : (_isListening
-                            ? 'Listening for "next", "back", "repeat", "timer 5 minutes"…'
-                            : 'Voice control on — tap to turn off'),
-                    child: SizedBox(
-                      width: 48,
-                      height: 48,
-                      child: RawMaterialButton(
-                        shape: const CircleBorder(),
-                        fillColor: !_continuousMode
-                            ? Colors.grey
-                            : (_isListening ? _successGreen : const Color(0xFFF58220)),
-                        onPressed: _toggleContinuousListening,
-                        child: Icon(
-                          !_continuousMode
-                              ? Icons.mic_off
-                              : (_isListening ? Icons.mic : Icons.mic_none),
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: _goNext,
-                      child: Text(isLastStep ? 'Finish' : 'Next'),
-                    ),
-                  ),
-                ],
+  Widget _openingPage(_CookStep entry, double width, bool side) {
+    final items = entry.part.ingredients;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text('Part ${entry.partIndex + 1} of ${_parts.length}',
+            style: Pass.text(17, weight: FontWeight.w600)),
+        const SizedBox(height: 10),
+        Text(entry.part.title,
+            style: Pass.heading((width * .13).clamp(38, 72).toDouble())),
+        const SizedBox(height: 18),
+        if (items.isNotEmpty && !side)
+          _ingredientList(items.take(8).toList(), items.length - 8),
+      ],
+    );
+  }
+
+  /// With a [room] in height, the ticket holds the step alone, sized to fill it.
+  Widget _stepPage(int index, _CookStep entry, double width, double? room) {
+    final step = entry.step!;
+    final side = room != null;
+    final timer = _timerFor(index);
+    final next = index + 1 < _steps.length ? _steps[index + 1] : null;
+    // Short steps get bigger type: they are read from across the kitchen
+    final length = step.instruction.length;
+    final share = length < 60 ? .096 : (length < 110 ? .08 : .07);
+    final size = room != null
+        ? _sizeToFit(step, width - 40, room)
+        : (width * share).clamp(26, 46).toDouble();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+                child: Text(entry.part.title,
+                    maxLines: side ? 1 : null,
+                    overflow: side ? TextOverflow.ellipsis : null,
+                    style:
+                        Pass.text(16, weight: FontWeight.w600, height: 1.25))),
+            const SizedBox(width: 12),
+            Text('Step ${entry.number} of ${entry.part.steps.length}',
+                style: Pass.text(16, weight: FontWeight.w600, height: 1.25)),
+          ],
+        ),
+        const SizedBox(height: 18),
+        Text.rich(stepSpan(step.instruction, _stepType(size))),
+        if (step.note.isNotEmpty)
+          Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(step.note, style: Pass.text(17))),
+        if (!side) ...[
+          const SizedBox(height: 14),
+          if (timer != null)
+            _KeepInView(child: _bigTimer(timer, width))
+          else
+            _timerButtons(entry),
+          if (entry.uses.isNotEmpty) ...[
+            const SizedBox(height: 18),
+            _ingredientList(entry.uses, 0),
+          ],
+        ],
+        if (next != null && !side) ...[
+          const Spacer(),
+          const SizedBox(height: 18),
+          _nextUp(next),
+        ],
+      ],
+    );
+  }
+
+  Widget _nextUp(_CookStep next) => Text.rich(
+        TextSpan(children: [
+          TextSpan(
+              text: 'Next: ', style: Pass.text(15, weight: FontWeight.w700)),
+          TextSpan(text: next.step?.instruction ?? next.part.title),
+        ]),
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: Pass.text(15),
+      );
+
+  static TextStyle _stepType(double size) =>
+      Pass.text(size, weight: FontWeight.w600, height: 1.3)
+          .copyWith(letterSpacing: -.3);
+
+  /// The biggest type that shows the whole step without scrolling. Only the
+  /// very longest steps still scroll, at 24.
+  double _sizeToFit(StepItem step, double width, double room) {
+    final scaler = MediaQuery.textScalerOf(context);
+    double heightOf(InlineSpan text) {
+      final painter = TextPainter(
+          text: text, textDirection: TextDirection.ltr, textScaler: scaler)
+        ..layout(maxWidth: width);
+      final height = painter.height;
+      painter.dispose();
+      return height;
+    }
+
+    var left = room -
+        18 -
+        heightOf(TextSpan(
+            text: 'Step', style: Pass.text(16, height: 1.25)));
+    if (step.note.isNotEmpty) {
+      left -= 8 + heightOf(TextSpan(text: step.note, style: Pass.text(17)));
+    }
+    for (var size = room > 400 ? 52.0 : 40.0; size > 24; size -= 2) {
+      if (heightOf(stepSpan(step.instruction, _stepType(size))) <= left) {
+        return size;
+      }
+    }
+    return 24;
+  }
+
+  Widget _ingredientList(List<Ingredient> items, int more) => Container(
+        width: double.infinity,
+        padding: const EdgeInsets.only(top: 10),
+        decoration: const BoxDecoration(
+            border: Border(top: BorderSide(color: Pass.ink, width: 2))),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final ing in items)
+              Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 3),
+                  child: Text.rich(ingredientSpan(ing, Pass.text(17)))),
+            if (more > 0) Text('and $more more', style: Pass.text(17)),
+          ],
+        ),
+      );
+
+  /// One tap for each time the step names, and any other time by hand.
+  Widget _timerButtons(_CookStep entry) => Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final t in entry.timers)
+            FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: Pass.ink,
+                foregroundColor: const Color(0xFFFFB066),
+                minimumSize: const Size(0, 56),
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                textStyle: Pass.text(18, weight: FontWeight.w700),
               ),
+              icon: const Icon(Icons.timer_outlined, size: 20),
+              label: Text('Start ${t.label}'),
+              onPressed: () => _startTimer(t.duration),
+            ),
+          TextButton(
+            style: TextButton.styleFrom(
+              foregroundColor: Pass.ink,
+              minimumSize: const Size(0, 56),
+              textStyle: Pass.text(16, weight: FontWeight.w700),
+            ),
+            onPressed: _showTimerPicker,
+            child: Text(entry.timers.isEmpty ? 'Set a timer' : 'Other time'),
+          ),
+        ],
+      );
+
+  /// The countdown on the step it belongs to, big enough to read from the sink.
+  /// [edge] is the paper's own padding, which it reaches back over.
+  Widget _bigTimer(_CookTimer timer, double width, {double edge = 20}) {
+    final long = timer.remaining >= const Duration(hours: 1);
+    final size = (width * (long ? .15 : .21)).clamp(44, 110).toDouble();
+    return Transform.translate(
+      offset: Offset(-edge, 0), // starts at the paper's own edge
+      child: Container(
+        padding: EdgeInsets.fromLTRB(edge, 8, 6, 8),
+        decoration: const BoxDecoration(
+          color: Pass.ink,
+          borderRadius: BorderRadius.horizontal(right: Radius.circular(60)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  timer.done ? 'Done' : _formatDuration(timer.remaining),
+                  textScaler: TextScaler.noScaling,
+                  style: _digits(size, Pass.ember)
+                      .copyWith(letterSpacing: -size * .05),
+                ),
+              ),
+            ),
+            const SizedBox(width: 4),
+            if (!timer.done)
+              IconButton(
+                icon: Icon(timer.paused == null ? Icons.pause : Icons.play_arrow,
+                    color: Colors.white),
+                tooltip:
+                    timer.paused == null ? 'Pause timer' : 'Carry on timing',
+                onPressed: () => _togglePause(timer),
+              ),
+            IconButton(
+              icon: const Icon(Icons.close, color: Colors.white),
+              tooltip: 'Stop timer',
+              onPressed: () => _removeTimer(timer),
             ),
           ],
         ),
       ),
     );
   }
+
+  // ── Bottom of the screen ───────────────────────────────────────────────────
+
+  /// Says what to say. Tapping it turns the microphone on or off. The icon is
+  /// filled in only while the phone really listens.
+  Widget _voiceLine(_CookStep entry, {bool side = false}) {
+    final text = !_voice.isOn
+        ? 'Voice control is off. Tap to turn it on'
+        : _voice.isStruggling
+        ? 'The microphone isn’t ready. Trying again'
+        : (entry.timers.isNotEmpty && _timerFor(_currentIndex) == null)
+            ? 'Say “next”, “back” or “start the timer”'
+            : 'Say “next”, “back” or “repeat”';
+    return Semantics(
+      button: true,
+      toggled: _voice.isOn,
+      child: InkWell(
+        onTap: _toggleVoice,
+        borderRadius: BorderRadius.circular(24),
+        child: Padding(
+          padding:
+              EdgeInsets.symmetric(horizontal: 14, vertical: side ? 6 : 11),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                _voice.isOn
+                    ? (_voice.isListening ? Icons.mic : Icons.mic_none)
+                    : Icons.mic_off,
+                size: 22,
+                color: _voice.isListening ? Pass.ember : Colors.white,
+              ),
+              const SizedBox(width: 8),
+              Flexible(
+                  child: Text(text,
+                      style: Pass.text(15,
+                          weight: FontWeight.w500, color: Colors.white))),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buttons(_CookStep entry, bool isLast, {bool side = false}) {
+    final height = side ? 56.0 : 74.0;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 2, 14, 12),
+      child: Row(
+        children: [
+          IconButton.filled(
+            style: IconButton.styleFrom(
+              backgroundColor: const Color(0x24FFFFFF),
+              foregroundColor: Colors.white,
+              disabledBackgroundColor: const Color(0x12FFFFFF),
+              disabledForegroundColor: const Color(0x55FFFFFF),
+              fixedSize: Size.square(height),
+            ),
+            icon: const Icon(Icons.arrow_back_ios_new),
+            tooltip: 'Back',
+            onPressed: _currentIndex == 0 ? null : _goBack,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: Pass.flame,
+                foregroundColor: Pass.ink,
+                minimumSize: Size(0, height),
+                textStyle: Pass.text(24, weight: FontWeight.w800),
+              ),
+              onPressed: _goNext,
+              child: Text(isLast
+                  ? 'Finish'
+                  : (entry.isOpening ? 'Start' : 'Next')),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The steel rail the tickets hang from.
+class _SteelRail extends StatelessWidget {
+  const _SteelRail();
+
+  @override
+  Widget build(BuildContext context) => Container(
+        height: 14,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(7),
+          gradient: const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            stops: [0, .45, 1],
+            colors: [Color(0xFFFDFAF6), Color(0xFFA79C92), Color(0xFF6B615A)],
+          ),
+        ),
+      );
+}
+
+/// Scrolls a long step far enough to show all of its running timer, when the
+/// timer starts, when the step is turned back to, and when the screen changes
+/// shape. It leaves the cook's own scrolling alone otherwise.
+class _KeepInView extends StatefulWidget {
+  final Widget child;
+
+  const _KeepInView({required this.child});
+
+  @override
+  State<_KeepInView> createState() => _KeepInViewState();
+}
+
+class _KeepInViewState extends State<_KeepInView> {
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    MediaQuery.sizeOf(context); // called again when this changes
+    WidgetsBinding.instance.addPostFrameCallback((_) => _reveal());
+  }
+
+  // Only the ticket scrolls: moving the pages would change the step
+  void _reveal() {
+    if (!mounted) return;
+    final box = context.findRenderObject();
+    final position = Scrollable.maybeOf(context, axis: Axis.vertical)?.position;
+    if (box == null || position == null) return;
+    // The extra room clears the fade at the bottom of the ticket
+    final target =
+        RenderAbstractViewport.of(box).getOffsetToReveal(box, 1).offset + 24;
+    if (target > position.pixels) {
+      position.jumpTo(math.min(target, position.maxScrollExtent));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

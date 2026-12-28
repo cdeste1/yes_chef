@@ -1,0 +1,43 @@
+/* The home page. Everything it shares with the recipe pages is in pass.css. */
+html{scroll-behavior:smooth}
+.home .hd{padding-block:14px 6px}.home .hd .logo{width:84px}.home .hd .brand{margin-left:0}
+.home h1{font-size:clamp(32px,8.6vw,54px);padding-block:8px 4px}.home h1 span{display:block;max-width:14ch}
+.home h2:not(.bubble){font-size:clamp(32px,8.4vw,46px)}
+
+/* The big dishes, one swipe each */
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:-3px}.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;padding:8px max(20px,calc(50vw - 540px)) 8px}
+.slide a{text-decoration:none}.pic-link{display:block}.bubble-link{display:block;position:relative;z-index:2}
+@media(max-width:899px){.home .rh .pic{width:min(68vw,380px)}}
+@media(min-width:900px){.bubble-link{align-self:end}.slide{padding-block:0 14px}.home .rh .pic{width:min(100%,430px)}}
+.dots{display:flex;justify-content:center;padding:2px 0 8px}.dots button{width:30px;height:44px;display:grid;place-items:center}
+.dots button::after{content:"";width:9px;height:9px;border-radius:5px;background:#17130f55;transition:width .2s}.dots [aria-current=true]::after{width:22px;background:var(--ink)}
+
+/* Search and filters */
+.find{padding-top:26px}
+.search{position:relative;margin-top:16px;max-width:620px}
+.search svg{position:absolute;left:20px;top:18px;pointer-events:none}
+.search input{width:100%;min-height:60px;border:2px solid var(--ink);border-radius:32px;background:#fff;color:var(--ink);font:500 17px var(--body);padding:0 20px 0 56px;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:#6d5a4b;opacity:1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 20px;margin-inline:-20px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips a,.chips button{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:26px;background:#ffffffd9;font-weight:700;text-decoration:none}
+.chips [aria-pressed=true],.chips [aria-current=true]{background:var(--ink);color:#fff}
+.found{font:900 28px/1.1 var(--disp);margin:14px 0 18px}
+
+/* Tonight's menu, on tickets */
+.dinner{padding-top:30px}.dinner p{font-size:17px;margin:8px 0 20px}
+.menu li{position:relative}
+.course{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;align-items:center;background:var(--c);text-decoration:none;padding:14px 18px 32px;margin-top:-18px;--torn:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;-webkit-mask:var(--torn);mask:var(--torn)}
+.menu li:first-child .course{margin-top:0}.menu li:nth-child(odd) .course{transform:rotate(-.4deg)}.menu li:nth-child(even) .course{transform:rotate(.5deg)}
+.course .pic{align-self:center}.course small{display:block;font-size:15px;font-weight:600}.course .nm b{font-size:19px;line-height:1.2}.course .nm>b{display:block;font-weight:800;letter-spacing:-.015em}.course .grid-card-when{color:var(--ink)}
+.again{display:inline-flex;align-items:center;min-height:54px;border-radius:30px;padding:0 26px;background:var(--ink);color:#fff;font-size:17px;font-weight:700;margin-top:18px}
+
+.hands{background:var(--ink);color:#fff;border-radius:46px 104px 96px 46px;padding:28px 34px 30px 26px;margin-top:34px}
+@media(min-width:900px){.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:44px;align-items:center}.home h1{padding-block:8px 26px}}
+.home .hands h2{font-size:clamp(28px,7vw,38px)}.hands p{margin:10px 0 18px;font-size:17px;max-width:46ch}
+.hands div{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}.hands a{min-height:50px;display:inline-flex;align-items:center;font-weight:700;text-underline-offset:4px}
+.hands .go{background:var(--flame);color:var(--ink);border-radius:28px;padding:0 24px;text-decoration:none}.hands :focus-visible{outline-color:#fff}
+
+.all-recipes{padding-top:34px}.all-recipes-intro{margin-top:10px;max-width:62ch}
+.home .grid-cat-heading{font:900 28px/1.1 var(--disp);letter-spacing:-.01em;margin:36px 0 18px;scroll-margin-top:16px}.grid-cat-count{font:500 17px var(--body);color:var(--soft);letter-spacing:0;margin-left:4px}
+.home footer{padding-bottom:40px;margin-top:10px}

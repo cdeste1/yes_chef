@@ -153,6 +153,54 @@ def used_in(ingredients: list, step: str):
     return hits
 
 
+# ── A name for each step, for Google ─────────────────────────────────────────
+# Only in the recipe data. Nobody sees it on the page, and it can't go stale: it
+# is always cut from the step itself, so a step edited in the portal just works.
+NAME_LENGTH = 60
+VERBS = ('add|adjust|allow|arrange|bake|baste|beat|blend|blitz|boil|bring|broil|brown|brush|char|chill|coat|combine|cook|cool|cover|cut|'
+         'deglaze|dice|discard|divide|drain|dredge|drizzle|drop|dry|dust|emulsify|fill|finish|flip|fold|form|freeze|fry|garnish|grate|'
+         'grind|heat|incorporate|keep|knead|ladle|lay|leave|let|lower|make|mash|melt|mince|mix|overlap|pat|peel|pipe|place|pour|press|'
+         'proof|pulse|put|reduce|refrigerate|remove|rest|return|roast|roll|rub|sauté|scatter|scoop|score|scrape|seal|sear|season|'
+         'serve|set|shake|shape|shred|sift|simmer|skim|slice|slide|smoke|soak|spoon|spread|sprinkle|squeeze|stand|steam|stir|store|'
+         'strain|sweat|swirl|take|tap|tear|tie|toast|top|torch|toss|transfer|trim|turn|warm|whip|whisk|wipe|wrap')
+# 'Plating: ' and 'While they cook, ' say when, not what
+LEAD_IN = re.compile(r'(?:[^\s:]+|for the [^:]+|plating layer \d+): +(?=\S)|(?:after|as|at|before|during|finally|first|for|if|in|'
+                     r'just before|meanwhile|next|now|off|on|once|over|separately|then|to|using|when|while|with|working)\b[^,;:.]*, +(?=\S)', re.I)
+# Where the first thing a step asks for ends
+PHRASE_END = re.compile(r'[;(—]|:(?= )| [-–] |(?<=[^\d\s]{2})(?<! St)[.!?](?= |$)|,? (?:after|because|before|if|once|so|then|unless|until|when|which|while)(?= )|'
+                        r',? (?:keeping|leaving|making|pulling|reserving|sealing|stirring|using) |, (?:(?:and|but|or) )?(?:\w+ly )?(?:%s)\b' % VERBS, re.I)
+JOIN = re.compile(r' (?:along|and|around|at|between|by|for|from|in|into|on|onto|over|through|to|under|with|without) ')
+# Words a phrase can't end on, and a second action that lost its object
+LOOSE_END = re.compile(r'(?:,? and (?:\w+ly )?(?:%s)(?: (?:it|them|each|one|in))*|[\s,&–-]+(?:a|about|an|and|are|as|at|be|but|by|each|filled|for|'
+                       r'from|in|into|is|its|just|lined|not|of|on|or|over|regulated|right|the|then|to|up|very|with|without|your))$' % VERBS, re.I)
+
+
+def step_name(text: str) -> str:
+    """A short name for a step, for Google: the first thing it asks for, in the
+    step's own words. 'While they cook, melt the butter over medium heat. Let
+    the sage...' -> 'Melt the butter over medium heat'."""
+    whole = out = ' '.join(text.split()).strip(' .!')
+    for _ in range(2):
+        m = LEAD_IN.match(out)
+        if m and ' ' in out[m.end():]:
+            out = out[m.end():]
+    ends = [m.start() for m in PHRASE_END.finditer(out) if ' ' in out[:m.start()].split(',')[0]]
+    if ends:
+        out = out[:ends[0]]
+        if re.search(r'(?<!thin)(?<!thick)(?<! hot), ', out) and not re.search(r'\b(?:and|or)\b', out.rsplit(', ', 1)[1]):
+            out = out.split(', ')[0]   # half a list
+    if len(out) > NAME_LENGTH:
+        head = out[:NAME_LENGTH + 1]
+        joins = [m.start() for m in JOIN.finditer(head) if head[:m.start()].count(' ') > 1]
+        out = head.split(', ')[0] if ' ' in head.split(', ')[0] and ', ' in head else head[:joins[-1] if joins else head.rfind(' ')]
+        while LOOSE_END.search(out):
+            out = LOOSE_END.sub('', out)
+    # '... and keep', '... just', '... and into 2 inch' (pieces)
+    out = re.sub(r'(?:,? (?:in|into) (?:a )?\d+ ?(?:inch|°C|°F))?(?:,? and (?:drop|keep|leave|put|set)|,? (?:and|or|just))?$', '',
+                 out.strip(' .!,;:–-')) or whole
+    return out[:1].upper() + out[1:]
+
+
 # ── Pieces of the page ───────────────────────────────────────────────────────
 def ticket_color(i: int, count: int) -> str:
     """Tickets warm from cream to Yes Chef orange, part by part."""
@@ -207,7 +255,10 @@ def schema_tag(r: dict, slug: str, parts: list, restaurant: str) -> str:
     source, chef = r.get('source', '').strip(), r.get('chef', '').strip()
     sections = []
     for i, p in enumerate(parts):
-        steps = [{'@type': 'HowToStep', 'text': s.get('instruction', '').strip(), 'url': f'{url}#s{i + 1}-{j + 1}'}
+        # No picture per step: the only photo is of the finished dish, and Google
+        # asks for one that shows the step itself.
+        steps = [{'@type': 'HowToStep', 'name': step_name(s.get('instruction', '')),
+                  'text': s.get('instruction', '').strip(), 'url': f'{url}#s{i + 1}-{j + 1}'}
                  for j, s in enumerate(p['steps'])]
         sections.append({'@type': 'HowToSection', 'name': p['name'], 'itemListElement': steps})
     data = {

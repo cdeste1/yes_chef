@@ -509,11 +509,27 @@ HOME_MENU = [
 ]
 RECIPE_BY_SLUG = {_r.get('slug') or to_slug(_r.get('name', 'Untitled')): _r for _r in recipes}
 
+# The card under the slideshow that leads to the dinner page. It says "Coming soon"
+# until the page is on sale.
+def build_home_dinner_html() -> str:
+    if not os.path.exists(DINNER_PAGE):
+        return ''
+    tag, go = ('New', 'See the menu') if DINNER_LIVE else ('Coming soon', 'Take a peek')
+    return (
+        '<div class="w"><a class="teaser" href="/showstopper-dinner/">'
+        '<img src="/showstopper-dinner/img/lasagna.webp" alt="" width="720" height="540">'
+        f'<span class="teaser-tx"><span class="teaser-tag">{tag}</span>'
+        '<strong>The Showstopper Dinner</strong>'
+        '<span>Five dishes for eight, one shopping list and a minute-by-minute plan.</span>'
+        f'<span class="teaser-go">{go}</span></span></a></div>'
+    )
+
 def build_home_parts() -> dict:
     dishes = [(s, RECIPE_BY_SLUG[s]) for s in HOME_DISHES if s in RECIPE_BY_SLUG]
     menu   = [(label, cat, s, RECIPE_BY_SLUG[s]) for label, cat, s in HOME_MENU if s in RECIPE_BY_SLUG]
     return {
         'HOME_HERO':   pass_page.hero_html(dishes),
+        'HOME_DINNER': build_home_dinner_html(),
         'HOME_COUNT':  f'<h2 id="count">{len(CARDS)} recipes to choose from</h2>',
         'HOME_MENU':   pass_page.menu_html(menu),
         'RECIPE_GRID': build_grid_html(),

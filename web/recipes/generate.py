@@ -52,6 +52,31 @@ PDF_CTA_HTML = (
 ) if PDF_PROMO_ENABLED else ''
 PDF_GATE_CLASS = ' pdf-gate' if PDF_PROMO_ENABLED else ''
 
+# The Showstopper Dinner (web/showstopper-dinner/), a PDF menu made of these five
+# recipes. The link on their pages and the sitemap entry appear only once
+# tools/launch_showstopper_dinner.py has taken noindex off the sales page.
+DINNER_PAGE  = os.path.join(OUTPUT_DIR, '..', 'showstopper-dinner', 'index.html')
+DINNER_LIVE  = os.path.exists(DINNER_PAGE) and 'content="noindex"' not in open(DINNER_PAGE, encoding='utf-8').read()
+DINNER_SLUGS = {
+    'smoked-chestnut-boulevardier',
+    'lobster-arancini-with-sherry-lemon-tarragon-aioli',
+    'troubadour-beef-ribs',
+    'pinwheel-lasagna',
+    'deconstructed-chocolate-chip-cookie-sphere',
+}
+# Styled inline so both recipe page templates can use it.
+DINNER_LINK_HTML = (
+    '<a href="/showstopper-dinner/" data-dinner-link style="display:flex;align-items:center;gap:16px;'
+    'margin:28px 0;padding:16px;background:#ffe3c2;border-radius:22px;color:#15110d;text-decoration:none">'
+    '<img src="/showstopper-dinner/img/lasagna.webp" alt="" width="84" height="84" loading="lazy" '
+    'style="width:84px;height:84px;object-fit:cover;border-radius:14px;flex:none">'
+    '<span style="flex:1;min-width:0">'
+    '<strong style="display:block;font-size:17px;font-weight:700;line-height:1.3">This dish is part of The Showstopper Dinner</strong>'
+    '<span style="display:block;margin-top:4px;font-size:15px;font-weight:400;line-height:1.45">'
+    'A PDF menu for eight with five dishes, one shopping list and a minute-by-minute plan.</span></span>'
+    '<span aria-hidden="true" style="flex:none;font-size:24px;line-height:1">&rsaquo;</span></a>'
+)
+
 # ── Helpers ───────────────────────────────────────────────────────────────────
 def h(text) -> str:
     return html.escape(str(text or ''))
@@ -198,15 +223,16 @@ def related_for(card: dict, limit: int = 4) -> list:
 
 def build_related_html(card: dict) -> str:
     rel = related_for(card)
+    dinner = DINNER_LINK_HTML if DINNER_LIVE and card['slug'] in DINNER_SLUGS else ''
     if not rel:
-        return ''
+        return dinner
     cat = card['category']
     label = CATEGORY_LABELS.get(cat, cat)
     heading = f'More {label}' if cat else 'More Recipes'
     see_all = (f'<a class="related-all" href="/#{cat_id(cat)}">See all {h(label)} &rsaquo;</a>' if cat
                else '<a class="related-all" href="/#all-recipes">See all recipes &rsaquo;</a>')
     return (
-        '<section class="related" aria-label="Related recipes">'
+        f'{dinner}<section class="related" aria-label="Related recipes">'
         f'<h2 class="section-heading">{h(heading)}</h2>'
         '<div class="related-grid">' + ''.join(card_html(c, 'grid-card') for c in rel) + '</div>'
         f'{see_all}</section>'
@@ -512,6 +538,8 @@ if os.path.exists(index_path):
 # (previously a hand-maintained file that silently fell behind as recipes
 # were added — it stayed at 58 URLs while the site grew to 110 recipes)
 sitemap_urls = [f"{SITE_URL}/", f"{SITE_URL}/about.html"] + [f"{SITE_URL}/recipes/{s}/" for s in all_slugs]
+if DINNER_LIVE:
+    sitemap_urls.append(f"{SITE_URL}/showstopper-dinner/")
 sitemap_body = "\n".join(f"  <url>\n    <loc>{h(u)}</loc>\n  </url>" for u in sitemap_urls)
 sitemap_xml = (
     '<?xml version="1.0" encoding="UTF-8"?>\n'

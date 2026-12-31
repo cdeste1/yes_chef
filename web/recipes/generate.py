@@ -553,7 +553,7 @@ if os.path.exists(index_path):
 # ── Regenerate sitemap.xml so it never drifts out of sync with the site ───────
 # (previously a hand-maintained file that silently fell behind as recipes
 # were added — it stayed at 58 URLs while the site grew to 110 recipes)
-sitemap_urls = [f"{SITE_URL}/", f"{SITE_URL}/about.html"] + [f"{SITE_URL}/recipes/{s}/" for s in all_slugs]
+sitemap_urls = [f"{SITE_URL}/", f"{SITE_URL}/about.html", f"{SITE_URL}/cook-mode.html"] +[f"{SITE_URL}/recipes/{s}/" for s in all_slugs]
 if DINNER_LIVE:
     sitemap_urls.append(f"{SITE_URL}/showstopper-dinner/")
 sitemap_body = "\n".join(f"  <url>\n    <loc>{h(u)}</loc>\n  </url>" for u in sitemap_urls)
